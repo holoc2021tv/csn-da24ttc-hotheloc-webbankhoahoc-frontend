@@ -7,15 +7,23 @@
 var maXacThucDangNhapHienTai = '';
 
 function laCheDoThemTaiKhoan() {
-    var thamSo = new URLSearchParams(window.location.search || '');
-    return thamSo.get('mode') === 'add';
+    return layGiaTriThamSoUrl('mode') === 'add';
 }
 
 document.addEventListener('DOMContentLoaded', function() {
+    if (typeof ganSuKienAnHienMatKhau === 'function') {
+        ganSuKienAnHienMatKhau();
+    }
     var phienHienTai = layNguoiDungHienTai();
     if (phienHienTai && phienHienTai.email && !laCheDoThemTaiKhoan()) {
         window.location.replace(layDuongDanTrang('index.html'));
         return;
+    }
+    if (phienHienTai && phienHienTai.email && laCheDoThemTaiKhoan()) {
+        var cacLienKetDangKy = document.querySelectorAll('a[href="register.html"]');
+        for (var idxDk = 0; idxDk < cacLienKetDangKy.length; idxDk++) {
+            cacLienKetDangKy[idxDk].setAttribute('href', 'register.html?mode=add');
+        }
     }
     damBaoTaiKhoanQuanTri();
     taoMaXacThucDangNhap();

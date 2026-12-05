@@ -5,6 +5,26 @@
  * Don hang, Danh gia (chi nguoi da mua hop le), Yeu thich, Da xem, Lien he, Voucher va Tien do hoc.
  */
 
+/* ==========================================================================
+   MUC LUC HAM - DU LIEU DUNG CHUNG (src/js/storage.js)
+   - maHoaHTML(chuoi) : Ma hoa du lieu truoc khi chen vao HTML
+   - kiemTraDuongDanAnToan(duongDan, duongDanDuPhong) : Loc URL anh va video
+   - docDuLieuJSON(khoa, giaTriMacDinh) : Doc JSON an toan tu LocalStorage
+   - luuDuLieuJSON(khoa, giaTri) : Ghi JSON an toan va phat tin hieu dong bo
+   - layDanhSachAnToan(khoa) : Doc danh sach va kiem tra kieu mang
+   - luuDanhSachAnToan(khoa, danhSach) : Ghi danh sach sau khi kiem tra kieu
+   - layGioHang() / luuGioHang(mangGioHang) : Quan ly gio theo tai khoan
+   - layDanhSachMaYeuThich() / layDanhSachKhoaHocYeuThich() : Quan ly yeu thich
+   - layTatCaDonHang() / luuTatCaDonHang(mangDonHang) : Quan ly don hang
+   - layTatCaDanhGia() / luuTatCaDanhGia(mangDanhGia) : Quan ly danh gia
+   - layTatCaLienHe() / luuTatCaLienHe(mangLienHe) : Quan ly lien he
+   - taoHTMLTheKhoaHoc(khoaHoc, duongDanGoc, danhSachYeuThich) : Dung the khoa hoc an toan
+   - kiemTraDaMuaKhoaHoc(maKhoaHoc, emailChiDinh) : Kiem tra quyen so huu
+   - layTienDoHocTap(maKhoaHoc) / capNhatTienDoHocTap(maKhoaHoc, phanTramMoi) : Quan ly tien do
+   - layGiaTriThamSoUrl(tenThamSo) : Doc tham so query tu URL an toan
+   - layDanhSachChuyenNganhTrangChu() / layDuLieuBonMucTrangChu() : Thuat toan loc 7+1 va 4 muc trang chu
+   ========================================================================== */
+
 var KHOA_LUU_GIO_HANG = 'EDU_CART_ITEMS';
 var KHOA_LUU_DON_HANG = 'EDU_PURCHASES';
 var KHOA_LUU_YEU_THICH = 'EDU_FAVORITES';
@@ -21,9 +41,6 @@ var KHOA_LUU_DANH_MUC = 'EDU_CATEGORIES';
 var KHOA_LUU_MA_GIAM_GIA = 'EDU_COUPONS';
 var boDemSinhMa = 0;
 
-/**
- * 0.1. Ma hoa ky tu HTML dac biet de phong chong XSS khi ghep chuoi HTML
- */
 function maHoaHTML(chuoi) {
     var ketQua = String(chuoi == null ? '' : chuoi);
 
@@ -36,9 +53,6 @@ function maHoaHTML(chuoi) {
     return ketQua;
 }
 
-/**
- * 0.2. Kiem tra URL hinh anh / video an toan (chan javascript:, data:, vbscript:)
- */
 function kiemTraDuongDanAnToan(duongDan, duongDanDuPhong) {
     var macDinh = duongDanDuPhong || '';
     if (!duongDan || typeof duongDan !== 'string') {
@@ -66,9 +80,6 @@ function kiemTraDuongDanAnToan(duongDan, duongDanDuPhong) {
     return macDinh;
 }
 
-/**
- * 0.3. Doc du lieu JSON an toan tu LocalStorage (khong tu dong xoa hay ghi de du lieu loi)
- */
 function docDuLieuJSON(khoa, giaTriMacDinh) {
     var duLieu = null;
     try {
@@ -92,9 +103,34 @@ function docDuLieuJSON(khoa, giaTriMacDinh) {
     }
 }
 
-/**
- * 0.4. Doc du lieu JSON kem trang thai kiem tra de bao ve du lieu quan trong
- */
+function layDanhSachAnToan(khoa) {
+    if (!khoa) {
+        return [];
+    }
+
+    try {
+        var danhSach = docDuLieuJSON(khoa, []);
+        if (!Array.isArray(danhSach)) {
+            return [];
+        }
+        return danhSach;
+    } catch (loiDocDanhSach) {
+        return [];
+    }
+}
+
+function luuDanhSachAnToan(khoa, danhSach) {
+    if (!khoa || !Array.isArray(danhSach)) {
+        return false;
+    }
+
+    try {
+        return luuDuLieuJSON(khoa, danhSach);
+    } catch (loiLuuDanhSach) {
+        return false;
+    }
+}
+
 function docDuLieuJSONCoTrangThai(khoa, yeuCauMang) {
     var duLieuGoc = null;
     try {
@@ -130,9 +166,6 @@ function docDuLieuJSONCoTrangThai(khoa, yeuCauMang) {
     }
 }
 
-/**
- * 0.4b. Luu / Xoa du lieu tap trung vao LocalStorage (bat loi QuotaExceededError / quyen ghi)
- */
 function luuDuLieuJSON(khoa, giaTri) {
     try {
         localStorage.setItem(khoa, JSON.stringify(giaTri));
@@ -206,9 +239,6 @@ function xoaDuLieuKho(khoa) {
     }
 }
 
-/**
- * 0.4d. Sinh ma dinh danh duy nhat phia client (tranh trung trong cung mili-giay)
- */
 function taoMaDuyNhat(tienTo, mangHienCo, tenTruong) {
     var danhSach = Array.isArray(mangHienCo) ? mangHienCo : [];
     var truong = tenTruong || 'id';
@@ -237,9 +267,6 @@ function taoMaDuyNhat(tienTo, mangHienCo, tenTruong) {
     return String(tienTo || 'ID_') + new Date().getTime() + '_' + Math.floor(Math.random() * 1000000);
 }
 
-/**
- * 0.4d2. Co che dinh danh phien rieng theo tung tab bang window.name (luu rieng theo tab trinh duyet)
- */
 var TIEN_TO_PHIEN_TAB = 'EDU_TAB_SESSION:';
 
 function layPhienRiengCuaTab() {
@@ -320,15 +347,34 @@ function xoaNguoiDungHienTai() {
     return xoaDuLieuKho(KHOA_LUU_PHIEN_DANG_NHAP);
 }
 
-/**
- * 0.4g. Xac dinh ngu canh thu muc trang hien tai va tra ve duong dan chuan
- */
 function laTrangTrongThuMucHtml() {
     if (typeof window === 'undefined' || !window.location || !window.location.pathname) {
         return false;
     }
     var duongDan = String(window.location.pathname).replace(/\\/g, '/');
     return duongDan.indexOf('/src/html/') > -1;
+}
+
+function layGiaTriThamSoUrl(tenThamSo) {
+    var chuoiQuery = window.location.search || '';
+    if (chuoiQuery.charAt(0) === '?') chuoiQuery = chuoiQuery.substring(1);
+    var cacThamSo = chuoiQuery.split('&');
+    var tenCanTim = String(tenThamSo || '');
+
+    for (var i = 0; i < cacThamSo.length; i++) {
+        if (cacThamSo[i] === '') continue;
+        var viTriDauBang = cacThamSo[i].indexOf('=');
+        var ten = viTriDauBang < 0 ? cacThamSo[i] : cacThamSo[i].substring(0, viTriDauBang);
+        var giaTri = viTriDauBang < 0 ? '' : cacThamSo[i].substring(viTriDauBang + 1);
+        try {
+            ten = decodeURIComponent(ten.replace(/\+/g, ' '));
+            giaTri = decodeURIComponent(giaTri.replace(/\+/g, ' '));
+        } catch (loiMaHoa) {
+            continue;
+        }
+        if (ten === tenCanTim) return giaTri;
+    }
+    return null;
 }
 
 function layDuongDanTrang(tenTep) {
@@ -343,9 +389,6 @@ function layDuongDanTrang(tenTep) {
     return trongSrcHtml ? dich : ('src/html/' + dich);
 }
 
-/**
- * 0.4h. Bo dau tieng Viet phuc vu tim kiem khong dau
- */
 function boDauTiengViet(chuoi) {
     if (chuoi === null || chuoi === undefined) {
         return '';
@@ -362,9 +405,6 @@ function boDauTiengViet(chuoi) {
     return ketQua;
 }
 
-/**
- * 0.4i. Quan ly phien dang nhap rieng biet cho Quan tri vien (EDU_CURRENT_ADMIN)
- */
 function layQuanTriVienHienTai() {
     var ketQuaLocal = docDuLieuJSONCoTrangThai(KHOA_LUU_PHIEN_QUAN_TRI, false);
     if (ketQuaLocal.tonTai && ketQuaLocal.hopLe && ketQuaLocal.duLieu && ketQuaLocal.duLieu.email && ketQuaLocal.duLieu.role === 'admin') {
@@ -384,9 +424,6 @@ function xoaQuanTriVienHienTai() {
     return xoaDuLieuKho(KHOA_LUU_PHIEN_QUAN_TRI);
 }
 
-/**
- * 0.4j. Quan ly dang nhap nhieu tai khoan hoc vien cung luc (EDU_ACTIVE_SESSIONS)
- */
 function layDanhSachPhienDangNhap() {
     var ketQua = docDuLieuJSONCoTrangThai(KHOA_DANH_SACH_PHIEN_DANG_NHAP, true);
     var danhSach = (ketQua.tonTai && ketQua.hopLe) ? ketQua.duLieu.slice() : [];
@@ -472,16 +509,6 @@ function dangXuatPhienNguoiDungHienTai() {
     return null;
 }
 
-function dangXuatTatCaPhienNguoiDung() {
-    datPhienRiengCuaTab('__guest__');
-    xoaDuLieuKho(KHOA_DANH_SACH_PHIEN_DANG_NHAP);
-    xoaNguoiDungHienTai();
-    return true;
-}
-
-/**
- * 0.4k. Sinh ma thanh toan va noi dung chuyen khoan duy nhat cho moi tai khoan va moi lan mua
- */
 function taoMaThanhToanDuyNhat(emailTaiKhoan) {
     var boDem = Number(docDuLieuJSON(KHOA_DEM_MA_THANH_TOAN, 0)) || 0;
     boDem += 1;
@@ -529,9 +556,6 @@ function taoMaThanhToanDuyNhat(emailTaiKhoan) {
     };
 }
 
-/**
- * 0.4l. Cap nhat huy hieu so luong yeu thich tren Navbar
- */
 function capNhatHuyHieuYeuThich() {
     var danhSach = layDanhSachMaYeuThich();
     var soLuong = danhSach.length;
@@ -541,9 +565,6 @@ function capNhatHuyHieuYeuThich() {
     }
 }
 
-/**
- * 0.4m. Luu tru lich su khung chat ho tro demo
- */
 function layLichSuChatHoTro() {
     return docDuLieuJSONCoTrangThai(KHOA_CHAT_HO_TRO, true).duLieu;
 }
@@ -553,13 +574,9 @@ function luuLichSuChatHoTro(mangTinNhan) {
     if (!ketQua.hopLe) {
         return false;
     }
-    return luuDuLieuJSON(KHOA_CHAT_HO_TRO, mangTinNhan || []);
+    return luuDanhSachAnToan(KHOA_CHAT_HO_TRO, Array.isArray(mangTinNhan) ? mangTinNhan : []);
 }
 
-
-/**
- * 0.4n. Luu tru don cho thanh toan VietQR (chong F5) va tai khoan Google mo phong
- */
 var KHOA_DON_VIETQR_CHO = 'EDU_PENDING_VIETQR';
 var KHOA_WEBHOOK_GIA_LAP = 'EDU_VIETQR_SIMULATED_PAID';
 var KHOA_TAI_KHOAN_GOOGLE = 'EDU_GOOGLE_ACCOUNTS';
@@ -642,13 +659,10 @@ function kiemTraEmailHopLe(email) {
     return bieuThucEmail.test(email.trim());
 }
 
-/**
- * 0.4g. Don dep ma khoa hoc da bi xoa khoi Gio hang, Yeu thich va Da xem (KHONG xoa lich su don hang)
- */
 function dongBoKhiXoaKhoaHoc(maKhoaHoc) {
     xoaKhoiGio(maKhoaHoc);
 
-    var tatCaYeuThich = docDuLieuJSON(KHOA_LUU_YEU_THICH, []);
+    var tatCaYeuThich = layDanhSachAnToan(KHOA_LUU_YEU_THICH);
     var yeuThichMoi = [];
     for (var i = 0; i < tatCaYeuThich.length; i++) {
         var muc = tatCaYeuThich[i];
@@ -657,9 +671,9 @@ function dongBoKhiXoaKhoaHoc(maKhoaHoc) {
             yeuThichMoi.push(muc);
         }
     }
-    luuDuLieuJSON(KHOA_LUU_YEU_THICH, yeuThichMoi);
+    luuDanhSachAnToan(KHOA_LUU_YEU_THICH, yeuThichMoi);
 
-    var tatCaDaXem = docDuLieuJSON(KHOA_LUU_DA_XEM, []);
+    var tatCaDaXem = layDanhSachAnToan(KHOA_LUU_DA_XEM);
     var daXemMoi = [];
     for (var j = 0; j < tatCaDaXem.length; j++) {
         var mucXem = tatCaDaXem[j];
@@ -668,12 +682,9 @@ function dongBoKhiXoaKhoaHoc(maKhoaHoc) {
             daXemMoi.push(mucXem);
         }
     }
-    luuDuLieuJSON(KHOA_LUU_DA_XEM, daXemMoi);
+    luuDanhSachAnToan(KHOA_LUU_DA_XEM, daXemMoi);
 }
 
-/**
- * 0.4h. Ham dung chung: Xoa phan tu trong mang theo thuoc tinh id (hoac ten khoa bat ky)
- */
 function xoaPhanTuTrongMangTheoId(mangGoc, maCanXoa, tenTruong) {
     var truong = tenTruong || 'id';
     var mangMoi = [];
@@ -685,9 +696,6 @@ function xoaPhanTuTrongMangTheoId(mangGoc, maCanXoa, tenTruong) {
     return mangMoi;
 }
 
-/**
- * 0.4i. Ham dung chung: Tach ma khoa hoc va email tu muc luu trong EDU_FAVORITES / EDU_RECENT_VIEWED
- */
 function layThongTinMucTheoTaiKhoan(muc) {
     if (typeof muc === 'string') {
         return { courseId: muc, userEmail: '' };
@@ -698,9 +706,6 @@ function layThongTinMucTheoTaiKhoan(muc) {
     return { courseId: '', userEmail: '' };
 }
 
-/**
- * 0.4j. Ham dung chung: Sinh ma Captcha ngau nhien (mac dinh 5 ky tu)
- */
 function taoMaCaptcha(doDai) {
     var soKyTu = doDai || 5;
     var tapKyTu = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -712,9 +717,6 @@ function taoMaCaptcha(doDai) {
     return chuoiMa;
 }
 
-/**
- * 0.4k. Ham dung chung: Chi cho phep nhap ky tu so (0-9) vao o input
- */
 function ganChiChoNhapSo(phanTuNhap) {
     if (!phanTuNhap) {
         return;
@@ -724,9 +726,6 @@ function ganChiChoNhapSo(phanTuNhap) {
     });
 }
 
-/**
- * 0.4l. Ham dung chung: Bat/tat nut Yeu thich, doi bieu tuong tim va hien thi Toast
- */
 function xuLyNutYeuThichChung(maKhoaHoc, phanTuNut) {
     var ketQua = batTatKhoaHocYeuThich(maKhoaHoc);
     if (!ketQua.success) {
@@ -746,9 +745,6 @@ function xuLyNutYeuThichChung(maKhoaHoc, phanTuNut) {
     return daThem;
 }
 
-/**
- * 0.5. Lay email nguoi dung dang dang nhap (tra ve '' neu la khach vang lai)
- */
 function layEmailNguoiDungDangNhap() {
     var phienTab = layPhienRiengCuaTab();
     if (phienTab && phienTab.tabKey === '__admin_tab__') {
@@ -761,10 +757,6 @@ function layEmailNguoiDungDangNhap() {
     return '';
 }
 
-/**
- * 0.5b. Kiem tra trang thai don hang co du dieu kien cap quyen hoc hay khong
- * Chi cac don thanh toan mo phong thanh cong / da kich hoat moi duoc cap quyen.
- */
 function kiemTraTrangThaiDonHopLe(donHang) {
     if (!donHang) {
         return false;
@@ -790,9 +782,6 @@ function kiemTraTrangThaiDonHopLe(donHang) {
         chuoiTrangThai.indexOf('thành công') > -1);
 }
 
-/**
- * 0.6. Kiem tra nguoi dung hien tai da mua khoa hoc voi don hang hop le trong EDU_PURCHASES chua
- */
 function kiemTraDaMuaKhoaHoc(maKhoaHoc, emailChiDinh) {
     var emailHienTai = emailChiDinh ? String(emailChiDinh).trim().toLowerCase() : layEmailNguoiDungDangNhap();
     if (emailHienTai === '') {
@@ -817,15 +806,12 @@ function kiemTraDaMuaKhoaHoc(maKhoaHoc, emailChiDinh) {
     return false;
 }
 
-/**
- * 0.7. Hop nhat gio khach vao tai khoan vua dang nhap & loc bo cac khoa hoc da so huu
- */
 function locBoKhoaHocDaSoHuuKhoiGio() {
     var emailHienTai = layEmailNguoiDungDangNhap();
     if (emailHienTai === '') {
         return 0;
     }
-    var tatCaGio = docDuLieuJSON(KHOA_LUU_GIO_HANG, []);
+    var tatCaGio = layDanhSachAnToan(KHOA_LUU_GIO_HANG);
     var gioTaiKhoan = [];
     var gioKhac = [];
     var gioKhach = [];
@@ -845,7 +831,6 @@ function locBoKhoaHocDaSoHuuKhoiGio() {
         }
     }
 
-    // Hop nhat gio khach vao gio tai khoan (khong trung ma khoa hoc)
     for (var g = 0; g < gioKhach.length; g++) {
         var daCo = false;
         for (var k = 0; k < gioTaiKhoan.length; k++) {
@@ -860,7 +845,6 @@ function locBoKhoaHocDaSoHuuKhoiGio() {
         }
     }
 
-    // Loc bo khoa hoc da so huu khoi gio tai khoan
     var gioCuoiCung = [];
     var soLuongDaLoc = 0;
     for (var j = 0; j < gioTaiKhoan.length; j++) {
@@ -872,17 +856,14 @@ function locBoKhoaHocDaSoHuuKhoiGio() {
     }
 
     if (gioKhach.length > 0 || soLuongDaLoc > 0) {
-        luuDuLieuJSON(KHOA_LUU_GIO_HANG, gioCuoiCung.concat(gioKhac));
+        luuDanhSachAnToan(KHOA_LUU_GIO_HANG, gioCuoiCung.concat(gioKhac));
         capNhatHuyHieuGioHang();
     }
     return soLuongDaLoc;
 }
 
-/**
- * 1. Lay danh sach san pham trong gio hang theo dung tai khoan dang dang nhap (hoac gio khach)
- */
 function layGioHang() {
-    var tatCaGio = docDuLieuJSON(KHOA_LUU_GIO_HANG, []);
+    var tatCaGio = layDanhSachAnToan(KHOA_LUU_GIO_HANG);
     var emailHienTai = layEmailNguoiDungDangNhap();
     var ketQua = [];
     for (var i = 0; i < tatCaGio.length; i++) {
@@ -898,12 +879,9 @@ function layGioHang() {
     return ketQua;
 }
 
-/**
- * 2. Luu mang gio hang cua tai khoan hien tai vao LocalStorage (bao toan gio cua tai khoan khac)
- */
 function luuGioHang(mangGioHang) {
     var emailHienTai = layEmailNguoiDungDangNhap();
-    var tatCaGio = docDuLieuJSON(KHOA_LUU_GIO_HANG, []);
+    var tatCaGio = layDanhSachAnToan(KHOA_LUU_GIO_HANG);
     var gioTaiKhoanKhac = [];
 
     for (var i = 0; i < tatCaGio.length; i++) {
@@ -926,16 +904,13 @@ function luuGioHang(mangGioHang) {
         }
     }
 
-    var daLuu = luuDuLieuJSON(KHOA_LUU_GIO_HANG, mangGanEmail.concat(gioTaiKhoanKhac));
+    var daLuu = luuDanhSachAnToan(KHOA_LUU_GIO_HANG, mangGanEmail.concat(gioTaiKhoanKhac));
     if (daLuu) {
         capNhatHuyHieuGioHang();
     }
     return daLuu;
 }
 
-/**
- * 3. Them khoa hoc vao gio hang (chan mua trung khoa hoc da so huu va kiem tra ket qua luu)
- */
 function themVaoGio(maKhoaHoc, soLuong) {
     var thongTinKhoaHoc = timKhoaHocTheoMa(maKhoaHoc);
 
@@ -985,42 +960,14 @@ function themVaoGio(maKhoaHoc, soLuong) {
     return { success: true, message: 'Đã thêm khóa học "' + thongTinKhoaHoc.title + '" vào giỏ hàng!' };
 }
 
-/**
- * 4. Cap nhat so luong cua mot khoa hoc trong gio hang (toi da 1 cho khoa hoc so)
- */
-function capNhatSoLuongGioHang(maKhoaHoc, soLuongMoi) {
-    var danhSachGio = layGioHang();
-    for (var i = 0; i < danhSachGio.length; i++) {
-        if (danhSachGio[i].id === maKhoaHoc) {
-            var giaTriSoLuong = Number(soLuongMoi);
-            if (giaTriSoLuong <= 0) {
-                danhSachGio.splice(i, 1);
-            } else {
-                danhSachGio[i].quantity = 1;
-            }
-            break;
-        }
-    }
-    return luuGioHang(danhSachGio);
-}
-
-/**
- * 5. Xoa mot khoa hoc khoi gio hang bang vong lap for
- */
 function xoaKhoiGio(maKhoaHoc) {
     return luuGioHang(xoaPhanTuTrongMangTheoId(layGioHang(), maKhoaHoc));
 }
 
-/**
- * 6. Xoa sach toan bo gio hang
- */
 function xoaSachGioHang() {
     return luuGioHang([]);
 }
 
-/**
- * 7. Tinh tong so luong khoa hoc trong gio bang vong lap for
- */
 function demTongSoLuongGioHang() {
     var danhSachGio = layGioHang();
     var tongSoLuong = 0;
@@ -1030,35 +977,15 @@ function demTongSoLuongGioHang() {
     return tongSoLuong;
 }
 
-/**
- * 8. Tinh tong so tien thanh toan cua gio hang bang vong lap for (uu tien gia moi nhat trong catalog)
- */
-function tinhTongTienGioHang() {
-    var danhSachGio = layGioHang();
-    var tongTien = 0;
-    for (var i = 0; i < danhSachGio.length; i++) {
-        var khoaHocHienHanh = typeof timKhoaHocTheoMa === 'function' ? timKhoaHocTheoMa(danhSachGio[i].id) : null;
-        var donGia = khoaHocHienHanh ? Number(khoaHocHienHanh.salePrice) : Number(danhSachGio[i].salePrice || danhSachGio[i].price || 0);
-        if (isNaN(donGia) || donGia < 0) donGia = 0;
-        var soLuong = Number(danhSachGio[i].quantity || 1);
-        tongTien = tongTien + (donGia * soLuong);
-    }
-    return tongTien;
-}
-
-/**
- * 9. Cap nhat so hien thi tren icon Gio hang o thanh Navbar
- */
 function capNhatHuyHieuGioHang() {
     var phanTuHuyHieu = document.getElementById('so-luong-gio-hang');
     if (phanTuHuyHieu) {
-        phanTuHuyHieu.textContent = String(demTongSoLuongGioHang());
+        var tongGio = demTongSoLuongGioHang();
+        phanTuHuyHieu.textContent = String(tongGio);
+        phanTuHuyHieu.hidden = (tongGio <= 0);
     }
 }
 
-/**
- * 10. Quan ly danh sach Khoa hoc Yeu thich (EDU_FAVORITES) tach theo tai khoan dang dang nhap
- */
 function layEmailYeuThichHopLe() {
     var phienTab = layPhienRiengCuaTab();
     if (phienTab && phienTab.tabKey === '__admin_tab__') {
@@ -1080,7 +1007,7 @@ function layDanhSachMaYeuThich() {
     if (emailHienTai === '') {
         return [];
     }
-    var tatCa = docDuLieuJSON(KHOA_LUU_YEU_THICH, []);
+    var tatCa = layDanhSachAnToan(KHOA_LUU_YEU_THICH);
     var ketQua = [];
     for (var i = 0; i < tatCa.length; i++) {
         var thongTin = layThongTinMucTheoTaiKhoan(tatCa[i]);
@@ -1111,7 +1038,7 @@ function batTatKhoaHocYeuThich(maKhoaHoc) {
             message: 'Vui lòng đăng nhập tài khoản để lưu khóa học yêu thích của riêng bạn.'
         };
     }
-    var tatCa = docDuLieuJSON(KHOA_LUU_YEU_THICH, []);
+    var tatCa = layDanhSachAnToan(KHOA_LUU_YEU_THICH);
     var danhSachMoi = [];
     var daTimThay = false;
 
@@ -1130,7 +1057,7 @@ function batTatKhoaHocYeuThich(maKhoaHoc) {
         daThem = true;
     }
 
-    var daLuu = luuDuLieuJSON(KHOA_LUU_YEU_THICH, danhSachMoi);
+    var daLuu = luuDanhSachAnToan(KHOA_LUU_YEU_THICH, danhSachMoi);
     return {
         success: daLuu,
         daThem: daThem,
@@ -1150,11 +1077,8 @@ function layDanhSachKhoaHocYeuThich() {
     return ketQua;
 }
 
-/**
- * 11. Quan ly danh sach Khoa hoc Da xem gan day (EDU_RECENT_VIEWED) tach theo tai khoan
- */
 function layDanhSachMaDaXem() {
-    var tatCa = docDuLieuJSON(KHOA_LUU_DA_XEM, []);
+    var tatCa = layDanhSachAnToan(KHOA_LUU_DA_XEM);
     var emailHienTai = layEmailNguoiDungDangNhap();
     var ketQua = [];
     for (var i = 0; i < tatCa.length; i++) {
@@ -1170,7 +1094,7 @@ function themKhoaHocVuaXem(maKhoaHoc) {
     if (!maKhoaHoc) {
         return false;
     }
-    var tatCa = docDuLieuJSON(KHOA_LUU_DA_XEM, []);
+    var tatCa = layDanhSachAnToan(KHOA_LUU_DA_XEM);
     var emailHienTai = layEmailNguoiDungDangNhap();
     var danhSachKhac = [];
     var danhSachCuaToi = [{ courseId: maKhoaHoc, userEmail: emailHienTai }];
@@ -1186,7 +1110,7 @@ function themKhoaHocVuaXem(maKhoaHoc) {
         }
     }
 
-    return luuDuLieuJSON(KHOA_LUU_DA_XEM, danhSachCuaToi.concat(danhSachKhac));
+    return luuDanhSachAnToan(KHOA_LUU_DA_XEM, danhSachCuaToi.concat(danhSachKhac));
 }
 
 function layDanhSachKhoaHocVuaXem() {
@@ -1201,29 +1125,22 @@ function layDanhSachKhoaHocVuaXem() {
     return ketQua;
 }
 
-/**
- * 12. Quan ly Lich su Don hang / Giao dich mo phong (EDU_PURCHASES)
- */
 function layTatCaDonHang() {
     var kiemTra = docDuLieuJSONCoTrangThai(KHOA_LUU_DON_HANG, true);
     return kiemTra.duLieu;
 }
 
 function luuTatCaDonHang(mangDonHang) {
-    return luuDuLieuJSON(KHOA_LUU_DON_HANG, mangDonHang);
+    return luuDanhSachAnToan(KHOA_LUU_DON_HANG, mangDonHang);
 }
 
-/**
- * 13. Quan ly Danh gia sao cho tung khoa hoc (EDU_REVIEWS)
- * Rang buoc nhat quan: Chi tai khoan da mua khoa hoc voi don hang hop le moi duoc danh gia (1 lan/khoa hoc).
- */
 function layTatCaDanhGia() {
     var kiemTra = docDuLieuJSONCoTrangThai(KHOA_LUU_DANH_GIA, true);
     return kiemTra.duLieu;
 }
 
 function luuTatCaDanhGia(mangDanhGia) {
-    return luuDuLieuJSON(KHOA_LUU_DANH_GIA, mangDanhGia);
+    return luuDanhSachAnToan(KHOA_LUU_DANH_GIA, mangDanhGia);
 }
 
 function layDanhGiaCuaKhoaHoc(maKhoaHoc) {
@@ -1319,16 +1236,13 @@ function themDanhGiaKhoaHoc(maKhoaHoc, soSaoNhap, noiDungBinhLuan, tenNguoiDanhG
     return { success: true, message: 'Đánh giá khóa học (' + soSao + ' sao) thành công!' };
 }
 
-/**
- * 14. Quan ly tin nhan Lien he luu tru mo phong (EDU_CONTACTS)
- */
 function layTatCaLienHe() {
     var kiemTra = docDuLieuJSONCoTrangThai(KHOA_LUU_LIEN_HE, true);
     return kiemTra.duLieu;
 }
 
 function luuTatCaLienHe(mangLienHe) {
-    return luuDuLieuJSON(KHOA_LUU_LIEN_HE, mangLienHe);
+    return luuDanhSachAnToan(KHOA_LUU_LIEN_HE, mangLienHe);
 }
 
 function luuLienHeMoi(hoTen, email, tieuDe, noiDung) {
@@ -1363,83 +1277,109 @@ function luuLienHeMoi(hoTen, email, tieuDe, noiDung) {
     };
 }
 
-/**
- * 15. Ham dung chung tao HTML the khoa hoc (giam trung lap code giua home.js va courses.js)
- */
-function taoMaHTMLTheKhoaHoc(khoaHoc, tienToLop, tuyChon) {
-    var nhomLop = tienToLop || 'trang-chu';
-    var daYeuThich = kiemTraKhoaHocYeuThich(khoaHoc.id);
-    var lopBieuTuongTim = daYeuThich ? 'bi-heart-fill text-danger' : 'bi-heart text-secondary';
-    var soLuotXem = Number(khoaHoc.views || 0);
-    var soLuotClick = Number(khoaHoc.clicks || 0);
-    var chuoiDiemSao = dinhDangDiemDanhGia(khoaHoc);
-    var anhAnToan = kiemTraDuongDanAnToan(khoaHoc.image, '');
-    var maAnToan = maHoaHTML(khoaHoc.id);
-    var maUrl = encodeURIComponent(khoaHoc.id || '');
-    var tieuDeAnToan = maHoaHTML(khoaHoc.title);
-    var nhanClick = (nhomLop === 'danh-sach') ? ' lượt click' : ' click';
-
-    var maHTML = '';
-    maHTML += '<article class="card shadow-sm border-0 the-khoa-hoc">';
-    maHTML += '  <div class="position-relative">';
-    maHTML += '    <a href="' + layDuongDanTrang('course-detail.html?id=' + maUrl) + '" class="lien-ket-dem-click-' + nhomLop + '" data-ma-khoa-hoc="' + maAnToan + '">';
-    maHTML += '      <img src="' + maHoaHTML(anhAnToan) + '" class="card-img-top" alt="' + tieuDeAnToan + '">';
-    maHTML += '    </a>';
-    if (tuyChon && tuyChon.hienNhanDaSoHuu && kiemTraDaMuaKhoaHoc(khoaHoc.id)) {
-        maHTML += '    <strong class="badge bg-success position-absolute top-0 start-0 m-2 shadow-sm">Đã sở hữu</strong>';
+function taoHTMLTheKhoaHoc(khoaHoc, duongDanGoc, danhSachYeuThich) {
+    if (!khoaHoc || !khoaHoc.id) {
+        return '';
     }
-    maHTML += '    <button type="button" class="btn btn-light btn-sm position-absolute top-0 end-0 m-2 rounded-circle shadow-sm nut-yeu-thich-' + nhomLop + '" data-ma-khoa-hoc="' + maAnToan + '" title="Lưu yêu thích">';
-    maHTML += '      <i class="bi ' + lopBieuTuongTim + '"></i>';
-    maHTML += '    </button>';
-    maHTML += '  </div>';
-    maHTML += '  <div class="than-the-khoa-hoc">';
-    maHTML += '    <div class="thong-tin-phu-khoa-hoc">';
-    maHTML += '      <div class="d-flex flex-wrap gap-1"><small class="badge bg-primary-subtle text-primary fw-semibold">' + maHoaHTML(khoaHoc.category) + '</small><small class="badge bg-light text-secondary border fw-semibold">' + maHoaHTML(khoaHoc.level || 'Cơ bản') + '</small></div>';
-    maHTML += '      <small class="text-warning fw-bold"><i class="bi bi-star-fill me-1"></i>' + maHoaHTML(chuoiDiemSao) + '</small>';
-    maHTML += '    </div>';
-    maHTML += '    <h5 class="card-title fw-bold fs-6 mb-1">';
-    maHTML += '      <a href="' + layDuongDanTrang('course-detail.html?id=' + maUrl) + '" class="text-dark text-decoration-none lien-ket-dem-click-' + nhomLop + '" data-ma-khoa-hoc="' + maAnToan + '">' + tieuDeAnToan + '</a>';
-    maHTML += '    </h5>';
-    maHTML += '    <p class="card-text text-muted small mb-1">GV: ' + maHoaHTML(khoaHoc.instructor) + '</p>';
-    maHTML += '    <div class="text-secondary small mb-1"><i class="bi bi-clock me-1 text-info"></i>' + maHoaHTML(khoaHoc.duration || '12 giờ học') + ' (' + Number(khoaHoc.lessonsCount || 20) + ' bài)</div>';
-    maHTML += '    <div class="thong-tin-phu-khoa-hoc text-muted small">';
-    maHTML += '      <small><i class="bi bi-eye me-1 text-primary"></i>' + soLuotXem + ' lượt xem</small>';
-    maHTML += '      <small><i class="bi bi-hand-index-thumb me-1 text-success"></i>' + soLuotClick + nhanClick + '</small>';
-    maHTML += '    </div>';
-    maHTML += '    <div class="chan-the-khoa-hoc">';
-    var giaGocSo = Number(khoaHoc.originalPrice || 0);
-    var giaBanSo = Number(khoaHoc.salePrice || 0);
-    var phanTramGiam = (giaGocSo > giaBanSo && giaGocSo > 0) ? Math.round(((giaGocSo - giaBanSo) / giaGocSo) * 100) : 0;
 
-    maHTML += '      <div class="nhom-gia-khoa-hoc">';
-    if (giaBanSo === 0) {
-        maHTML += '        <strong class="text-success fs-5">Miễn phí</strong>';
-        maHTML += '        <small class="badge bg-success-subtle text-success fw-bold">0đ</small>';
-    } else {
-        maHTML += '        <strong class="text-danger fs-5">' + maHoaHTML(dinhDangTienVND(giaBanSo)) + '</strong>';
-        if (giaGocSo > giaBanSo) {
-            maHTML += '        <del class="text-muted small">' + maHoaHTML(dinhDangTienVND(giaGocSo)) + '</del>';
-        }
-        if (phanTramGiam > 0) {
-            maHTML += '        <small class="badge bg-danger-subtle text-danger fw-bold">-' + phanTramGiam + '%</small>';
-        }
-    }
-    maHTML += '      </div>';
-    maHTML += '      <div class="nhom-nut-khoa-hoc">';
-    maHTML += '        <button type="button" class="btn btn-primary btn-sm nut-them-gio-' + nhomLop + '" data-ma-khoa-hoc="' + maAnToan + '">';
-    maHTML += '          <i class="bi bi-cart-plus me-1"></i> Thêm vào giỏ';
-    maHTML += '        </button>';
-    maHTML += '        <a href="' + layDuongDanTrang('course-detail.html?id=' + maUrl) + '" class="btn btn-outline-secondary btn-sm lien-ket-dem-click-' + nhomLop + '" data-ma-khoa-hoc="' + maAnToan + '">Xem chi tiết</a>';
-    maHTML += '      </div>';
-    maHTML += '    </div>';
-    maHTML += '  </div>';
+    var duongDanChiTiet = taoDuongDanChiTietTheKhoaHoc(khoaHoc, duongDanGoc);
+    var daYeuThich = kiemTraTrongDanhSachYeuThich(khoaHoc.id, danhSachYeuThich);
+    var maKhoaHoc = maHoaHTML(khoaHoc.id);
+    var maHTML = '<article class="card shadow-sm border-0 the-khoa-hoc">';
+    maHTML += taoHTMLAnhTheKhoaHoc(khoaHoc, duongDanChiTiet, maKhoaHoc, daYeuThich);
+    maHTML += taoHTMLNoiDungTheKhoaHoc(khoaHoc, duongDanChiTiet, maKhoaHoc, daYeuThich);
     maHTML += '</article>';
     return maHTML;
 }
 
-/**
- * 16. Kiem tra quyen gui danh gia sao cua nguoi dung hien tai
- */
+function taoDuongDanChiTietTheKhoaHoc(khoaHoc, duongDanGoc) {
+    var tepDich = String(duongDanGoc || 'course-detail.html').trim();
+    var tepThuong = tepDich.toLowerCase();
+    if (tepDich === '' || tepThuong.indexOf('http:') === 0 || tepThuong.indexOf('https:') === 0 || tepThuong.indexOf('javascript:') === 0 || tepThuong.indexOf('data:') === 0 || tepDich.indexOf('//') === 0) {
+        tepDich = 'course-detail.html';
+    }
+    var maKhoaHoc = encodeURIComponent(String(khoaHoc.id));
+    return maHoaHTML(layDuongDanTrang(tepDich + '?id=' + maKhoaHoc));
+}
+
+function kiemTraTrongDanhSachYeuThich(maKhoaHoc, danhSachYeuThich) {
+    if (!Array.isArray(danhSachYeuThich)) {
+        return kiemTraKhoaHocYeuThich(maKhoaHoc);
+    }
+
+    for (var i = 0; i < danhSachYeuThich.length; i++) {
+        var muc = danhSachYeuThich[i];
+        var maTrongDanhSach = muc && typeof muc === 'object' ? (muc.courseId || muc.id) : muc;
+        if (String(maTrongDanhSach || '') === String(maKhoaHoc)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function taoHTMLAnhTheKhoaHoc(khoaHoc, duongDanChiTiet, maKhoaHoc, daYeuThich) {
+    var anhAnToan = maHoaHTML(kiemTraDuongDanAnToan(khoaHoc.image, ''));
+    var tieuDe = maHoaHTML(khoaHoc.title || '');
+    var maHTML = '<div class="position-relative">';
+    maHTML += '<a href="' + duongDanChiTiet + '" class="lien-ket-dem-click-khoa-hoc" data-ma-khoa-hoc="' + maKhoaHoc + '">';
+    maHTML += '<img src="' + anhAnToan + '" class="card-img-top" alt="' + tieuDe + '"></a>';
+    maHTML += '<button type="button" class="btn btn-light btn-sm position-absolute top-0 end-0 m-2 rounded-circle shadow-sm nut-yeu-thich-khoa-hoc" data-ma-khoa-hoc="' + maKhoaHoc + '" title="L&#432;u y&#234;u th&#237;ch">';
+    maHTML += '<i class="bi ' + (daYeuThich ? 'bi-heart-fill text-danger' : 'bi-heart text-secondary') + '"></i></button>';
+    maHTML += '</div>';
+    return maHTML;
+}
+
+function taoHTMLNoiDungTheKhoaHoc(khoaHoc, duongDanChiTiet, maKhoaHoc, daYeuThich) {
+    var diemDanhGia = maHoaHTML(dinhDangDiemDanhGia(khoaHoc));
+    var danhMuc = maHoaHTML(khoaHoc.category || '');
+    var capDo = maHoaHTML(khoaHoc.level || 'C\u01a1 b\u1ea3n');
+    var tenKhoaHoc = maHoaHTML(khoaHoc.title || '');
+    var giangVien = maHoaHTML(khoaHoc.instructor || '');
+    var luotXem = Number(khoaHoc.views || 0);
+    var luotClick = Number(khoaHoc.clicks || 0);
+    var maHTML = '<div class="than-the-khoa-hoc"><div class="thong-tin-phu-khoa-hoc">';
+    maHTML += '<div class="d-flex flex-wrap gap-1"><small class="badge bg-primary-subtle text-primary fw-semibold">' + danhMuc + '</small><small class="badge bg-light text-secondary border fw-semibold">' + capDo + '</small></div>';
+    maHTML += '<small class="text-warning fw-bold"><i class="bi bi-star-fill me-1"></i>' + diemDanhGia + '</small></div>';
+    maHTML += '<h5 class="card-title fw-bold fs-6 mb-1"><a href="' + duongDanChiTiet + '" class="text-dark text-decoration-none lien-ket-dem-click-khoa-hoc" data-ma-khoa-hoc="' + maKhoaHoc + '">' + tenKhoaHoc + '</a></h5>';
+    maHTML += '<p class="card-text text-muted small mb-1">GV: ' + giangVien + '</p>';
+    maHTML += '<div class="text-secondary small mb-1">' + maHoaHTML(khoaHoc.duration || '12 gi\u1edd h\u1ecdc') + ' (' + Number(khoaHoc.lessonsCount || 20) + ' b&#224;i)</div>';
+    maHTML += '<div class="thong-tin-phu-khoa-hoc text-muted small"><small>' + luotXem + ' l&#432;&#7907;t xem</small><small>' + luotClick + ' l\u01b0\u1ee3t click</small></div>';
+    maHTML += '<div class="chan-the-khoa-hoc">' + taoHTMLGiaVaNutKhoaHoc(khoaHoc, duongDanChiTiet, maKhoaHoc, daYeuThich) + '</div></div>';
+    return maHTML;
+}
+
+function taoHTMLGiaVaNutKhoaHoc(khoaHoc, duongDanChiTiet, maKhoaHoc, daYeuThich) {
+    var giaGoc = Number(khoaHoc.originalPrice || 0);
+    var giaBan = Number(khoaHoc.salePrice || 0);
+    var phanTramGiam = giaGoc > giaBan && giaGoc > 0 ? Math.round((giaGoc - giaBan) * 100 / giaGoc) : 0;
+    var giaHTML = giaBan === 0 ? '<strong class="text-success fs-5">Mi&#7877;n ph&#237;</strong>' : '<strong class="text-danger fs-5">' + maHoaHTML(dinhDangTienVND(giaBan)) + '</strong>';
+    if (giaGoc > giaBan && giaBan > 0) giaHTML += '<del class="text-muted small">' + maHoaHTML(dinhDangTienVND(giaGoc)) + '</del>';
+    if (phanTramGiam > 0) giaHTML += '<small class="badge bg-danger-subtle text-danger fw-bold">-' + phanTramGiam + '%</small>';
+    var maHTML = '<div class="nhom-gia-khoa-hoc">' + giaHTML + '</div><div class="nhom-nut-khoa-hoc">';
+    maHTML += '<button type="button" class="btn btn-primary btn-sm nut-them-gio-khoa-hoc" data-ma-khoa-hoc="' + maKhoaHoc + '"><i class="bi bi-cart-plus me-1"></i> Th&#234;m v&#224;o gi&#7887;</button>';
+    maHTML += '<a href="' + duongDanChiTiet + '" class="btn btn-outline-secondary btn-sm lien-ket-dem-click-khoa-hoc" data-ma-khoa-hoc="' + maKhoaHoc + '">Xem chi ti&#7871;t</a></div>';
+    return maHTML;
+}
+
+function taoMaHTMLTheKhoaHoc(khoaHoc, tienToLop, tuyChon) {
+    if (!khoaHoc || !khoaHoc.id) {
+        return '';
+    }
+
+    var nhomLop = tienToLop || 'trang-chu';
+    if (nhomLop !== 'trang-chu' && nhomLop !== 'danh-sach' && nhomLop !== 'chi-tiet') {
+        nhomLop = 'trang-chu';
+    }
+    var maHTML = taoHTMLTheKhoaHoc(khoaHoc, 'course-detail.html', layDanhSachMaYeuThich());
+    maHTML = maHTML.split('lien-ket-dem-click-khoa-hoc').join('lien-ket-dem-click-khoa-hoc lien-ket-dem-click-' + nhomLop);
+    maHTML = maHTML.split('nut-yeu-thich-khoa-hoc').join('nut-yeu-thich-khoa-hoc nut-yeu-thich-' + nhomLop);
+    maHTML = maHTML.split('nut-them-gio-khoa-hoc').join('nut-them-gio-khoa-hoc nut-them-gio-' + nhomLop);
+    if (tuyChon && tuyChon.hienNhanDaSoHuu && kiemTraDaMuaKhoaHoc(khoaHoc.id)) {
+        maHTML = maHTML.replace('</a><button', '</a><strong class="badge bg-success position-absolute top-0 start-0 m-2 shadow-sm">&#272;&#227; s&#7903; h&#7919;u</strong><button');
+    }
+    return maHTML;
+}
+
 function kiemTraQuyenGuiDanhGia(maKhoaHoc) {
     var nguoiDung = layNguoiDungHienTai();
     if (!nguoiDung || !nguoiDung.email) {
@@ -1462,9 +1402,6 @@ function kiemTraQuyenGuiDanhGia(maKhoaHoc) {
     return { duocPhep: true, lyDo: 'Bạn đủ điều kiện đánh giá khóa học này.' };
 }
 
-/**
- * 17. Quan ly Trang thai Khoa hoc, Danh muc (EDU_CATEGORIES) va Ma giam gia (EDU_COUPONS)
- */
 function kiemTraKhoaHocDangMo(khoaHoc) {
     if (!khoaHoc) {
         return false;
@@ -1540,7 +1477,7 @@ function khoiTaoDanhMucMacDinh() {
             });
         }
     }
-    return luuDuLieuJSON(KHOA_LUU_DANH_MUC, danhSachMoi);
+    return luuDanhSachAnToan(KHOA_LUU_DANH_MUC, danhSachMoi);
 }
 
 function layTatCaDanhMuc() {
@@ -1557,7 +1494,7 @@ function luuTatCaDanhMuc(mangDanhMuc) {
     if (kiemTra.tonTai && !kiemTra.hopLe) {
         return false;
     }
-    return luuDuLieuJSON(KHOA_LUU_DANH_MUC, mangDanhMuc);
+    return luuDanhSachAnToan(KHOA_LUU_DANH_MUC, mangDanhMuc);
 }
 
 function layDanhMucDangMo() {
@@ -1603,7 +1540,7 @@ function khoiTaoMaGiamGiaMacDinh() {
             updatedAt: ngayTao
         }
     ];
-    return luuDuLieuJSON(KHOA_LUU_MA_GIAM_GIA, macDinh);
+    return luuDanhSachAnToan(KHOA_LUU_MA_GIAM_GIA, macDinh);
 }
 
 function layTatCaMaGiamGia() {
@@ -1620,7 +1557,7 @@ function luuTatCaMaGiamGia(mangMa) {
     if (kiemTra.tonTai && !kiemTra.hopLe) {
         return false;
     }
-    return luuDuLieuJSON(KHOA_LUU_MA_GIAM_GIA, mangMa);
+    return luuDanhSachAnToan(KHOA_LUU_MA_GIAM_GIA, mangMa);
 }
 
 function tinhGiamGiaVoucher(maVoucher, tongTamTinh) {
@@ -1708,51 +1645,12 @@ function tangLuotDungMaGiamGia(maVoucher) {
     return luuTatCaMaGiamGia(danhSach);
 }
 
-/**
- * 17b. Khoi phuc toan bo du lieu mau chi xoa dung cac khoa EDU_* (KHONG dung localStorage.clear())
- */
-function khoiPhucToanBoDuLieuMau() {
-    var cacKhoaDuAn = [
-        'EDU_COURSES',
-        'EDU_DATA_SCHEMA_VERSION',
-        'EDU_COURSES_BACKUP',
-        'EDU_CATEGORIES',
-        'EDU_COUPONS',
-        'EDU_PURCHASES',
-        'EDU_CART_ITEMS',
-        'EDU_FAVORITES',
-        'EDU_RECENT_VIEWED',
-        'EDU_REVIEWS',
-        'EDU_CONTACTS',
-        'EDU_ANALYTICS_LOGS',
-        'EDU_LEARNING_PROGRESS',
-        'EDU_CERTIFICATES',
-        'EDU_PENDING_TOAST'
-    ];
-    for (var i = 0; i < cacKhoaDuAn.length; i++) {
-        xoaDuLieuKho(cacKhoaDuAn[i]);
-    }
-    if (typeof khoiTaoDuLieuKhoaHoc === 'function') {
-        khoiTaoDuLieuKhoaHoc();
-    }
-    khoiTaoDanhMucMacDinh();
-    khoiTaoMaGiamGiaMacDinh();
-    if (typeof damBaoTaiKhoanQuanTri === 'function') {
-        damBaoTaiKhoanQuanTri();
-    }
-    capNhatHuyHieuGioHang();
-    return true;
-}
-
-/**
- * 18. Lay tien do hoc tap mo phong (0, 50, 100) theo tai khoan va ma khoa hoc
- */
 function layTienDoHocTap(maKhoaHoc) {
     var emailHienTai = layEmailNguoiDungDangNhap();
     if (emailHienTai === '' || !kiemTraDaMuaKhoaHoc(maKhoaHoc, emailHienTai)) {
         return 0;
     }
-    var tatCaTienDo = docDuLieuJSON(KHOA_LUU_TIEN_DO_HOC, []);
+    var tatCaTienDo = layDanhSachAnToan(KHOA_LUU_TIEN_DO_HOC);
     for (var i = 0; i < tatCaTienDo.length; i++) {
         var muc = tatCaTienDo[i];
         if (muc && muc.courseId === maKhoaHoc && muc.userEmail === emailHienTai) {
@@ -1762,9 +1660,6 @@ function layTienDoHocTap(maKhoaHoc) {
     return 0;
 }
 
-/**
- * 19. Cap nhat tien do hoc tap mo phong (chi cap nhat khi da so huu hop le va kiem tra ket qua luu)
- */
 function capNhatTienDoHocTap(maKhoaHoc, phanTramMoi) {
     var emailHienTai = layEmailNguoiDungDangNhap();
     if (emailHienTai === '' || !kiemTraDaMuaKhoaHoc(maKhoaHoc, emailHienTai)) {
@@ -1774,7 +1669,7 @@ function capNhatTienDoHocTap(maKhoaHoc, phanTramMoi) {
     if (isNaN(mucPhanTram) || mucPhanTram < 0) mucPhanTram = 0;
     if (mucPhanTram > 100) mucPhanTram = 100;
 
-    var tatCaTienDo = docDuLieuJSON(KHOA_LUU_TIEN_DO_HOC, []).slice();
+    var tatCaTienDo = layDanhSachAnToan(KHOA_LUU_TIEN_DO_HOC).slice();
     var daTimThay = false;
     var ketQuaCuoi = mucPhanTram;
 
@@ -1803,7 +1698,7 @@ function capNhatTienDoHocTap(maKhoaHoc, phanTramMoi) {
         });
     }
 
-    var daLuu = luuDuLieuJSON(KHOA_LUU_TIEN_DO_HOC, tatCaTienDo);
+    var daLuu = luuDanhSachAnToan(KHOA_LUU_TIEN_DO_HOC, tatCaTienDo);
     return {
         success: daLuu,
         percent: daLuu ? ketQuaCuoi : 0,
@@ -1813,16 +1708,10 @@ function capNhatTienDoHocTap(maKhoaHoc, phanTramMoi) {
 
 var KHOA_LUU_CHUNG_NHAN = 'EDU_CERTIFICATES';
 
-/**
- * 20. Lay danh sach chung nhan hoan thanh da luu trong LocalStorage
- */
 function layTatCaChungNhan() {
-    return docDuLieuJSON(KHOA_LUU_CHUNG_NHAN, []);
+    return layDanhSachAnToan(KHOA_LUU_CHUNG_NHAN);
 }
 
-/**
- * 21. Tim hoac cap moi chung nhan hoan thanh (chi cap 1 lan duy nhat khi du dieu kien)
- */
 function layHoacCapChungNhanKhoaHoc(maKhoaHoc) {
     var nguoiDung = layNguoiDungHienTai();
     if (!nguoiDung || !nguoiDung.email) {
@@ -1856,7 +1745,7 @@ function layHoacCapChungNhanKhoaHoc(maKhoaHoc) {
     };
 
     danhSach.push(banGhiMoi);
-    if (!luuDuLieuJSON(KHOA_LUU_CHUNG_NHAN, danhSach)) {
+    if (!luuDanhSachAnToan(KHOA_LUU_CHUNG_NHAN, danhSach)) {
         return { hopLe: false, thongBao: 'Không thể lưu bản ghi chứng nhận vào LocalStorage.' };
     }
     return { hopLe: true, chungNhan: banGhiMoi, moiCap: true };
@@ -1870,7 +1759,6 @@ function layHoacCapChungNhanKhoaHoc(maKhoaHoc) {
 var KHOA_MA_KHACH_CUC_BO = 'EDU_GUEST_ID';
 var KHOA_NHAT_KY_LUOT_XEM = 'EDU_VIEW_LOGS';
 var KHOA_NHAT_KY_THEM_GIO = 'EDU_CART_LOGS';
-var KHOA_CAU_HINH_NOI_BAT = 'EDU_FEATURED_CONFIG';
 var KHOA_DUONG_DAN_QUAY_LAI = 'EDU_RETURN_URL';
 var SO_MS_MOT_NGAY = 86400000;
 
@@ -1946,25 +1834,11 @@ function donBanGhiQua180Ngay(danhSach) {
     return ketQua;
 }
 
-function kiemTraKhoaHocDuDieuKienCongKhai(khoaHoc) {
-    if (!khoaHoc || !khoaHoc.id || String(khoaHoc.id).trim() === '') {
-        return false;
-    }
-    if (khoaHoc.isDeleted === true || khoaHoc.isArchived === true) {
-        return false;
-    }
-    var tt = khoaHoc.status ? String(khoaHoc.status).trim().toLowerCase() : 'published';
-    return (tt === 'published' || tt === 'active');
-}
-
-/**
- * Ghi nhan luot xem khoa hoc: gioi han toi da 1 luot/nguoi/khoa/ngay, tu don >180 ngay
- */
 function ghiNhanLuotXemKhoaHoc(maKhoaHoc) {
     if (!maKhoaHoc) return false;
     var viewerId = layHoacTaoMaNguoiXem();
     var homNay = layChuoiNgayHienTaiAnToan();
-    var danhSach = donBanGhiQua180Ngay(docDuLieuJSON(KHOA_NHAT_KY_LUOT_XEM, []));
+    var danhSach = donBanGhiQua180Ngay(layDanhSachAnToan(KHOA_NHAT_KY_LUOT_XEM));
 
     for (var i = 0; i < danhSach.length; i++) {
         if (danhSach[i].courseId === maKhoaHoc &&
@@ -1980,419 +1854,363 @@ function ghiNhanLuotXemKhoaHoc(maKhoaHoc) {
         dateISO: homNay,
         timestamp: Date.now()
     });
-    luuDuLieuJSON(KHOA_NHAT_KY_LUOT_XEM, danhSach);
+    luuDanhSachAnToan(KHOA_NHAT_KY_LUOT_XEM, danhSach);
     return true;
 }
 
-/**
- * Ghi nhan luot them vao gio hang (khong ghi lap neu khoa da co trong gio)
- */
 function ghiNhanLuotThemGio(maKhoaHoc) {
     if (!maKhoaHoc) return false;
     var viewerId = layHoacTaoMaNguoiXem();
     var homNay = layChuoiNgayHienTaiAnToan();
-    var danhSach = donBanGhiQua180Ngay(docDuLieuJSON(KHOA_NHAT_KY_THEM_GIO, []));
+    var danhSach = donBanGhiQua180Ngay(layDanhSachAnToan(KHOA_NHAT_KY_THEM_GIO));
     danhSach.push({
         courseId: String(maKhoaHoc),
         viewerId: viewerId,
         dateISO: homNay,
         timestamp: Date.now()
     });
-    return luuDuLieuJSON(KHOA_NHAT_KY_THEM_GIO, danhSach);
+    return luuDanhSachAnToan(KHOA_NHAT_KY_THEM_GIO, danhSach);
 }
 
-function layCauHinhNoiBatMacDinh() {
-    return {
-        mode: 'hybrid',
-        maxItems: 6,
-        minAutoScore: 50,
-        pinnedCourseIds: [],
-        excludedCourseIds: []
+function locIconBootstrapAnToan(lopIcon) {
+    if (!lopIcon || typeof lopIcon !== 'string') {
+        return 'bi-grid-fill';
+    }
+    var sach = lopIcon.trim();
+    if (/^bi-[a-z0-9-]+$/.test(sach)) {
+        return sach;
+    }
+    return 'bi-grid-fill';
+}
+
+function layIconMacDinhChuyenNganh(tenDanhMuc) {
+    var bangIcon = {
+        'frontend': 'bi-window-sidebar',
+        'javascript': 'bi-filetype-js',
+        'database': 'bi-database-check',
+        'cong cu': 'bi-git',
+        'phan tich he thong': 'bi-diagram-3-fill',
+        'ky nang mem': 'bi-people-fill'
     };
+    var khoa = boDauTiengViet(tenDanhMuc || '');
+    return bangIcon[khoa] || 'bi-grid-fill';
 }
 
-function layCauHinhNoiBat() {
-    var macDinh = layCauHinhNoiBatMacDinh();
-    var ketQua = docDuLieuJSONCoTrangThai(KHOA_CAU_HINH_NOI_BAT, false);
-    if (!ketQua.tonTai || !ketQua.hopLe || !ketQua.duLieu || typeof ketQua.duLieu !== 'object') {
-        return macDinh;
-    }
-    var cfg = ketQua.duLieu;
-    var cheDo = (cfg.mode === 'hybrid' || cfg.mode === 'automatic' || cfg.mode === 'manual') ? cfg.mode : 'hybrid';
-    var toiDa = parseInt(cfg.maxItems, 10);
-    if (isNaN(toiDa) || toiDa < 1 || toiDa > 12) toiDa = 6;
-    var nguong = Number(cfg.minAutoScore);
-    if (isNaN(nguong) || nguong < 0 || nguong > 100) nguong = 50;
-
-    var gGhim = Array.isArray(cfg.pinnedCourseIds) ? cfg.pinnedCourseIds.slice() : [];
-    var gLoai = Array.isArray(cfg.excludedCourseIds) ? cfg.excludedCourseIds.slice() : [];
-    return {
-        mode: cheDo,
-        maxItems: toiDa,
-        minAutoScore: nguong,
-        pinnedCourseIds: gGhim,
-        excludedCourseIds: gLoai
-    };
-}
-
-function luuCauHinhNoiBat(cauHinh) {
-    var chuan = layCauHinhNoiBatMacDinh();
-    if (cauHinh && typeof cauHinh === 'object') {
-        if (cauHinh.mode === 'hybrid' || cauHinh.mode === 'automatic' || cauHinh.mode === 'manual') {
-            chuan.mode = cauHinh.mode;
-        }
-        var toiDa = parseInt(cauHinh.maxItems, 10);
-        if (!isNaN(toiDa) && toiDa >= 1 && toiDa <= 12) chuan.maxItems = toiDa;
-        var nguong = Number(cauHinh.minAutoScore);
-        if (!isNaN(nguong) && nguong >= 0 && nguong <= 100) chuan.minAutoScore = nguong;
-        if (Array.isArray(cauHinh.pinnedCourseIds)) chuan.pinnedCourseIds = cauHinh.pinnedCourseIds.slice();
-        if (Array.isArray(cauHinh.excludedCourseIds)) chuan.excludedCourseIds = cauHinh.excludedCourseIds.slice();
-    }
-    return luuDuLieuJSON(KHOA_CAU_HINH_NOI_BAT, chuan);
-}
-
-/**
- * Bang xep hang 1: Khoa hoc duoc quan tam nhat (Xu huong 30 ngay)
- * Diem Quan Tam = (Them gio x 3) + (Yeu thich x 2) + (Luot xem x 1)
- */
-function tinhBangXepHangQuanTam30Ngay(gioiHan) {
-    var moc30Ngay = Date.now() - (30 * SO_MS_MOT_NGAY);
-    var tatCaKhoaHoc = typeof layTatCaKhoaHoc === 'function' ? layTatCaKhoaHoc() : docDuLieuJSON(KHOA_LUU_KHOA_HOC, []);
-    var nhatKyXem = docDuLieuJSON(KHOA_NHAT_KY_LUOT_XEM, []);
-    var nhatKyGio = docDuLieuJSON(KHOA_NHAT_KY_THEM_GIO, []);
-    var dsYeuThich = docDuLieuJSON(KHOA_LUU_YEU_THICH, []);
-
-    var demXem = {};
-    var demGio = {};
-    var demThich = {};
-
-    for (var i = 0; i < nhatKyXem.length; i++) {
-        var x = nhatKyXem[i];
-        if (!x || !x.courseId) continue;
-        var tsX = Number(x.timestamp || 0) || (x.dateISO ? Date.parse(x.dateISO + 'T00:00:00') : 0);
-        if (tsX >= moc30Ngay) {
-            demXem[x.courseId] = (demXem[x.courseId] || 0) + 1;
-        }
-    }
-
-    for (var j = 0; j < nhatKyGio.length; j++) {
-        var g = nhatKyGio[j];
-        if (!g || !g.courseId) continue;
-        var tsG = Number(g.timestamp || 0) || (g.dateISO ? Date.parse(g.dateISO + 'T00:00:00') : 0);
-        if (tsG >= moc30Ngay) {
-            demGio[g.courseId] = (demGio[g.courseId] || 0) + 1;
-        }
-    }
-
-    var capThichDaDem = {};
-    for (var k = 0; k < dsYeuThich.length; k++) {
-        var fav = dsYeuThich[k];
-        var ttFav = layThongTinMucTheoTaiKhoan(fav);
-        if (!ttFav.courseId) continue;
-        var tsF = (fav && typeof fav === 'object') ? (Number(fav.timestamp || 0) || (fav.dateISO ? Date.parse(fav.dateISO + 'T00:00:00') : 0)) : 0;
-        if (tsF >= moc30Ngay) {
-            var khoaCap = ttFav.userEmail + '|' + ttFav.courseId;
-            if (!capThichDaDem[khoaCap]) {
-                capThichDaDem[khoaCap] = true;
-                demThich[ttFav.courseId] = (demThich[ttFav.courseId] || 0) + 1;
-            }
-        }
-    }
-
-    var ketQua = [];
-    for (var c = 0; c < tatCaKhoaHoc.length; c++) {
-        var kh = tatCaKhoaHoc[c];
-        if (!kiemTraKhoaHocDuDieuKienCongKhai(kh)) continue;
-        var luotGio = demGio[kh.id] || 0;
-        var luotThich = demThich[kh.id] || 0;
-        var luotXem = demXem[kh.id] || 0;
-        var diemQuanTam = (luotGio * 3) + (luotThich * 2) + (luotXem * 1);
-        if (diemQuanTam > 0) {
-            ketQua.push({
-                khoaHoc: kh,
-                luotThemGio: luotGio,
-                luotYeuThich: luotThich,
-                luotXem: luotXem,
-                diemQuanTam: diemQuanTam
-            });
-        }
-    }
-
-    ketQua.sort(function(a, b) {
-        if (b.diemQuanTam !== a.diemQuanTam) return b.diemQuanTam - a.diemQuanTam;
-        if (b.luotThemGio !== a.luotThemGio) return b.luotThemGio - a.luotThemGio;
-        if (b.luotYeuThich !== a.luotYeuThich) return b.luotYeuThich - a.luotYeuThich;
-        if (b.luotXem !== a.luotXem) return b.luotXem - a.luotXem;
-        return String(a.khoaHoc.title || '').localeCompare(String(b.khoaHoc.title || ''), 'vi');
-    });
-
-    if (gioiHan && gioiHan > 0 && ketQua.length > gioiHan) {
-        return ketQua.slice(0, gioiHan);
-    }
-    return ketQua;
-}
-
-/**
- * Bang xep hang 2: Tinh diem Khoa hoc Noi bat (thang 100, 6 tieu chi, chong chia 0)
- */
-function tinhBangXepHangNoiBat() {
-    var tatCaKhoaHoc = typeof layTatCaKhoaHoc === 'function' ? layTatCaKhoaHoc() : docDuLieuJSON(KHOA_LUU_KHOA_HOC, []);
-    var tatCaDon = layTatCaDonHang();
-    var tatCaDanhGia = layTatCaDanhGia();
-    var nhatKyXem = docDuLieuJSON(KHOA_NHAT_KY_LUOT_XEM, []);
-    var tienDoObj = docDuLieuJSON('EDU_LEARNING_PROGRESS', {});
-
-    var hocVienTheoKhoa = {};
-    var doanhThuTheoKhoa = {};
-    for (var d = 0; d < tatCaDon.length; d++) {
-        var don = tatCaDon[d];
+function taoBanDoDonHangHopLeTheoKhoa(dsDonHang) {
+    var demMua = {};
+    var i, m, don, cacMon, maKH, sl;
+    for (i = 0; i < (dsDonHang || []).length; i++) {
+        don = dsDonHang[i];
         if (!kiemTraTrangThaiDonHopLe(don)) continue;
-        var emailHV = String(don.customerEmail || don.userId || ('anon_' + d)).trim().toLowerCase();
-        var cacMon = Array.isArray(don.items) ? don.items : [];
-        var tongTam = Number(don.subtotalAmount || 0);
-        var tongThuc = Number(don.totalAmount || 0);
-        var tyLeGiam = (tongTam > 0 && tongThuc >= 0) ? (tongThuc / tongTam) : 1;
+        cacMon = don.items || [];
+        for (m = 0; m < cacMon.length; m++) {
+            maKH = (cacMon[m] && typeof cacMon[m] === 'object') ? cacMon[m].id : cacMon[m];
+            sl = (cacMon[m] && typeof cacMon[m] === 'object') ? Number(cacMon[m].quantity || 1) : 1;
+            if (maKH) {
+                demMua[maKH] = (demMua[maKH] || 0) + (isNaN(sl) || sl < 1 ? 1 : sl);
+            }
+        }
+    }
+    return demMua;
+}
 
-        for (var m = 0; m < cacMon.length; m++) {
-            var mon = cacMon[m];
-            if (!mon || !mon.id) continue;
-            if (!hocVienTheoKhoa[mon.id]) hocVienTheoKhoa[mon.id] = {};
-            hocVienTheoKhoa[mon.id][emailHV] = true;
-            var tienMon = Number(mon.salePrice || 0) * Number(mon.quantity || 1) * tyLeGiam;
-            doanhThuTheoKhoa[mon.id] = (doanhThuTheoKhoa[mon.id] || 0) + tienMon;
+function taoBanDoDanhGiaTheoKhoa(dsDanhGia) {
+    var gom = {};
+    var i, rv, ma;
+    for (i = 0; i < (dsDanhGia || []).length; i++) {
+        rv = dsDanhGia[i];
+        if (!rv || !rv.courseId) continue;
+        ma = String(rv.courseId);
+        if (!gom[ma]) gom[ma] = { tongSao: 0, soLuot: 0 };
+        gom[ma].tongSao += Number(rv.stars || 0);
+        gom[ma].soLuot += 1;
+    }
+    return gom;
+}
+
+function tinhChiSoChuyenNganh(danhMuc, dsKhoaHoc, demMuaMap, danhGiaMap) {
+    var tenChuan = String((danhMuc && danhMuc.name) || '').trim();
+    var tenThuong = tenChuan.toLowerCase();
+    var maDM = (danhMuc && danhMuc.id) ? String(danhMuc.id) : '';
+    var totalCourses = 0;
+    var totalStudents = 0;
+    var tongSao = 0;
+    var soKhoaCoSao = 0;
+    var i, kh, khop, muaDon, muaNen, dg, sao;
+
+    for (i = 0; i < (dsKhoaHoc || []).length; i++) {
+        kh = dsKhoaHoc[i];
+        if (!kh || kh.status === 'inactive' || !kiemTraKhoaHocDangMo(kh)) continue;
+        khop = (maDM !== '' && kh.categoryId && String(kh.categoryId) === maDM) ||
+            (String(kh.category || '').trim().toLowerCase() === tenThuong);
+        if (!khop) continue;
+        totalCourses += 1;
+        muaDon = Number(demMuaMap[kh.id] || 0);
+        muaNen = Number(kh.purchases || kh.students || 0);
+        totalStudents += (muaDon > muaNen ? muaDon : muaNen);
+        dg = danhGiaMap[kh.id];
+        sao = (dg && dg.soLuot > 0) ? (dg.tongSao / dg.soLuot) : Number(kh.rating || 0);
+        if (sao > 0) {
+            tongSao += sao;
+            soKhoaCoSao += 1;
         }
     }
 
-    var tongSaoTheoKhoa = {};
-    var soDanhGiaTheoKhoa = {};
-    for (var r = 0; r < tatCaDanhGia.length; r++) {
-        var dg = tatCaDanhGia[r];
-        if (!dg || !dg.courseId) continue;
-        var sao = Number(dg.stars || 0);
-        if (sao >= 1 && sao <= 5) {
-            tongSaoTheoKhoa[dg.courseId] = (tongSaoTheoKhoa[dg.courseId] || 0) + sao;
-            soDanhGiaTheoKhoa[dg.courseId] = (soDanhGiaTheoKhoa[dg.courseId] || 0) + 1;
-        }
-    }
+    return {
+        id: maDM || taoSlugDanhMuc(tenChuan),
+        name: tenChuan,
+        slug: (danhMuc && danhMuc.slug) ? String(danhMuc.slug) : tenChuan,
+        icon: locIconBootstrapAnToan((danhMuc && danhMuc.icon) ? danhMuc.icon : layIconMacDinhChuyenNganh(tenChuan)),
+        isActive: (danhMuc && danhMuc.isActive !== false && danhMuc.status !== 'hidden'),
+        isPinned: Boolean(danhMuc && danhMuc.isPinned === true),
+        totalCourses: totalCourses,
+        totalStudents: totalStudents,
+        avgRating: soKhoaCoSao > 0 ? Number((tongSao / soKhoaCoSao).toFixed(2)) : 0
+    };
+}
 
-    var xemTichLuyTheoKhoa = {};
-    for (var v = 0; v < nhatKyXem.length; v++) {
-        var vx = nhatKyXem[v];
-        if (vx && vx.courseId) {
-            xemTichLuyTheoKhoa[vx.courseId] = (xemTichLuyTheoKhoa[vx.courseId] || 0) + 1;
-        }
-    }
+function layDanhSachChuyenNganhTrangChu() {
+    var dsKhoaHoc = typeof layTatCaKhoaHoc === 'function' ? layTatCaKhoaHoc() : docDuLieuJSON(KHOA_LUU_KHOA_HOC, []);
+    var dsDanhMucGoc = docDuLieuJSON(KHOA_LUU_DANH_MUC, []);
+    var i, kh, ten, daCo;
 
-    var tongTienDoTheoKhoa = {};
-    var soNguoiHocTheoKhoa = {};
-    if (tienDoObj && typeof tienDoObj === 'object') {
-        for (var khoaTD in tienDoObj) {
-            if (!Object.prototype.hasOwnProperty.call(tienDoObj, khoaTD)) continue;
-            var phanTach = String(khoaTD).split('::');
-            if (phanTach.length === 2) {
-                var maK = phanTach[1];
-                var pt = Number(tienDoObj[khoaTD] || 0);
-                if (isFinite(pt) && pt >= 0) {
-                    tongTienDoTheoKhoa[maK] = (tongTienDoTheoKhoa[maK] || 0) + Math.min(pt, 100);
-                    soNguoiHocTheoKhoa[maK] = (soNguoiHocTheoKhoa[maK] || 0) + 1;
-                }
+    if (!dsDanhMucGoc || dsDanhMucGoc.length === 0) {
+        dsDanhMucGoc = [];
+        daCo = {};
+        for (i = 0; i < dsKhoaHoc.length; i++) {
+            kh = dsKhoaHoc[i];
+            if (!kh || !kh.category) continue;
+            ten = String(kh.category).trim();
+            if (ten && !daCo[ten.toLowerCase()]) {
+                daCo[ten.toLowerCase()] = true;
+                dsDanhMucGoc.push({ id: taoSlugDanhMuc(ten), name: ten, slug: ten, isActive: true, isPinned: false });
             }
         }
     }
 
-    var maxDangKy = 0;
-    var maxDoanhThu = 0;
-    var maxLuotXem = 0;
-    var bangTho = [];
-
-    for (var i = 0; i < tatCaKhoaHoc.length; i++) {
-        var kh = tatCaKhoaHoc[i];
-        var tapHV = hocVienTheoKhoa[kh.id] || {};
-        var soDK = Object.keys(tapHV).length;
-        var doanhThu = Math.round(doanhThuTheoKhoa[kh.id] || 0);
-        var soDG = soDanhGiaTheoKhoa[kh.id] || 0;
-        var diemTB = soDG > 0 ? (tongSaoTheoKhoa[kh.id] / soDG) : 0;
-        var luotXem = xemTichLuyTheoKhoa[kh.id] || 0;
-        var soHoc = soNguoiHocTheoKhoa[kh.id] || 0;
-        var tyLeHoanThanh = soHoc > 0 ? (tongTienDoTheoKhoa[kh.id] / soHoc) : 0;
-
-        if (soDK > maxDangKy) maxDangKy = soDK;
-        if (doanhThu > maxDoanhThu) maxDoanhThu = doanhThu;
-        if (luotXem > maxLuotXem) maxLuotXem = luotXem;
-
-        bangTho.push({
-            khoaHoc: kh,
-            duDieuKien: kiemTraKhoaHocDuDieuKienCongKhai(kh),
-            luotDangKy: soDK,
-            soDanhGia: soDG,
-            diemDanhGiaTB: diemTB,
-            doanhThu: doanhThu,
-            luotXem: luotXem,
-            tyLeHoanThanh: tyLeHoanThanh
-        });
-    }
-
-    var bayGio = Date.now();
-    var ketQua = [];
-    for (var j = 0; j < bangTho.length; j++) {
-        var m = bangTho[j];
-        var d1 = maxDangKy > 0 ? (35 * (m.luotDangKy / maxDangKy) * Math.min(m.luotDangKy / 3, 1)) : 0;
-        var d2 = m.soDanhGia > 0 ? (25 * (m.diemDanhGiaTB / 5) * Math.min(m.soDanhGia / 5, 1)) : 0;
-        var d3 = maxDoanhThu > 0 ? (15 * (m.doanhThu / maxDoanhThu)) : 0;
-        var d4 = maxLuotXem > 0 ? (15 * (m.luotXem / maxLuotXem)) : 0;
-        var d5 = 5 * (Math.min(Math.max(m.tyLeHoanThanh, 0), 100) / 100);
-
-        var d6 = 0;
-        var tsCapNhat = 0;
-        if (m.khoaHoc.updatedAt) {
-            tsCapNhat = Date.parse(m.khoaHoc.updatedAt);
-            if (!isNaN(tsCapNhat) && tsCapNhat > 0) {
-                var soNgay = Math.floor((bayGio - tsCapNhat) / SO_MS_MOT_NGAY);
-                if (soNgay <= 30) d6 = 5;
-                else if (soNgay <= 90) d6 = 3;
-                else if (soNgay <= 180) d6 = 1;
-                else d6 = 0;
-            }
+    var demMuaMap = taoBanDoDonHangHopLeTheoKhoa(layTatCaDonHang());
+    var danhGiaMap = taoBanDoDanhGiaTheoKhoa(layTatCaDanhGia());
+    var hopLe = [];
+    for (i = 0; i < dsDanhMucGoc.length; i++) {
+        var chiSo = tinhChiSoChuyenNganh(dsDanhMucGoc[i], dsKhoaHoc, demMuaMap, danhGiaMap);
+        if (chiSo.isActive && chiSo.totalCourses >= 1 && chiSo.name !== '' && chiSo.icon !== '') {
+            hopLe.push(chiSo);
         }
-
-        var tongDiem = d1 + d2 + d3 + d4 + d5 + d6;
-        if (tongDiem < 0) tongDiem = 0;
-        if (tongDiem > 100) tongDiem = 100;
-        tongDiem = Math.round(tongDiem * 10) / 10;
-
-        var phanLoai = 'Thông thường';
-        if (tongDiem >= 80) phanLoai = 'Nổi bật';
-        else if (tongDiem >= 50) phanLoai = 'Tiềm năng';
-
-        m.tongDiem = tongDiem;
-        m.phanLoai = phanLoai;
-        m.tsCapNhat = isNaN(tsCapNhat) ? 0 : tsCapNhat;
-        m.coChiSoThucTe = (m.luotDangKy > 0 || m.soDanhGia > 0 || m.luotXem > 0);
-        ketQua.push(m);
     }
 
-    ketQua.sort(function(a, b) {
-        if (b.tongDiem !== a.tongDiem) return b.tongDiem - a.tongDiem;
-        if (b.luotDangKy !== a.luotDangKy) return b.luotDangKy - a.luotDangKy;
-        if (b.diemDanhGiaTB !== a.diemDanhGiaTB) return b.diemDanhGiaTB - a.diemDanhGiaTB;
-        if (b.tsCapNhat !== a.tsCapNhat) return b.tsCapNhat - a.tsCapNhat;
-        return String(a.khoaHoc.title || '').localeCompare(String(b.khoaHoc.title || ''), 'vi');
+    hopLe.sort(function(a, b) {
+        if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1;
+        if (b.totalStudents !== a.totalStudents) return b.totalStudents - a.totalStudents;
+        if (b.totalCourses !== a.totalCourses) return b.totalCourses - a.totalCourses;
+        return b.avgRating - a.avgRating;
     });
+    return hopLe.slice(0, 7);
+}
+
+function taoBanDoTuongTac30Ngay() {
+    var moc30 = Date.now() - (30 * SO_MS_MOT_NGAY);
+    var xem = {};
+    var thich = {};
+    var gio = {};
+    var i, muc, ts, idKH;
+
+    var dsXem = docDuLieuJSON(KHOA_NHAT_KY_LUOT_XEM, []);
+    for (i = 0; i < dsXem.length; i++) {
+        muc = dsXem[i];
+        if (!muc || !muc.courseId) continue;
+        ts = Number(muc.timestamp || 0) || (muc.dateISO ? Date.parse(muc.dateISO + 'T00:00:00') : 0);
+        if (ts >= moc30) xem[muc.courseId] = (xem[muc.courseId] || 0) + 1;
+    }
+
+    var dsGio = docDuLieuJSON(KHOA_NHAT_KY_THEM_GIO, []);
+    for (i = 0; i < dsGio.length; i++) {
+        muc = dsGio[i];
+        if (!muc || !muc.courseId) continue;
+        ts = Number(muc.timestamp || 0) || (muc.dateISO ? Date.parse(muc.dateISO + 'T00:00:00') : 0);
+        if (ts >= moc30) gio[muc.courseId] = (gio[muc.courseId] || 0) + 1;
+    }
+
+    var dsThich = docDuLieuJSON(KHOA_LUU_YEU_THICH, []).concat(docDuLieuJSON('EDU_WISHLIST', []));
+    for (i = 0; i < dsThich.length; i++) {
+        muc = dsThich[i];
+        idKH = (muc && typeof muc === 'object') ? (muc.courseId || muc.id) : muc;
+        if (!idKH) continue;
+        ts = (muc && typeof muc === 'object') ? (Number(muc.timestamp || 0) || (muc.dateISO ? Date.parse(muc.dateISO + 'T00:00:00') : 0)) : Date.now();
+        if (ts >= moc30) thich[idKH] = (thich[idKH] || 0) + 1;
+    }
+
+    return { xem: xem, thich: thich, gio: gio };
+}
+
+function tinhChiSoMotKhoaHoc(kh, thuTu, demMuaMap, danhGiaMap, tt30) {
+    var muaDon = Number(demMuaMap[kh.id] || 0);
+    var muaNen = Number(kh.purchases || kh.students || 0);
+    var luotMuaThat = muaDon > muaNen ? muaDon : muaNen;
+    var dg = danhGiaMap[kh.id];
+    var soDanhGiaThat = (dg && dg.soLuot > 0) ? dg.soLuot : Number(kh.reviewCount || 0);
+    var diemSaoThat = (dg && dg.soLuot > 0) ? Number((dg.tongSao / dg.soLuot).toFixed(2)) : Number(kh.rating || 0);
+    var xem30 = Number(tt30.xem[kh.id] || 0);
+    var thich30 = Number(tt30.thich[kh.id] || 0);
+    var gio30 = Number(tt30.gio[kh.id] || 0);
+    var diemXuHuong = (xem30 * 1) + (thich30 * 3) + (gio30 * 5);
+    var goc = Number(kh.originalPrice || 0);
+    var ban = Number(kh.salePrice || 0);
+    var phanTramGiam = (ban > 0 && goc > ban) ? Math.round(((goc - ban) / goc) * 100) : 0;
+    var ngayTaoStr = kh.publishedAt || kh.createdAt || '';
+    var tsTao = ngayTaoStr ? Date.parse(ngayTaoStr) : 0;
+    if (isNaN(tsTao)) tsTao = 0;
+
+    return {
+        khoaHoc: kh,
+        thuTu: thuTu,
+        luotMuaThat: luotMuaThat,
+        diemSaoThat: diemSaoThat,
+        soDanhGiaThat: soDanhGiaThat,
+        diemXuHuong: diemXuHuong,
+        tongTuongTacNen: Number(kh.views || 0) + Number(kh.clicks || 0) + (luotMuaThat * 2),
+        phanTramGiam: phanTramGiam,
+        tsTao: tsTao
+    };
+}
+
+function locNhomNoiBatTrangChu(dsChiSo) {
+    var uuTien1 = [];
+    var uuTien2 = [];
+    var duPhong1 = [];
+    var duPhong2 = [];
+    var i, item;
+
+    for (i = 0; i < dsChiSo.length; i++) {
+        item = dsChiSo[i];
+        if (item.khoaHoc.isFeatured === true) {
+            uuTien1.push(item);
+        } else if (item.diemSaoThat >= 4.5 && item.soDanhGiaThat >= 5) {
+            uuTien2.push(item);
+        } else if (item.diemSaoThat >= 4.0 && item.soDanhGiaThat >= 1) {
+            duPhong1.push(item);
+        } else {
+            duPhong2.push(item);
+        }
+    }
+
+    var hamSap = function(a, b) {
+        if (b.luotMuaThat !== a.luotMuaThat) return b.luotMuaThat - a.luotMuaThat;
+        if (b.diemSaoThat !== a.diemSaoThat) return b.diemSaoThat - a.diemSaoThat;
+        return b.tongTuongTacNen - a.tongTuongTacNen;
+    };
+    uuTien1.sort(hamSap);
+    uuTien2.sort(hamSap);
+    duPhong1.sort(hamSap);
+    duPhong2.sort(hamSap);
+    return uuTien1.concat(uuTien2).concat(duPhong1).concat(duPhong2);
+}
+
+function locNhomQuanTamTrangChu(dsChiSo) {
+    var coXuHuong = [];
+    var duPhong = [];
+    var i, item;
+    for (i = 0; i < dsChiSo.length; i++) {
+        item = dsChiSo[i];
+        if (item.diemXuHuong >= 1) coXuHuong.push(item);
+        else duPhong.push(item);
+    }
+    coXuHuong.sort(function(a, b) {
+        if (b.diemXuHuong !== a.diemXuHuong) return b.diemXuHuong - a.diemXuHuong;
+        return b.tongTuongTacNen - a.tongTuongTacNen;
+    });
+    duPhong.sort(function(a, b) {
+        if (b.tongTuongTacNen !== a.tongTuongTacNen) return b.tongTuongTacNen - a.tongTuongTacNen;
+        return b.diemSaoThat - a.diemSaoThat;
+    });
+    return coXuHuong.concat(duPhong);
+}
+
+function locNhomKhuyenMaiTrangChu(dsChiSo) {
+    var bayGio = Date.now();
+    var hopLe = [];
+    var i, item, kh, han;
+    for (i = 0; i < dsChiSo.length; i++) {
+        item = dsChiSo[i];
+        kh = item.khoaHoc;
+        if (item.phanTramGiam < 10) continue;
+        if (kh.saleEndDate) {
+            han = Date.parse(kh.saleEndDate);
+            if (!isNaN(han) && han < bayGio) continue;
+        }
+        hopLe.push(item);
+    }
+    hopLe.sort(function(a, b) {
+        if (b.phanTramGiam !== a.phanTramGiam) return b.phanTramGiam - a.phanTramGiam;
+        return b.luotMuaThat - a.luotMuaThat;
+    });
+    return hopLe;
+}
+
+function locNhomMoiRaMatTrangChu(dsChiSo) {
+    var moc60 = Date.now() - (60 * SO_MS_MOT_NGAY);
+    var moi60 = [];
+    var conLai = [];
+    var i, item;
+    for (i = 0; i < dsChiSo.length; i++) {
+        item = dsChiSo[i];
+        if (String(item.khoaHoc.status || '').toLowerCase() === 'draft') continue;
+        if (item.tsTao >= moc60 || item.khoaHoc.isNew === true) moi60.push(item);
+        else conLai.push(item);
+    }
+    var hamSapMoi = function(a, b) {
+        if (b.tsTao !== a.tsTao) return b.tsTao - a.tsTao;
+        return b.thuTu - a.thuTu;
+    };
+    moi60.sort(hamSapMoi);
+    conLai.sort(hamSapMoi);
+    return moi60.concat(conLai);
+}
+
+function locKhongTrungLapCoBu(danhSachNguon, idDaDungMap, soLuong) {
+    var ketQua = [];
+    var daChonTrongMuc = {};
+    var i, kh;
+
+    for (i = 0; i < danhSachNguon.length && ketQua.length < soLuong; i++) {
+        kh = danhSachNguon[i].khoaHoc;
+        if (!kh || idDaDungMap[kh.id] || daChonTrongMuc[kh.id]) continue;
+        daChonTrongMuc[kh.id] = true;
+        idDaDungMap[kh.id] = true;
+        ketQua.push(kh);
+    }
+
+    for (i = 0; i < danhSachNguon.length && ketQua.length < soLuong; i++) {
+        kh = danhSachNguon[i].khoaHoc;
+        if (!kh || daChonTrongMuc[kh.id]) continue;
+        daChonTrongMuc[kh.id] = true;
+        ketQua.push(kh);
+    }
     return ketQua;
 }
 
-function layCapDoKeTiep(capDo) {
-    if (capDo === 'Cơ bản') return 'Trung cấp';
-    if (capDo === 'Trung cấp') return 'Nâng cao';
-    return 'Nâng cao';
-}
+function layDuLieuBonMucTrangChu() {
+    var tatCa = typeof layTatCaKhoaHoc === 'function' ? layTatCaKhoaHoc() : docDuLieuJSON(KHOA_LUU_KHOA_HOC, []);
+    var demMuaMap = taoBanDoDonHangHopLeTheoKhoa(layTatCaDonHang());
+    var danhGiaMap = taoBanDoDanhGiaTheoKhoa(layTatCaDanhGia());
+    var tt30 = taoBanDoTuongTac30Ngay();
+    var dsChiSo = [];
+    var i;
 
-/**
- * Tra ve danh sach Khoa hoc Noi bat hien thi phia nguoi hoc (3 che do + thich ung khach quen)
- */
-function layDanhSachKhoaHocNoiBatHienThi(apDungKhachQuen) {
-    var cauHinh = layCauHinhNoiBat();
-    var bangDiem = tinhBangXepHangNoiBat();
-    var banDoTheoId = {};
-    for (var i = 0; i < bangDiem.length; i++) {
-        banDoTheoId[bangDiem[i].khoaHoc.id] = bangDiem[i];
+    for (i = 0; i < tatCa.length; i++) {
+        if (!tatCa[i] || tatCa[i].status === 'inactive' || !kiemTraKhoaHocDangMo(tatCa[i])) continue;
+        dsChiSo.push(tinhChiSoMotKhoaHoc(tatCa[i], i, demMuaMap, danhGiaMap, tt30));
     }
 
-    var dsGhimHopLe = [];
-    var daGhimMap = {};
-    for (var p = 0; p < cauHinh.pinnedCourseIds.length; p++) {
-        var idP = cauHinh.pinnedCourseIds[p];
-        var itemP = banDoTheoId[idP];
-        if (itemP && itemP.duDieuKien && !daGhimMap[idP]) {
-            daGhimMap[idP] = true;
-            dsGhimHopLe.push(itemP);
-        }
-    }
+    var idDaDung = {};
+    var featured = locKhongTrungLapCoBu(locNhomNoiBatTrangChu(dsChiSo), idDaDung, 4);
+    var trending = locKhongTrungLapCoBu(locNhomQuanTamTrangChu(dsChiSo), idDaDung, 4);
+    var promo = locKhongTrungLapCoBu(locNhomKhuyenMaiTrangChu(dsChiSo), idDaDung, 4);
+    var newReleases = locKhongTrungLapCoBu(locNhomMoiRaMatTrangChu(dsChiSo), idDaDung, 4);
 
-    var loaiTruMap = {};
-    for (var ex = 0; ex < cauHinh.excludedCourseIds.length; ex++) {
-        loaiTruMap[cauHinh.excludedCourseIds[ex]] = true;
-    }
-
-    var ungVienTuDong = [];
-    for (var a = 0; a < bangDiem.length; a++) {
-        var cand = bangDiem[a];
-        if (!cand.duDieuKien) continue;
-        if (loaiTruMap[cand.khoaHoc.id]) continue;
-        if (cauHinh.mode === 'hybrid' && daGhimMap[cand.khoaHoc.id]) continue;
-        if (cand.tongDiem >= cauHinh.minAutoScore && cand.coChiSoThucTe) {
-            ungVienTuDong.push(cand);
-        }
-    }
-
-    // Che do Thu cong: giu nguyen thu tu ghim + danh dau da so huu
-    if (cauHinh.mode === 'manual') {
-        var kqManual = [];
-        for (var m = 0; m < dsGhimHopLe.length && kqManual.length < cauHinh.maxItems; m++) {
-            kqManual.push({
-                khoaHoc: dsGhimHopLe[m].khoaHoc,
-                daSoHuu: kiemTraDaMuaKhoaHoc(dsGhimHopLe[m].khoaHoc.id),
-                cheDo: 'manual'
-            });
-        }
-        return kqManual;
-    }
-
-    // Ghep tap ung vien chuan cho Hybrid / Automatic
-    var tapChuan = (cauHinh.mode === 'hybrid') ? dsGhimHopLe.concat(ungVienTuDong) : ungVienTuDong.slice();
-
-    // Kiem tra Khach quen (da dang nhap va so huu >= 1 khoa hoc)
-    var emailHienTai = layEmailNguoiDungDangNhap();
-    var khoaDaMua = [];
-    var danhMucDaMua = {};
-    var capDoKeTiepMap = {};
-    if (apDungKhachQuen && emailHienTai && emailHienTai !== '' && emailHienTai !== '__admin__') {
-        var tatCaKH = typeof layTatCaKhoaHoc === 'function' ? layTatCaKhoaHoc() : docDuLieuJSON(KHOA_LUU_KHOA_HOC, []);
-        for (var u = 0; u < tatCaKH.length; u++) {
-            if (kiemTraDaMuaKhoaHoc(tatCaKH[u].id, emailHienTai)) {
-                khoaDaMua.push(tatCaKH[u]);
-                danhMucDaMua[tatCaKH[u].category] = true;
-                capDoKeTiepMap[layCapDoKeTiep(tatCaKH[u].level || 'Cơ bản')] = true;
-            }
-        }
-    }
-
-    if (khoaDaMua.length > 0) {
-        var uuTienChuaMua = [];
-        var chungChuaMua = [];
-        for (var t = 0; t < tapChuan.length; t++) {
-            var it = tapChuan[t];
-            if (kiemTraDaMuaKhoaHoc(it.khoaHoc.id, emailHienTai)) {
-                continue;
-            }
-            var khopDM = Boolean(danhMucDaMua[it.khoaHoc.category]);
-            var khopCapDo = Boolean(capDoKeTiepMap[it.khoaHoc.level || 'Cơ bản']);
-            if (khopDM || khopCapDo) {
-                uuTienChuaMua.push(it);
-            } else {
-                chungChuaMua.push(it);
-            }
-        }
-        var ghepKhachQuen = uuTienChuaMua.concat(chungChuaMua);
-        var kqKhachQuen = [];
-        for (var f = 0; f < ghepKhachQuen.length && kqKhachQuen.length < cauHinh.maxItems; f++) {
-            kqKhachQuen.push({
-                khoaHoc: ghepKhachQuen[f].khoaHoc,
-                daSoHuu: false,
-                cheDo: cauHinh.mode
-            });
-        }
-        return kqKhachQuen;
-    }
-
-    // Khach vang lai
-    var kqChuan = [];
-    for (var s = 0; s < tapChuan.length && kqChuan.length < cauHinh.maxItems; s++) {
-        kqChuan.push({
-            khoaHoc: tapChuan[s].khoaHoc,
-            daSoHuu: false,
-            cheDo: cauHinh.mode
-        });
-    }
-    return kqChuan;
+    return {
+        featured: featured,
+        trending: trending,
+        promo: promo,
+        newReleases: newReleases
+    };
 }

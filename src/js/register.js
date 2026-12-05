@@ -6,11 +6,20 @@
 var maXacThucDangKyHienTai = '';
 
 document.addEventListener('DOMContentLoaded', function() {
-    var thamSo = new URLSearchParams(window.location.search || '');
+    if (typeof ganSuKienAnHienMatKhau === 'function') {
+        ganSuKienAnHienMatKhau();
+    }
+    var cheDoDangKy = layGiaTriThamSoUrl('mode');
     var phienHienTai = layNguoiDungHienTai();
-    if (phienHienTai && phienHienTai.email && thamSo.get('mode') !== 'add') {
+    if (phienHienTai && phienHienTai.email && cheDoDangKy !== 'add') {
         window.location.replace(layDuongDanTrang('index.html'));
         return;
+    }
+    if (phienHienTai && phienHienTai.email && cheDoDangKy === 'add') {
+        var cacLienKetDangNhap = document.querySelectorAll('a[href="login.html"]');
+        for (var idxLk = 0; idxLk < cacLienKetDangNhap.length; idxLk++) {
+            cacLienKetDangNhap[idxLk].setAttribute('href', 'login.html?mode=add');
+        }
     }
     damBaoTaiKhoanQuanTri();
     taoMaXacThucDangKy();
@@ -138,8 +147,8 @@ function ganSuKienBieuMauDangKy() {
             return;
         }
 
-        var thamSoHienTai = new URLSearchParams(window.location.search || '');
-        var dichDangNhap = layDuongDanTrang(thamSoHienTai.get('mode') === 'add' ? 'login.html?mode=add' : 'login.html');
+        var phienSauDangKy = layNguoiDungHienTai();
+        var dichDangNhap = layDuongDanTrang((phienSauDangKy && phienSauDangKy.email) ? 'login.html?mode=add' : 'login.html');
         luuThongBaoChoChuyenTrang('Đăng ký tài khoản thành công! Vui lòng đăng nhập để bắt đầu học tập.', 'success');
         window.location.href = dichDangNhap;
     });

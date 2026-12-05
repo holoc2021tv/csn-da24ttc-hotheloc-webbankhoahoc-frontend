@@ -6,6 +6,7 @@
  */
 
 var daGanSuKienInChungNhan = false;
+var daGanSuKienKetThucInChungNhan = false;
 
 document.addEventListener('DOMContentLoaded', function() {
     capNhatHuyHieuGioHang();
@@ -54,7 +55,15 @@ function ganSuKienMoVideoBaiGiang() {
     if (nutIn && !daGanSuKienInChungNhan) {
         daGanSuKienInChungNhan = true;
         nutIn.addEventListener('click', function() {
+            document.body.classList.add('edu-print-certificate');
             window.print();
+        });
+    }
+
+    if (!daGanSuKienKetThucInChungNhan) {
+        daGanSuKienKetThucInChungNhan = true;
+        window.addEventListener('afterprint', function() {
+            document.body.classList.remove('edu-print-certificate');
         });
     }
 }
@@ -94,7 +103,6 @@ function hienThiKhoaHocVaDonHangCuaToi() {
         }
     }
 
-    // Chi don hang co trang thai hop le moi duoc cap quyen hoc
     var danhSachKhoaHocDaMua = [];
     for (var m = 0; m < donHangCuaToi.length; m++) {
         var donHang = donHangCuaToi[m];
@@ -256,9 +264,6 @@ function moHopThoaiVideoBaiGiang(maKhoaHoc) {
     return true;
 }
 
-/**
- * Xac minh quyen so huu va tien do >= 100% ngay trong ham truoc khi cap chung nhan mo phong
- */
 function moHopThoaiChungNhan(maKhoaHoc) {
     var ketQua = layHoacCapChungNhanKhoaHoc(maKhoaHoc);
     if (!ketQua.hopLe) {

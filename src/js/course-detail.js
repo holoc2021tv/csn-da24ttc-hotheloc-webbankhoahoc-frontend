@@ -13,8 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function taiChiTietKhoaHoc() {
-    var thamSoUrl = new URLSearchParams(window.location.search);
-    var maKhoaHoc = thamSoUrl.get('id');
+    var maKhoaHoc = layGiaTriThamSoUrl('id');
 
     if (!maKhoaHoc) {
         hienThiTrangThaiLoi('Không tìm thấy mã khóa học trên đường dẫn.');
@@ -42,140 +41,155 @@ function taiChiTietKhoaHoc() {
 
 function hienThiGiaoDienChiTiet(khoaHoc) {
     document.title = (khoaHoc.title || 'Chi tiết khóa học') + ' - EduCourses';
-
-    var duongDanAnhAnToan = kiemTraDuongDanAnToan(khoaHoc.image, '');
-    var phanTuAnh = document.getElementById('anh-chi-tiet-khoa-hoc');
-    if (phanTuAnh) {
-        phanTuAnh.src = duongDanAnhAnToan;
-        phanTuAnh.alt = khoaHoc.title || 'Khóa học';
+    var anh = document.getElementById('anh-chi-tiet-khoa-hoc');
+    var video = document.getElementById('video-chi-tiet-khoa-hoc');
+    var urlAnh = kiemTraDuongDanAnToan(khoaHoc.image, '');
+    if (anh) { anh.src = urlAnh; anh.alt = khoaHoc.title || 'Khóa học'; }
+    if (video) {
+        video.poster = urlAnh;
+        var urlVideo = khoaHoc.videoUrl ? kiemTraDuongDanAnToan(khoaHoc.videoUrl, '') : '';
+        if (urlVideo) video.src = urlVideo;
     }
-
-    var phanTuVideo = document.getElementById('video-chi-tiet-khoa-hoc');
-    if (phanTuVideo) {
-        phanTuVideo.poster = duongDanAnhAnToan;
-        if (khoaHoc.videoUrl) {
-            var duongDanVideoAnToan = kiemTraDuongDanAnToan(khoaHoc.videoUrl, '');
-            if (duongDanVideoAnToan !== '') {
-                phanTuVideo.src = duongDanVideoAnToan;
-            }
-        }
+    var o = document.getElementById('duong-dan-ten-khoa-hoc');
+    if (o) o.textContent = khoaHoc.title || '';
+    o = document.getElementById('danh-muc-chi-tiet'); if (o) o.textContent = khoaHoc.category || '';
+    o = document.getElementById('trinh-do-chi-tiet'); if (o) o.textContent = khoaHoc.level || 'Cơ bản';
+    o = document.getElementById('tieu-de-chi-tiet'); if (o) o.textContent = khoaHoc.title || '';
+    o = document.getElementById('giang-vien-chi-tiet'); if (o) o.textContent = khoaHoc.instructor || '';
+    o = document.getElementById('gia-ban-chi-tiet');
+    if (o) {
+        if (Number(khoaHoc.salePrice || 0) === 0) { o.textContent = 'Miễn phí'; o.className = 'text-success fw-bold fs-2'; }
+        else { o.textContent = dinhDangTienVND(khoaHoc.salePrice); }
     }
-
-    var oDuongDan = document.getElementById('duong-dan-ten-khoa-hoc');
-    var oDanhMuc = document.getElementById('danh-muc-chi-tiet');
-    var oTieuDe = document.getElementById('tieu-de-chi-tiet');
-    var oGiangVien = document.getElementById('giang-vien-chi-tiet');
-    var oGiaBan = document.getElementById('gia-ban-chi-tiet');
-    var oGiaGoc = document.getElementById('gia-goc-chi-tiet');
-
-    if (oDuongDan) oDuongDan.textContent = khoaHoc.title || '';
-    var oTrinhDo = document.getElementById('trinh-do-chi-tiet');
-    if (oDanhMuc) oDanhMuc.textContent = khoaHoc.category || '';
-    if (oTrinhDo) oTrinhDo.textContent = khoaHoc.level || 'Cơ bản';
-    if (oTieuDe) oTieuDe.textContent = khoaHoc.title || '';
-    if (oGiangVien) oGiangVien.textContent = khoaHoc.instructor || '';
-    if (oGiaBan) {
-        if (Number(khoaHoc.salePrice || 0) === 0) {
-            oGiaBan.textContent = 'Miễn phí (0đ)';
-            oGiaBan.className = 'text-success fw-bold fs-2';
-        } else {
-            oGiaBan.textContent = dinhDangTienVND(khoaHoc.salePrice);
-        }
+    var giaGoc = document.getElementById('gia-goc-chi-tiet');
+    var goc = Number(khoaHoc.originalPrice || 0);
+    var gia = Number(khoaHoc.salePrice || 0);
+    if (giaGoc) giaGoc.textContent = goc > gia ? dinhDangTienVND(goc) : '';
+    var giam = document.getElementById('nhan-phan-tram-giam');
+    if (giam) {
+        if (goc > gia && goc > 0) { giam.textContent = 'Giảm ' + Math.round((goc - gia) * 100 / goc) + '%'; giam.hidden = false; }
+        else giam.hidden = true;
     }
-    if (oGiaGoc) {
-        if (Number(khoaHoc.originalPrice || 0) > Number(khoaHoc.salePrice || 0)) {
-            oGiaGoc.textContent = dinhDangTienVND(khoaHoc.originalPrice);
-        } else {
-            oGiaGoc.textContent = '';
-        }
-    }
-
-    var oThoiLuong = document.getElementById('thoi-luong-chi-tiet');
-    var oSoBaiHoc = document.getElementById('so-bai-hoc-chi-tiet');
-    if (oThoiLuong) oThoiLuong.innerHTML = '<i class="bi bi-clock-fill text-info me-1"></i>' + maHoaHTML(khoaHoc.duration || '12 giờ học');
-    if (oSoBaiHoc) oSoBaiHoc.innerHTML = '<i class="bi bi-journal-text text-warning me-1"></i>' + Number(khoaHoc.lessonsCount || 20) + ' bài học';
-
+    o = document.getElementById('thoi-luong-chi-tiet'); if (o) o.innerHTML = '<i class="bi bi-clock-fill text-info me-1"></i>' + maHoaHTML(khoaHoc.duration || '12 giờ học');
+    o = document.getElementById('so-bai-hoc-chi-tiet'); if (o) o.innerHTML = '<i class="bi bi-journal-text text-warning me-1"></i>' + Number(khoaHoc.lessonsCount || 20) + ' bài học';
+    o = document.getElementById('mo-ta-chi-tiet-khoa-hoc'); if (o) o.textContent = khoaHoc.description || '';
     capNhatSoLieuChiTiet(khoaHoc);
-
-    var phanTuMoTa = document.getElementById('mo-ta-chi-tiet-khoa-hoc');
-    if (phanTuMoTa && khoaHoc.description) {
-        phanTuMoTa.textContent = khoaHoc.description;
-    }
+    capNhatTrangThaiMuaChiTiet(khoaHoc);
     hienThiLoTrinhKhoaHoc(khoaHoc);
-    ganSuKienHocThuKhoaHoc(khoaHoc);
+    ganSuKienMediaKhoaHoc(khoaHoc);
+    var nutHocThu = document.getElementById('nut-hoc-thu-chi-tiet');
+    if (nutHocThu) nutHocThu.addEventListener('click', function() { moVideoHocThuChiTiet(); });
+    var nutMua = document.getElementById('nut-mua-ngay-chi-tiet');
+    if (nutMua) nutMua.addEventListener('click', function() {
+        tangLuotClickKhoaHoc(khoaHoc.id);
+        if (kiemTraDaMuaKhoaHoc(khoaHoc.id)) { window.location.href = layDuongDanTrang('my-courses.html'); return; }
+        var gio = layGioHang();
+        var coTrongGio = false;
+        for (var i = 0; i < gio.length; i++) if (gio[i].id === khoaHoc.id) coTrongGio = true;
+        if (!coTrongGio) {
+            var them = themVaoGio(khoaHoc.id, 1);
+            if (!them.success) { hienThiThongBao(them.message || 'Không thể thêm khóa học vào giỏ hàng.', 'danger'); return; }
+        }
+        window.location.href = layDuongDanTrang('checkout.html');
+    });
+    var nutThem = document.getElementById('nut-them-gio-chi-tiet');
+    if (nutThem) nutThem.addEventListener('click', function() {
+        tangLuotClickKhoaHoc(khoaHoc.id);
+        var ketQua = themVaoGio(khoaHoc.id, 1);
+        hienThiThongBao(ketQua.message, ketQua.success ? 'success' : 'danger');
+        capNhatTrangThaiMuaChiTiet(khoaHoc);
+        var capNhat = timKhoaHocTheoMa(khoaHoc.id); if (capNhat) capNhatSoLieuChiTiet(capNhat);
+    });
+    var nutFav = document.getElementById('nut-yeu-thich-chi-tiet');
+    if (nutFav) {
+        capNhatNutYeuThichChiTiet(nutFav, khoaHoc.id);
+        nutFav.addEventListener('click', function() {
+            var ketQua = batTatKhoaHocYeuThich(khoaHoc.id);
+            if (!ketQua.success) { hienThiThongBao(ketQua.message || 'Không thể cập nhật Yêu thích.', 'danger'); return; }
+            capNhatNutYeuThichChiTiet(nutFav, khoaHoc.id);
+            hienThiThongBao(ketQua.daThem ? 'Đã lưu khóa học vào Yêu thích!' : 'Đã xóa khóa học khỏi Yêu thích.', ketQua.daThem ? 'success' : 'info');
+        });
+    }
+    var nutVaoHoc = document.getElementById('nut-vao-hoc-chi-tiet');
+    if (nutVaoHoc) nutVaoHoc.addEventListener('click', function() { moBaiHocTiepTheo(khoaHoc); });
+    var nutGio = document.getElementById('nut-di-toi-gio-chi-tiet');
+    if (nutGio) nutGio.addEventListener('click', function() { window.location.href = layDuongDanTrang('cart.html'); });
+}
 
+function capNhatTrangThaiMuaChiTiet(khoaHoc) {
     var daSoHuu = kiemTraDaMuaKhoaHoc(khoaHoc.id);
     var dangMoBan = kiemTraKhoaHocDangMo(khoaHoc);
-    var nutMuaNgay = document.getElementById('nut-mua-ngay-chi-tiet');
-    if (nutMuaNgay) {
-        if (daSoHuu) {
-            nutMuaNgay.className = 'btn btn-success btn-lg fw-semibold';
-            nutMuaNgay.innerHTML = '<i class="bi bi-play-circle-fill me-2"></i>Vào học ngay';
-        } else if (!dangMoBan) {
-            nutMuaNgay.className = 'btn btn-secondary btn-lg fw-semibold';
-            nutMuaNgay.disabled = true;
-            nutMuaNgay.innerHTML = '<i class="bi bi-eye-slash me-2"></i>Khóa học tạm ngừng mở bán';
-        }
-        nutMuaNgay.addEventListener('click', function() {
-            tangLuotClickKhoaHoc(khoaHoc.id);
-            if (kiemTraDaMuaKhoaHoc(khoaHoc.id)) {
-                luuThongBaoChoChuyenTrang('Bạn đã sở hữu khóa học này! Đang chuyển tới Khóa học của tôi.', 'info');
-                window.location.href = layDuongDanTrang('my-courses.html');
-                return;
-            }
-            var gio = layGioHang();
-            var daTrongGio = false;
-            for (var i = 0; i < gio.length; i++) {
-                if (gio[i].id === khoaHoc.id) {
-                    daTrongGio = true;
-                    break;
-                }
-            }
-            if (!daTrongGio) {
-                var ketQuaThem = themVaoGio(khoaHoc.id, 1);
-                if (!ketQuaThem.success) {
-                    hienThiThongBao(ketQuaThem.message || 'Không thể thêm khóa học vào giỏ hàng.', 'danger');
-                    return;
-                }
-            }
-            window.location.href = layDuongDanTrang('checkout.html');
-        });
+    var daTrongGio = false;
+    var gio = layGioHang();
+    for (var i = 0; i < gio.length; i++) if (gio[i].id === khoaHoc.id) daTrongGio = true;
+    var ids = ['khung-trang-thai-so-huu', 'khung-gia-khoa-hoc', 'nhom-nut-chua-so-huu', 'nhom-nut-da-so-huu', 'khung-tien-do-hoc'];
+    var values = [daSoHuu, !daSoHuu, !daSoHuu, daSoHuu, daSoHuu];
+    for (var j = 0; j < ids.length; j++) { var el = document.getElementById(ids[j]); if (el) el.hidden = !values[j]; }
+    var note = document.getElementById('ghi-chu-trang-thai-mo-ban');
+    if (note) note.hidden = daSoHuu || dangMoBan;
+    var mua = document.getElementById('nut-mua-ngay-chi-tiet');
+    var them = document.getElementById('nut-them-gio-chi-tiet');
+    var toCart = document.getElementById('nut-di-toi-gio-chi-tiet');
+    if (mua) { mua.disabled = !dangMoBan && !daSoHuu; }
+    if (them) { them.hidden = daTrongGio; them.disabled = !dangMoBan || daSoHuu; }
+    if (toCart) toCart.hidden = !daTrongGio;
+    if (daSoHuu) {
+        capNhatTienDoChiTiet(khoaHoc);
+        var btnLearn = document.getElementById('nut-vao-hoc-chi-tiet');
+        var pct = Number(layTienDoHocTap(khoaHoc.id) || 0);
+        if (btnLearn) btnLearn.innerHTML = '<i class="bi bi-play-circle-fill me-2"></i>' + (pct > 0 ? 'Tiếp tục học' : 'Vào học ngay');
     }
+    capNhatTrangThaiQuyenDanhGia(khoaHoc.id);
+}
 
-    var nutThemGio = document.getElementById('nut-them-gio-chi-tiet');
-    if (nutThemGio) {
-        if (!daSoHuu && !dangMoBan) {
-            nutThemGio.disabled = true;
-            nutThemGio.textContent = 'Đang tạm ẩn';
-        }
-        nutThemGio.addEventListener('click', function() {
-            tangLuotClickKhoaHoc(khoaHoc.id);
-            var ketQua = themVaoGio(khoaHoc.id, 1);
-            hienThiThongBao(ketQua.message, ketQua.success ? 'success' : 'danger');
-            var khoaHocMoi = timKhoaHocTheoMa(khoaHoc.id);
-            if (khoaHocMoi) {
-                capNhatSoLieuChiTiet(khoaHocMoi);
-            }
-        });
-    }
+function capNhatTienDoChiTiet(khoaHoc) {
+    var percent = typeof layTienDoHocTap === 'function' ? Number(layTienDoHocTap(khoaHoc.id) || 0) : 0;
+    if (percent < 0) percent = 0; if (percent > 100) percent = 100;
+    var label = document.getElementById('phan-tram-tien-do');
+    var bar = document.getElementById('thanh-tien-do-khoa-hoc');
+    if (label) label.textContent = percent + '%';
+    if (bar) { bar.value = percent; bar.textContent = percent + '%'; }
+}
 
-    var nutYeuThich = document.getElementById('nut-yeu-thich-chi-tiet');
-    if (nutYeuThich) {
-        capNhatNutYeuThichChiTiet(nutYeuThich, khoaHoc.id);
-        nutYeuThich.addEventListener('click', function() {
-            var ketQuaYeuThich = batTatKhoaHocYeuThich(khoaHoc.id);
-            if (!ketQuaYeuThich.success) {
-                hienThiThongBao(ketQuaYeuThich.message || 'Không thể cập nhật danh sách Yêu thích.', 'danger');
-                return;
-            }
-            capNhatNutYeuThichChiTiet(nutYeuThich, khoaHoc.id);
-            if (ketQuaYeuThich.daThem) {
-                hienThiThongBao('Đã lưu khóa học vào danh sách Yêu thích!', 'success');
-            } else {
-                hienThiThongBao('Đã xóa khóa học khỏi danh sách Yêu thích.', 'info');
-            }
-        });
-    }
+function ganSuKienMediaKhoaHoc(khoaHoc) {
+    var tabAnh = document.getElementById('tab-anh-bia-khoa-hoc');
+    var tabVideo = document.getElementById('tab-video-hoc-thu');
+    var nutMo = document.getElementById('nut-mo-video-media');
+    if (tabAnh) tabAnh.addEventListener('click', function() { chuyenTabMediaChiTiet(false); });
+    if (tabVideo) tabVideo.addEventListener('click', function() { chuyenTabMediaChiTiet(true); });
+    if (nutMo) nutMo.addEventListener('click', function() { chuyenTabMediaChiTiet(true); });
+    var video = document.getElementById('video-chi-tiet-khoa-hoc');
+    if (video) video.addEventListener('error', function() { video.setAttribute('data-video-error', 'true'); });
+}
+
+function chuyenTabMediaChiTiet(moVideo) {
+    var tabAnh = document.getElementById('tab-anh-bia-khoa-hoc');
+    var tabVideo = document.getElementById('tab-video-hoc-thu');
+    var panelAnh = document.getElementById('panel-anh-bia-khoa-hoc');
+    var panelVideo = document.getElementById('panel-video-hoc-thu');
+    if (tabAnh) { if (moVideo) tabAnh.classList.remove('active'); else tabAnh.classList.add('active'); tabAnh.setAttribute('aria-selected', moVideo ? 'false' : 'true'); }
+    if (tabVideo) { if (moVideo) tabVideo.classList.add('active'); else tabVideo.classList.remove('active'); tabVideo.setAttribute('aria-selected', moVideo ? 'true' : 'false'); }
+    if (panelAnh) if (moVideo) panelAnh.classList.add('d-none'); else panelAnh.classList.remove('d-none');
+    if (panelVideo) if (moVideo) panelVideo.classList.remove('d-none'); else panelVideo.classList.add('d-none');
+    var video = document.getElementById('video-chi-tiet-khoa-hoc');
+    if (!moVideo && video && typeof video.pause === 'function') video.pause();
+}
+
+function moVideoHocThuChiTiet() {
+    chuyenTabMediaChiTiet(true);
+    var media = document.getElementById('khung-media-khoa-hoc');
+    if (media) media.scrollIntoView(true);
+}
+
+function moBaiHocTiepTheo(khoaHoc) {
+    var tong = Math.max(1, Number(khoaHoc.lessonsCount || 20));
+    var percent = Number(layTienDoHocTap(khoaHoc.id) || 0);
+    var index = Math.min(tong - 1, Math.floor(percent * tong / 100));
+    var buttons = document.querySelectorAll('.course-lesson-action');
+    var target = buttons[index];
+    if (target) target.click();
+    var curriculum = document.getElementById('lo-trinh-hoc-chi-tiet');
+    if (curriculum) curriculum.scrollIntoView(true);
 }
 
 function capNhatSoLieuChiTiet(khoaHoc) {
@@ -215,9 +229,6 @@ function capNhatNutYeuThichChiTiet(nutYeuThich, maKhoaHoc) {
     }
 }
 
-/**
- * Xu ly chon tu 1 den 5 sao va gui danh gia
- */
 function ganSuKienChonSaoDanhGia(maKhoaHoc) {
     var nguoiDungHienTai = layNguoiDungHienTai();
     var oNhapTen = document.getElementById('ten-nguoi-danh-gia');
@@ -370,41 +381,35 @@ function hienThiTrangThaiLoi(thongBaoLoi) {
 }
 
 function capNhatTrangThaiQuyenDanhGia(maKhoaHoc) {
-    var bieuMau = document.getElementById('bieu-mau-danh-gia-khoa-hoc');
-    if (!bieuMau || typeof kiemTraQuyenGuiDanhGia !== 'function') {
-        return;
+    var form = document.getElementById('bieu-mau-danh-gia-khoa-hoc');
+    var note = document.getElementById('nhac-quyen-danh-gia');
+    if (!form || typeof kiemTraQuyenGuiDanhGia !== 'function') return;
+    var owned = kiemTraDaMuaKhoaHoc(maKhoaHoc);
+    var result = kiemTraQuyenGuiDanhGia(maKhoaHoc);
+    form.hidden = !owned;
+    if (note) { note.hidden = owned; note.textContent = result.lyDo; }
+    if (owned) {
+        var user = layNguoiDungHienTai();
+        var name = document.getElementById('ten-nguoi-danh-gia');
+        if (name && user && user.fullName && !name.value) name.value = user.fullName;
     }
-
-    var ketQua = kiemTraQuyenGuiDanhGia(maKhoaHoc);
-    var thongBaoCu = document.getElementById('ghi-chu-quyen-danh-gia');
-    if (!thongBaoCu) {
-        thongBaoCu = document.createElement('div');
-        thongBaoCu.id = 'ghi-chu-quyen-danh-gia';
-        bieuMau.insertBefore(thongBaoCu, bieuMau.firstChild);
+    var stars = form.querySelectorAll('.nut-chon-sao-danh-gia');
+    var nameInput = document.getElementById('ten-nguoi-danh-gia');
+    var comment = document.getElementById('noi-dung-binh-luan');
+    var submit = form.querySelector('button[type="submit"]');
+    for (var i = 0; i < stars.length; i++) stars[i].disabled = !result.duocPhep;
+    if (nameInput) nameInput.disabled = !result.duocPhep;
+    if (comment) comment.disabled = !result.duocPhep;
+    if (submit) submit.disabled = !result.duocPhep;
+    if (owned && !result.duocPhep) form.classList.add('opacity-75'); else form.classList.remove('opacity-75');
+    var thongBaoCu = document.getElementById('thong-bao-khoa-danh-gia-form');
+    if (thongBaoCu && thongBaoCu.parentNode) {
+        thongBaoCu.parentNode.removeChild(thongBaoCu);
     }
-
-    var cacNutSao = bieuMau.querySelectorAll('.nut-chon-sao-danh-gia');
-    var oTen = document.getElementById('ten-nguoi-danh-gia');
-    var oNoiDung = document.getElementById('noi-dung-binh-luan');
-    var nutGui = bieuMau.querySelector('button[type="submit"]');
-    var biKhoa = !ketQua.duocPhep;
-    var i;
-
-    for (i = 0; i < cacNutSao.length; i++) {
-        cacNutSao[i].disabled = biKhoa;
+    if (owned && !result.duocPhep) {
+        var msg = document.createElement('div'); msg.className = 'alert alert-secondary py-2 small mb-3'; msg.textContent = result.lyDo; msg.id = 'thong-bao-khoa-danh-gia-form';
+        form.insertBefore(msg, form.firstChild);
     }
-    if (oTen) oTen.disabled = biKhoa;
-    if (oNoiDung) oNoiDung.disabled = biKhoa;
-    if (nutGui) nutGui.disabled = biKhoa;
-
-    if (ketQua.duocPhep) {
-        thongBaoCu.className = 'alert alert-success py-2 small mb-3';
-        bieuMau.classList.remove('opacity-75');
-    } else {
-        thongBaoCu.className = 'alert alert-warning py-2 small mb-3';
-        bieuMau.classList.add('opacity-75');
-    }
-    thongBaoCu.textContent = ketQua.lyDo;
 }
 
 function hienThiKhoaHocLienQuan(khoaHocHienTai) {
@@ -430,18 +435,19 @@ function hienThiKhoaHocLienQuan(khoaHocHienTai) {
     }
 
     var maHTML = '';
+    var danhSachYeuThich = layDanhSachMaYeuThich();
     for (var j = 0; j < lienQuan.length; j++) {
-        maHTML += taoMaHTMLTheKhoaHoc(lienQuan[j], 'chi-tiet');
+        maHTML += taoHTMLTheKhoaHoc(lienQuan[j], 'course-detail.html', danhSachYeuThich);
     }
     khungLienQuan.innerHTML = maHTML;
 
     khungLienQuan.addEventListener('click', function(e) {
-        var nutFav = e.target.closest('.nut-yeu-thich-chi-tiet');
+        var nutFav = e.target.closest('.nut-yeu-thich-khoa-hoc, .nut-yeu-thich-chi-tiet');
         if (nutFav) {
             xuLyNutYeuThichChung(nutFav.getAttribute('data-ma-khoa-hoc'), nutFav);
             return;
         }
-        var nutGio = e.target.closest('.nut-them-gio-chi-tiet');
+        var nutGio = e.target.closest('.nut-them-gio-khoa-hoc, .nut-them-gio-chi-tiet');
         if (nutGio) {
             var ma = nutGio.getAttribute('data-ma-khoa-hoc');
             tangLuotClickKhoaHoc(ma);
@@ -449,7 +455,7 @@ function hienThiKhoaHocLienQuan(khoaHocHienTai) {
             hienThiThongBao(kq.message, kq.success ? 'success' : 'warning');
             return;
         }
-        var link = e.target.closest('.lien-ket-dem-click-chi-tiet');
+        var link = e.target.closest('.lien-ket-dem-click-khoa-hoc, .lien-ket-dem-click-chi-tiet');
         if (link) {
             tangLuotClickKhoaHoc(link.getAttribute('data-ma-khoa-hoc'));
         }
@@ -457,65 +463,71 @@ function hienThiKhoaHocLienQuan(khoaHocHienTai) {
 }
 
 function hienThiLoTrinhKhoaHoc(khoaHoc) {
-    var khungLoTrinh = document.getElementById('lo-trinh-hoc-chi-tiet');
-    if (!khungLoTrinh) {
-        return;
-    }
+    var root = document.getElementById('lo-trinh-hoc-chi-tiet');
+    if (!root) return;
 
-    var cacBuoc = [];
-    if (khoaHoc.roadmap && Array.isArray(khoaHoc.roadmap) && khoaHoc.roadmap.length > 0) {
-        cacBuoc = khoaHoc.roadmap;
-    } else {
-        var soBai = Number(khoaHoc.lessonsCount || 20);
-        var phan1 = Math.max(1, Math.round(soBai * 0.25));
-        var phan2 = Math.max(1, Math.round(soBai * 0.3));
-        var phan3 = Math.max(1, Math.round(soBai * 0.25));
-        var phan4 = Math.max(1, soBai - phan1 - phan2 - phan3);
-        var danhMuc = khoaHoc.category || 'Công nghệ thông tin';
+    var daSoHuu = kiemTraDaMuaKhoaHoc(khoaHoc.id);
+    var tongBai = Math.max(4, Number(khoaHoc.lessonsCount || 20));
+    var soBaiTheoGiaiDoan = [Math.floor(tongBai * 0.25), Math.floor(tongBai * 0.3), Math.floor(tongBai * 0.25), 0];
+    soBaiTheoGiaiDoan[3] = tongBai - soBaiTheoGiaiDoan[0] - soBaiTheoGiaiDoan[1] - soBaiTheoGiaiDoan[2];
 
-        cacBuoc = [
-            'Giai đoạn 1 (' + phan1 + ' bài): Nền tảng tư duy và cài đặt môi trường thực hành ' + danhMuc,
-            'Giai đoạn 2 (' + phan2 + ' bài): Kiến thức cốt lõi và kỹ thuật trọng tâm của ' + khoaHoc.title,
-            'Giai đoạn 3 (' + phan3 + ' bài): Thực hành bài tập tình huống và tối ưu mã nguồn',
-            'Giai đoạn 4 (' + phan4 + ' bài): Hoàn thiện dự án cuối khóa và kiểm thử thực tế'
-        ];
-    }
+    var loTrinhCoSan = Array.isArray(khoaHoc.roadmap) ? khoaHoc.roadmap : [];
+    var phanTram = daSoHuu ? Number(layTienDoHocTap(khoaHoc.id) || 0) : 0;
+    var soBaiHoanThanh = Math.floor(tongBai * phanTram / 100);
+    var tenGiaiDoanMacDinh = ['Nền tảng và làm quen', 'Kiến thức cốt lõi', 'Thực hành dự án', 'Hoàn thiện và tổng kết'];
+    var html = '';
+    var viTriBai = 0;
 
-    var maHTML = '';
-    for (var i = 0; i < cacBuoc.length; i++) {
-        maHTML += '<li class="list-group-item">' + maHoaHTML(cacBuoc[i]) + '</li>';
-    }
-    khungLoTrinh.innerHTML = maHTML;
-}
+    for (var giaiDoan = 0; giaiDoan < 4; giaiDoan++) {
+        var maGiaiDoan = 'chuong-khoa-hoc-' + giaiDoan;
+        var tieuDe = loTrinhCoSan[giaiDoan] ? String(loTrinhCoSan[giaiDoan]) : 'Giai đoạn ' + (giaiDoan + 1) + ': ' + tenGiaiDoanMacDinh[giaiDoan];
+        var moDauTien = giaiDoan === 0;
 
-function ganSuKienHocThuKhoaHoc(khoaHoc) {
-    var nutHocThu = document.getElementById('nut-hoc-thu-chi-tiet');
-    var hopThoai = document.getElementById('hop-thoai-hoc-thu');
-    var khungVideo = document.getElementById('khung-video-hoc-thu');
-    if (!nutHocThu || !hopThoai) {
-        return;
-    }
+        html += '<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button ' + (moDauTien ? '' : 'collapsed') + '" type="button" data-bs-toggle="collapse" data-bs-target="#' + maGiaiDoan + '" aria-expanded="' + (moDauTien ? 'true' : 'false') + '" aria-controls="' + maGiaiDoan + '"><strong class="me-auto pe-3">' + maHoaHTML(tieuDe) + '</strong><small class="text-secondary text-nowrap">' + soBaiTheoGiaiDoan[giaiDoan] + ' bài</small></button></h3><div id="' + maGiaiDoan + '" class="accordion-collapse collapse ' + (moDauTien ? 'show' : '') + '" data-bs-parent="#lo-trinh-hoc-chi-tiet"><div class="accordion-body p-0"><ul class="list-group list-group-flush">';
 
-    nutHocThu.addEventListener('click', function() {
-        var tieuDe = document.getElementById('tieu-de-video-hoc-thu');
-        var giangVien = document.getElementById('giang-vien-video-hoc-thu');
-        if (tieuDe) tieuDe.textContent = 'Học thử Bài 1: ' + (khoaHoc.title || '');
-        if (giangVien) giangVien.textContent = 'Giảng viên: ' + (khoaHoc.instructor || '');
-        if (khungVideo && khoaHoc.videoUrl) {
-            var urlAnToan = kiemTraDuongDanAnToan(khoaHoc.videoUrl, '');
-            if (urlAnToan) khungVideo.src = urlAnToan;
+        for (var bai = 0; bai < soBaiTheoGiaiDoan[giaiDoan]; bai++) {
+            var chiSoBai = viTriBai + bai;
+            var laBaiHocThu = chiSoBai === 0;
+            var daHoanThanh = daSoHuu && chiSoBai < soBaiHoanThanh;
+            var bieuTuong = daHoanThanh ? 'bi-check-circle-fill text-success' : (laBaiHocThu ? 'bi-unlock text-success' : (daSoHuu ? 'bi-play-circle text-primary' : 'bi-lock-fill text-secondary'));
+            var nhanBai = daHoanThanh ? 'Đã hoàn thành' : (laBaiHocThu ? 'Học thử miễn phí' : (daSoHuu ? 'Bắt đầu học' : 'Khóa học viên'));
+
+            html += '<li class="list-group-item curriculum-lesson"><div><i class="bi ' + bieuTuong + ' me-2"></i>Bài ' + (chiSoBai + 1) + '</div>';
+            if (daSoHuu) {
+                html += '<button type="button" class="btn btn-sm btn-outline-primary course-lesson-action" data-lesson-index="' + chiSoBai + '">' + nhanBai + '</button>';
+            } else {
+                html += '<small class="' + (laBaiHocThu ? 'text-success' : 'text-secondary') + '">' + nhanBai + '</small>';
+            }
+            html += '</li>';
         }
-        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
-            var modal = bootstrap.Modal.getOrCreateInstance(hopThoai);
-            modal.show();
-        }
-    });
 
-    hopThoai.addEventListener('hidden.bs.modal', function() {
-        if (khungVideo && typeof khungVideo.pause === 'function') {
-            khungVideo.pause();
-        }
-    });
+        viTriBai += soBaiTheoGiaiDoan[giaiDoan];
+        html += '</ul></div></div></div>';
+    }
+
+    root.innerHTML = html;
+    var trangThai = document.getElementById('nhan-trang-thai-lo-trinh');
+    if (trangThai) trangThai.textContent = daSoHuu ? phanTram + '% đã hoàn thành' : 'Bài đầu tiên miễn phí';
+
+    var cacNutBaiHoc = root.querySelectorAll('.course-lesson-action');
+    for (var i = 0; i < cacNutBaiHoc.length; i++) {
+        cacNutBaiHoc[i].addEventListener('click', function() {
+            if (!kiemTraDaMuaKhoaHoc(khoaHoc.id)) {
+                hienThiThongBao('Cần sở hữu khóa học để truy cập bài học này.', 'warning');
+                return;
+            }
+            var chiSoBai = Number(this.getAttribute('data-lesson-index'));
+            var tienDoMoi = Math.round((chiSoBai + 1) * 100 / tongBai);
+            var ketQua = capNhatTienDoHocTap(khoaHoc.id, tienDoMoi);
+            if (ketQua.success) {
+                capNhatTienDoChiTiet(khoaHoc);
+                hienThiLoTrinhKhoaHoc(khoaHoc);
+                hienThiThongBao('Đã cập nhật tiến độ học tập: ' + ketQua.percent + '%.', 'success');
+            } else {
+                hienThiThongBao(ketQua.message, 'danger');
+            }
+        });
+    }
 }
 
 function hienThiPhanBoSao(danhSachDanhGia) {
@@ -547,13 +559,14 @@ function hienThiPhanBoSao(danhSachDanhGia) {
 }
 
 function capNhatGiaoDienKhiDongBoTab(khoaThayDoi) {
-    if (khoaThayDoi === 'EDU_REVIEWS' || khoaThayDoi === 'EDU_COURSES' || khoaThayDoi === 'EDU_PURCHASES') {
-        var thamSoUrl = new URLSearchParams(window.location.search);
-        var maKhoaHoc = thamSoUrl.get('id');
+    if (khoaThayDoi === 'EDU_REVIEWS' || khoaThayDoi === 'EDU_COURSES' || khoaThayDoi === 'EDU_PURCHASES' || khoaThayDoi === 'EDU_LEARNING_PROGRESS' || khoaThayDoi === 'EDU_CART_ITEMS') {
+        var maKhoaHoc = layGiaTriThamSoUrl('id');
         if (maKhoaHoc) {
             var kh = timKhoaHocTheoMa(maKhoaHoc);
             if (kh) {
                 capNhatSoLieuChiTiet(kh);
+                capNhatTrangThaiMuaChiTiet(kh);
+                hienThiLoTrinhKhoaHoc(kh);
             }
             hienThiDanhSachBinhLuan(maKhoaHoc);
             capNhatTrangThaiQuyenDanhGia(maKhoaHoc);

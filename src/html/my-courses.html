@@ -4,15 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Khóa Học Của Tôi - EduCourses</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="icon" type="image/svg+xml" href="../assets/images/logo-chinh.svg">
 </head>
 <body class="bg-light">
 
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top shadow-sm">
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm thanh-dieu-huong">
             <div class="container thanh-menu-dau-trang">
                 <a class="navbar-brand d-flex align-items-center" href="../../index.html">
                     <img src="../assets/images/logo-chinh.svg" alt="EduCourses Logo" class="anh-logo-thuong-hieu">
@@ -113,27 +116,62 @@
             </div>
         </div>
 
-        <!-- Modal Chứng nhận hoàn thành khóa học -->
-        <div class="modal fade" id="hop-thoai-chung-nhan" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog modal-lg modal-dialog-centered">
+    </main>
+
+    <!-- Modal Chứng nhận hoàn thành khóa học -->
+    <div class="modal fade" id="hop-thoai-chung-nhan" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
                 <div class="modal-content border-0 shadow">
                     <div class="modal-header bg-warning text-dark">
                         <h5 class="modal-title fw-bold"><i class="bi bi-award-fill me-2"></i>Chứng Nhận Hoàn Thành Khóa Học</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
                     </div>
                     <div class="modal-body p-4">
-                        <div class="border border-3 border-warning rounded-3 p-4 text-center bg-light">
-                            <div class="text-uppercase text-primary fw-bold small mb-2">Hệ thống đào tạo trực tuyến EduCourses</div>
-                            <h3 class="fw-bold text-dark mb-3">CHỨNG NHẬN HOÀN THÀNH</h3>
-                            <p class="text-muted mb-2">Trân trọng chứng nhận học viên</p>
-                            <h4 id="chung-nhan-ten-hoc-vien" class="fw-bold text-primary mb-3">Học viên</h4>
-                            <p class="text-muted mb-2">Đã hoàn thành 100% nội dung và bài giảng của khóa học</p>
-                            <h5 id="chung-nhan-ten-khoa-hoc" class="fw-bold text-dark mb-3">Tên khóa học</h5>
-                            <div class="row g-2 justify-content-center small text-secondary mt-3 pt-3 border-top">
-                                <div class="col-md-4">Giảng viên: <strong id="chung-nhan-giang-vien" class="text-dark"></strong></div>
-                                <div class="col-md-4">Ngày cấp: <strong id="chung-nhan-ngay-cap" class="text-dark"></strong></div>
-                                <div class="col-md-4">Mã chứng chỉ: <strong id="chung-nhan-ma-so" class="text-dark"></strong></div>
-                            </div>
+                        <div class="khung-chung-chi-in certificate-frame">
+                            <header class="certificate-header">
+                                <div class="certificate-brandmark" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></div>
+                                <div class="certificate-brand">EduCourses</div>
+                                <p class="certificate-organization">Hệ thống đào tạo trực tuyến</p>
+                                <div class="certificate-header-rule" aria-hidden="true"></div>
+                            </header>
+                            <section class="certificate-award">
+                                <p class="certificate-eyebrow">CHỨNG NHẬN</p>
+                                <h3 class="certificate-title">HOÀN THÀNH KHÓA HỌC</h3>
+                                <p class="certificate-intro">Trân trọng chứng nhận học viên</p>
+                                <h4 id="chung-nhan-ten-hoc-vien" class="certificate-student-name">Học viên</h4>
+                                <p class="certificate-completion">Đã hoàn thành đầy đủ nội dung và bài giảng của khóa học</p>
+                                <h5 id="chung-nhan-ten-khoa-hoc" class="certificate-course-name">Tên khóa học</h5>
+                            </section>
+                            <section class="certificate-facts" aria-label="Thông tin chứng nhận">
+                                <div class="certificate-fact">
+                                    <div class="certificate-fact-label">GIẢNG VIÊN</div>
+                                    <strong id="chung-nhan-giang-vien" class="certificate-fact-value"></strong>
+                                </div>
+                                <div class="certificate-fact">
+                                    <div class="certificate-fact-label">NGÀY CẤP</div>
+                                    <strong id="chung-nhan-ngay-cap" class="certificate-fact-value"></strong>
+                                </div>
+                                <div class="certificate-fact">
+                                    <div class="certificate-fact-label">MÃ CHỨNG NHẬN</div>
+                                    <strong id="chung-nhan-ma-so" class="certificate-fact-value certificate-code"></strong>
+                                </div>
+                            </section>
+                            <footer class="certificate-signature">
+                                <div class="certificate-issuer">
+                                    <div class="certificate-signature-name">EduCourses</div>
+                                    <div class="certificate-signature-line"></div>
+                                    <div class="certificate-signature-label">Đơn vị đào tạo</div>
+                                </div>
+                                <div class="certificate-seal" aria-label="Dấu chứng nhận EduCourses">
+                                    <i class="bi bi-award-fill" aria-hidden="true"></i>
+                                    <div class="certificate-seal-brand">EDUCOURSES</div>
+                                    <small>HOÀN THÀNH</small>
+                                </div>
+                                <div class="certificate-issuer-note">
+                                    <strong>HỌC TẬP TRỌN ĐỜI</strong>
+                                    <div class="certificate-issuer-slogan">Kiến thức tạo nên tương lai</div>
+                                </div>
+                            </footer>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -146,9 +184,7 @@
             </div>
         </div>
 
-    </main>
-
-    <footer class="bg-dark text-light pt-5 pb-4 mt-auto border-top">
+    <footer class="chan-trang bg-dark text-light pt-5 pb-4 mt-auto border-top">
         <div class="container">
             <div class="bo-cuc-chan-trang pb-4 border-bottom border-secondary">
                 <section class="cot-thuong-hieu-chan-trang">
@@ -207,7 +243,7 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/storage.js"></script>
     <script src="../js/data.js"></script>
     <script src="../js/auth.js"></script>

@@ -13,19 +13,24 @@ document.addEventListener('DOMContentLoaded', function() {
     capNhatHuyHieuGioHang();
     dongBoDanhMucBoLoc();
 
-    var thamSoUrl = new URLSearchParams(window.location.search);
-    var danhMucTuUrl = thamSoUrl.get('category');
+    var danhMucTuUrl = layGiaTriThamSoUrl('category');
     var boLocDanhMuc = document.getElementById('bo-loc-danh-muc');
     if (danhMucTuUrl && boLocDanhMuc) {
-        boLocDanhMuc.value = danhMucTuUrl;
+        var chuanDM = danhMucTuUrl.trim().toLowerCase();
+        for (var optIdx = 0; optIdx < boLocDanhMuc.options.length; optIdx++) {
+            if (String(boLocDanhMuc.options[optIdx].value || '').trim().toLowerCase() === chuanDM) {
+                boLocDanhMuc.value = boLocDanhMuc.options[optIdx].value;
+                break;
+            }
+        }
     }
-    var tuKhoaTuUrl = thamSoUrl.get('q');
+    var tuKhoaTuUrl = layGiaTriThamSoUrl('q');
     var oTimKiemUrl = document.getElementById('o-tim-kiem-khoa-hoc');
     if (tuKhoaTuUrl && oTimKiemUrl) {
         oTimKiemUrl.value = tuKhoaTuUrl;
     }
-    var nhomTuUrl = thamSoUrl.get('group');
-    if (nhomTuUrl === 'featured' || nhomTuUrl === 'promo' || nhomTuUrl === 'new') {
+    var nhomTuUrl = layGiaTriThamSoUrl('group');
+    if (nhomTuUrl === 'featured' || nhomTuUrl === 'trending' || nhomTuUrl === 'promo' || nhomTuUrl === 'new') {
         nhomLocDangChon = nhomTuUrl;
         capNhatTrangThaiNutNhomLoc();
     }
@@ -104,7 +109,6 @@ function ganSuKienBoLocKhoaHoc() {
     if (boLocMucGia) boLocMucGia.addEventListener('change', function() { trangHienTai = 1; apDungBoLocKhoaHoc(); });
     if (boLocSapXep) boLocSapXep.addEventListener('change', function() { trangHienTai = 1; apDungBoLocKhoaHoc(); });
 
-
     var nutGiongNoi = document.getElementById('nut-tim-kiem-giong-noi-khoa-hoc');
     if (nutGiongNoi && oTimKiem) {
         nutGiongNoi.addEventListener('click', function() {
@@ -166,7 +170,11 @@ function apDungBoLocKhoaHoc() {
         if (nhomLocDangChon === 'featured') {
             khopNhom = Boolean(khoaHoc.isFeatured);
         } else if (nhomLocDangChon === 'promo') {
-            khopNhom = Number(khoaHoc.originalPrice || 0) > Number(khoaHoc.salePrice || 0) && Number(khoaHoc.salePrice || 0) > 0;
+            var gocKM = Number(khoaHoc.originalPrice || 0);
+            var banKM = Number(khoaHoc.salePrice || 0);
+            var ptKM = (banKM > 0 && gocKM > banKM) ? Math.round(((gocKM - banKM) / gocKM) * 100) : 0;
+            var hanKM = khoaHoc.saleEndDate ? Date.parse(khoaHoc.saleEndDate) : NaN;
+            khopNhom = (ptKM >= 10) && (isNaN(hanKM) || hanKM >= Date.now());
         } else if (nhomLocDangChon === 'new') {
             khopNhom = Boolean(khoaHoc.isNew);
         }
@@ -195,6 +203,14 @@ function apDungBoLocKhoaHoc() {
         danhSachDaLoc.sort(function(a, b) { return b.salePrice - a.salePrice; });
     } else if (kieuSapXep === 'RATING_DESC') {
         danhSachDaLoc.sort(function(a, b) { return Number(b.rating || 0) - Number(a.rating || 0); });
+    } else if (nhomLocDangChon === 'trending' && typeof taoBanDoTuongTac30Ngay === 'function') {
+        var tt30 = taoBanDoTuongTac30Ngay();
+        danhSachDaLoc.sort(function(a, b) {
+            var dA = (Number(tt30.xem[a.id] || 0) * 1) + (Number(tt30.thich[a.id] || 0) * 3) + (Number(tt30.gio[a.id] || 0) * 5);
+            var dB = (Number(tt30.xem[b.id] || 0) * 1) + (Number(tt30.thich[b.id] || 0) * 3) + (Number(tt30.gio[b.id] || 0) * 5);
+            if (dB !== dA) return dB - dA;
+            return (Number(b.views || 0) + Number(b.clicks || 0)) - (Number(a.views || 0) + Number(a.clicks || 0));
+        });
     }
 
     danhSachDaLocHienTai = danhSachDaLoc;

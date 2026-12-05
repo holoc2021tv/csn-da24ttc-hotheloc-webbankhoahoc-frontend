@@ -4,6 +4,29 @@
  * xu ly thanh toan mo phong an toan (chong don hang do dang / trung lap khi thu lai) va hien thi ma QR minh hoa.
  */
 
+/*
+   MUC LUC HAM - THANH TOAN (src/js/checkout.js)
+   - chupSnapshotLocalStorageThanhToan() : Chup du lieu can rollback khi thanh toan that bai
+   - khoiPhucSnapshotLocalStorageThanhToan(snapshot) : Khoi phuc snapshot thanh toan
+   - taoMaQRSVG(chuoiMa) : Tao ma QR SVG tu ma thanh toan
+   - lamMoiMaThanhToanPhienHienTai() : Tao lai ma thanh toan cua phien hien tai
+   - khoiPhucHoacTaoDonVietQR() : Khoi phuc hoac tao don cho VietQR
+   - capNhatGiaoDienVietQR(donCho) : Cap nhat ma QR va thong tin don cho
+   - batDauDemNguoc15Phut(donCho) : Hien thi thoi gian con lai cua ma QR
+   - batDauVongLapKiemTraVietQR(thongTinNguoiMua) : Theo doi trang thai thanh toan mo phong
+   - taoDonHangChoVietQR(thongTinNguoiMua) : Tao don hang cho thanh toan VietQR
+   - ganSuKienCopyNhanhVietQR() : Gan su kien sao chep ma thanh toan
+   - layTaiKhoanThanhToanHopLe() : Lay tai khoan hoc vien du dieu kien thanh toan
+   - dienSanThongTinNguoiDung() : Dien thong tin nguoi mua vao bieu mau
+   - ganSuKienChonThanhToan() : Gan su kien chon phuong thuc thanh toan
+   - tinhToanGiaTriDonHang(danhSachGioHang, maVoucher) : Tinh tong tien va kiem tra gio hang
+   - hienThiTomTatDonHang() : Hien thi san pham va tong tien truoc khi thanh toan
+   - kiemTraDuLieuThanhToan(oSoDienThoai) : Kiem tra du lieu nguoi mua
+   - taoVaLuuDonHangMoPhong(thongTinNguoiMua, boQuaXacNhan) : Tao don va luu du lieu thanh toan
+   - ganSuKienBieuMauThanhToan() : Xu ly gui bieu mau thanh toan
+   - ganSuKienVoucherThanhToan() : Xu ly ap dung ma giam gia
+  */
+
 var maVoucherDangApDung = '';
 var soTienGiamDangApDung = 0;
 var dangXuLyThanhToan = false;
@@ -29,10 +52,6 @@ document.addEventListener('DOMContentLoaded', function() {
     ganSuKienVoucherThanhToan();
     ganSuKienBieuMauThanhToan();
 });
-
-/**
- * Lay tai khoan dang dang nhap da doi chieu voi EDU_USERS
- */
 
 function taoMaQRSVG(chuoiMa) {
     var kichThuoc = 11;
@@ -78,7 +97,6 @@ function lamMoiMaThanhToanPhienHienTai() {
         ghiChuQR.textContent = 'Nội dung chuyển khoản: ' + thongTinMaThanhToanHienTai.transferContent;
     }
 }
-
 
 var NGAN_HANG_VIETQR = 'MB';
 var STK_VIETQR = '0372765126';
@@ -458,10 +476,6 @@ function ganSuKienChonThanhToan() {
     }
 }
 
-/**
- * Ham tinh toan tap trung duy nhat cho ca hien thi tom tat va tao don hang
- * Luon doc gia moi nhat tu EDU_COURSES, kiem tra so huu han khong am va phat hien thay doi gia.
- */
 function tinhToanGiaTriDonHang(danhSachGioHang, maVoucher) {
     if (!Array.isArray(danhSachGioHang) || danhSachGioHang.length === 0) {
         return {
@@ -598,13 +612,18 @@ function hienThiTomTatDonHang() {
     for (var i = 0; i < ketQuaTinh.danhSachMonHopLe.length; i++) {
         var sanPham = ketQuaTinh.danhSachMonHopLe[i];
         var anhAnToan = kiemTraDuongDanAnToan(sanPham.image, '');
+        var soLuongAnToan = Number(sanPham.quantity);
+
+        if (!isFinite(soLuongAnToan) || soLuongAnToan <= 0) {
+            soLuongAnToan = 1;
+        }
         var tieuDeAnToan = maHoaHTML(sanPham.title || 'Không có tên');
 
         maHTML += '<div class="d-flex justify-content-between align-items-center mb-3">';
         maHTML += '  <div class="d-flex align-items-center gap-3">';
         maHTML += '    <div class="position-relative">';
         maHTML += '      <img src="' + maHoaHTML(anhAnToan) + '" alt="' + tieuDeAnToan + '" class="rounded anh-san-pham-thanh-toan">';
-        maHTML += '      <div class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-secondary">' + sanPham.quantity + '</div>';
+        maHTML += '      <div class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-secondary">' + soLuongAnToan + '</div>';
         maHTML += '    </div>';
         maHTML += '    <div>';
         maHTML += '      <div class="fw-semibold text-truncate ten-san-pham-thanh-toan" title="' + tieuDeAnToan + '">' + tieuDeAnToan + '</div>';
@@ -655,57 +674,70 @@ function hienThiTomTatDonHang() {
 }
 
 function kiemTraDuLieuThanhToan(oSoDienThoai) {
-    // Bat buoc dang nhap va gan chat don hang voi tai khoan hien tai
     var taiKhoanHopLe = layTaiKhoanThanhToanHopLe();
     if (!taiKhoanHopLe || !taiKhoanHopLe.email) {
-        luuThongBaoChoChuyenTrang('Vui lòng đăng nhập tài khoản trước khi xác nhận thanh toán!', 'warning');
-        luuDuongDanQuayLai(window.location.href);
-        window.location.href = layDuongDanTrang('login.html');
+        yeuCauDangNhapThanhToan();
         return null;
     }
 
-    var hoTen = document.getElementById('ho-ten-thanh-toan').value.trim();
-    var emailForm = document.getElementById('email-thanh-toan').value.trim().toLowerCase();
+    var oHoTen = document.getElementById('ho-ten-thanh-toan');
+    var oEmail = document.getElementById('email-thanh-toan');
+    if (!oHoTen || !oEmail) {
+        hienThiThongBao('Không tìm thấy thông tin người mua trên biểu mẫu.', 'danger');
+        return null;
+    }
+
+    var hoTen = oHoTen.value.trim();
+    var emailForm = oEmail.value.trim().toLowerCase();
     var emailTaiKhoan = String(taiKhoanHopLe.email).trim().toLowerCase();
     var soDienThoai = oSoDienThoai ? oSoDienThoai.value.trim() : '';
-
-    if (hoTen === '') {
-        hienThiThongBao('Vui lòng nhập họ và tên học viên!', 'danger');
-        document.getElementById('ho-ten-thanh-toan').focus();
-        return null;
-    }
-
-    if (emailForm !== emailTaiKhoan) {
-        hienThiThongBao('Email nhận khóa học phải trùng khớp với tài khoản đang đăng nhập (' + taiKhoanHopLe.email + ')!', 'danger');
-        document.getElementById('email-thanh-toan').value = taiKhoanHopLe.email;
-        return null;
-    }
-
-    if (soDienThoai.length !== 10) {
-        hienThiThongBao('Số điện thoại không hợp lệ! Vui lòng nhập chính xác 10 chữ số.', 'danger');
-        if (oSoDienThoai) oSoDienThoai.focus();
-        return null;
-    }
+    if (!kiemTraHoTenThanhToan(hoTen, oHoTen)) { return null; }
+    if (!kiemTraEmailThanhToan(emailForm, emailTaiKhoan, oEmail, taiKhoanHopLe.email)) { return null; }
+    if (!kiemTraSoDienThoaiThanhToan(soDienThoai, oSoDienThoai)) { return null; }
 
     var danhSachGioHang = layGioHang();
     if (danhSachGioHang.length === 0) {
-        hienThiThongBao('Giỏ hàng của bạn đang trống, không thể thanh toán!', 'warning');
+        hienThiThongBao('Giỏ hàng đang trống, không thể thanh toán.', 'warning');
         window.location.href = layDuongDanTrang('courses.html');
         return null;
     }
 
-    return {
-        userId: taiKhoanHopLe.id || '',
-        hoTen: hoTen,
-        email: taiKhoanHopLe.email,
-        soDienThoai: soDienThoai,
-        danhSachGioHang: danhSachGioHang
-    };
+    return { userId: taiKhoanHopLe.id || '', hoTen: hoTen, email: taiKhoanHopLe.email, soDienThoai: soDienThoai, danhSachGioHang: danhSachGioHang };
 }
 
-/**
- * Thuc hien commit co kiem soat voi snapshot/rollback va chong tao don trung lap
- */
+function yeuCauDangNhapThanhToan() {
+    luuThongBaoChoChuyenTrang('Vui lòng đăng nhập trước khi xác nhận thanh toán.', 'warning');
+    luuDuongDanQuayLai(window.location.href);
+    window.location.href = layDuongDanTrang('login.html');
+}
+
+function kiemTraHoTenThanhToan(hoTen, oHoTen) {
+    if (!hoTen) {
+        hienThiThongBao('Vui lòng nhập họ và tên học viên.', 'danger');
+        oHoTen.focus();
+        return false;
+    }
+    return true;
+}
+
+function kiemTraEmailThanhToan(emailForm, emailTaiKhoan, oEmail, emailGoc) {
+    if (emailForm !== emailTaiKhoan) {
+        hienThiThongBao('Email thanh toán phải trùng với tài khoản đang đăng nhập.', 'danger');
+        oEmail.value = emailGoc;
+        return false;
+    }
+    return true;
+}
+
+function kiemTraSoDienThoaiThanhToan(soDienThoai, oSoDienThoai) {
+    if (!/^\d{10}$/.test(soDienThoai)) {
+        hienThiThongBao('Số điện thoại cần gồm đúng 10 chữ số.', 'danger');
+        if (oSoDienThoai) { oSoDienThoai.focus(); }
+        return false;
+    }
+    return true;
+}
+
 function taoVaLuuDonHangMoPhong(thongTinNguoiMua, boQuaXacNhan) {
     if (dangXuLyThanhToan) {
         return { success: false, message: 'Đơn hàng đang được xử lý, vui lòng không bấm lặp lại.' };
@@ -723,7 +755,6 @@ function taoVaLuuDonHangMoPhong(thongTinNguoiMua, boQuaXacNhan) {
         return { success: false, message: ketQuaTinh.lyDo };
     }
 
-    // Neu gia da doi so voi luc them vao gio, dong bo lai gia trong gio va yeu cau xac nhan ro
     if (ketQuaTinh.coThayDoiGia) {
         var gioCapNhat = [];
         for (var g = 0; g < ketQuaTinh.danhSachMonHopLe.length; g++) {
@@ -826,7 +857,6 @@ function taoVaLuuDonHangMoPhong(thongTinNguoiMua, boQuaXacNhan) {
         return { success: false, message: 'EDU_COURSES bị lỗi JSON.' };
     }
     var banSaoKhoaHocGoc = JSON.parse(JSON.stringify(kiemTraKhoaHoc.duLieu));
-    var kiemTraNhatKy = docDuLieuJSONCoTrangThai('EDU_ANALYTICS_LOGS', true);
     dangXuLyThanhToan = true;
 
     try {
@@ -935,7 +965,6 @@ function taoVaLuuDonHangMoPhong(thongTinNguoiMua, boQuaXacNhan) {
         }
         return { success: true, order: donHangMoi };
     } catch (loi) {
-        // Hoan tac (rollback) cac khoa da ghi de tranh trang thai nua thanh cong
         var khoiPhucThanhCong = khoiPhucSnapshotLocalStorageThanhToan(snapshotThanhToan);
         dangXuLyThanhToan = false;
         hienThiThongBao(khoiPhucThanhCong ? 'Xảy ra lỗi khi lưu đơn hàng. Hệ thống đã khôi phục dữ liệu và giữ nguyên giỏ hàng của bạn.' : 'Xảy ra lỗi khi lưu đơn hàng và không thể khôi phục đầy đủ dữ liệu LocalStorage.', 'danger');

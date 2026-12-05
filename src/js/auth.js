@@ -5,10 +5,33 @@
  * nut & hop thoai Yeu thich, khung chat ho tro demo va dong bo nhieu tab.
  */
 
+/* ==========================================================================
+   MUC LUC HAM - TAI KHOAN VA GIAO DIEN CHUNG (src/js/auth.js)
+   - capNhatChiSoHeader() : Cap nhat badge gio hang va yeu thich
+   - kiemTraQuyenTruyCapQuanTriNgay() : Kiem tra trang thai phien va quyen admin
+   - themThanhTimKiemVaNutYeuThichVaoMenu() : Them tien ich tim kiem vao navbar
+   - moHopThoaiYeuThichChung() : Mo hop thoai danh sach yeu thich
+   - hienThiNoiDungHopThoaiYeuThich() : Render danh sach yeu thich
+   - hienThiLichSuChatHoTro() : Render lich su chat ho tro demo
+   - hienThiThongBao(noiDungThongBao, loaiThongBao) : Hien thi thong bao trang
+   - ganSuKienAnHienMatKhau() : Xu ly nut hien/che mat khau
+   - hienThiDanhSachGoogle() : Render tai khoan Google da luu tren thiet bi
+   ========================================================================== */
+
 var EMAIL_QUAN_TRI_MAC_DINH = 'admin@gmail.com';
 // Dan Google OAuth 2.0 Web Client ID tu Google Cloud Console de mo cua so chon tai khoan Google that:
 var GOOGLE_CLIENT_ID = '889890946704-fl5tp8d3fbko61iu00ckskk66u6p0dfd.apps.googleusercontent.com';
 var MAT_KHAU_QUAN_TRI_MAC_DINH = '123123123';
+
+// [capNhatChiSoHeader] Cap nhat dong bo so luong gio hang va yeu thich tren thanh menu
+function capNhatChiSoHeader() {
+    if (typeof capNhatHuyHieuGioHang === 'function') {
+        capNhatHuyHieuGioHang();
+    }
+    if (typeof capNhatHuyHieuYeuThich === 'function') {
+        capNhatHuyHieuYeuThich();
+    }
+}
 
 kiemTraQuyenTruyCapQuanTriNgay();
 window.addEventListener('pageshow', function() { kiemTraQuyenTruyCapQuanTriNgay(); });
@@ -21,7 +44,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!laTrangQuanTri) {
         themThanhTimKiemVaNutYeuThichVaoMenu();
         capNhatThanhMenu();
-        capNhatHuyHieuYeuThich();
+        capNhatChiSoHeader();
         khoiTaoKhungChatHoTroDemo();
     }
     kiemTraVaHienThiThongBaoCho();
@@ -55,7 +78,6 @@ function kiemTraTaiKhoanBiKhoa(taiKhoan) {
 function kiemTraQuyenTruyCapQuanTriNgay() {
     var duongDanHienTai = String(window.location.pathname || '').toLowerCase();
 
-    // Loai bo phien admin cu neu con sot lai trong EDU_CURRENT_USER
     var phienHocVien = layNguoiDungHienTai();
     if (phienHocVien && phienHocVien.role === 'admin') {
         xoaNguoiDungHienTai();
@@ -143,16 +165,12 @@ function kiemTraLaQuanTriVien() {
     return Boolean(banGhiGoc && banGhiGoc.role === 'admin' && !kiemTraTaiKhoanBiKhoa(banGhiGoc));
 }
 
-/**
- * Chen thanh tim kiem khong dau + tim kiem giong noi va nut Yeu thich vao thanh dieu huong
- */
 function themThanhTimKiemVaNutYeuThichVaoMenu() {
     var thanhMenu = document.getElementById('thanh-menu-chinh');
     if (!thanhMenu) {
         return;
     }
 
-    // 1. Chen thanh tim kiem + nut micro giong noi (tranh trung lap)
     if (!document.getElementById('bieu-mau-tim-kiem-toan-cuc')) {
         var bieuMauTim = document.createElement('form');
         bieuMauTim.id = 'bieu-mau-tim-kiem-toan-cuc';
@@ -212,7 +230,6 @@ function themThanhTimKiemVaNutYeuThichVaoMenu() {
         }
     }
 
-    // 2. Chen nut Yeu thich ngay ben canh nut Gio hang
     if (!document.getElementById('nut-mo-yeu-thich-menu')) {
         var nutGioHang = thanhMenu.querySelector('a[href$="cart.html"]');
         if (nutGioHang && nutGioHang.parentNode) {
@@ -231,13 +248,6 @@ function themThanhTimKiemVaNutYeuThichVaoMenu() {
     }
 }
 
-/**
- * Dung chung Web Speech API cho tim kiem bang giong noi (tieng Viet)
- */
-
-/**
- * Gan khung de xuat khoa hoc tu dong khi nguoi dung go chu (ho tro tim khong dau)
- */
 function ganGoiYTimKiemTuDong(oNhap, vungNeo) {
     if (!oNhap || !vungNeo || oNhap.getAttribute('data-da-gan-goi-y') === '1') {
         return;
@@ -380,9 +390,6 @@ function khoiChayTimKiemGiongNoi(oNhapDich, nutMicro, hamSauKhiNhan) {
     }
 }
 
-/**
- * Hop thoai hien thi danh sach khoa hoc da bam yeu thich tren moi trang
- */
 function moHopThoaiYeuThichChung() {
     var hopThoai = document.getElementById('hop-thoai-yeu-thich-chung');
     if (!hopThoai) {
@@ -422,7 +429,7 @@ function hienThiNoiDungHopThoaiYeuThich() {
         return;
     }
     var danhSach = layDanhSachKhoaHocYeuThich();
-    capNhatHuyHieuYeuThich();
+    capNhatChiSoHeader();
 
     if (layEmailYeuThichHopLe() === '') {
         vungNoiDung.innerHTML = '<div class="text-center py-4 text-muted"><i class="bi bi-lock fs-1 d-block mb-2 text-secondary"></i>Vui lòng <a href="' + layDuongDanTrang('login.html') + '" class="fw-bold text-decoration-none">đăng nhập tài khoản</a> để lưu và xem danh sách khóa học yêu thích của riêng bạn.</div>';
@@ -483,7 +490,6 @@ function hienThiNoiDungHopThoaiYeuThich() {
 
 function capNhatThanhMenu() {
     var nguoiDungHienTai = layNguoiDungHienTai();
-    var danhSachPhien = layDanhSachPhienDangNhap();
     var laQuanTri = kiemTraLaQuanTriVien();
     var phienAdmin = laQuanTri ? layQuanTriVienHienTai() : null;
 
@@ -605,9 +611,6 @@ function capNhatThanhMenu() {
     }
 }
 
-/**
- * Khung chat ho tro demo noi o goc phai duoi tren cac trang nguoi dung
- */
 function khoiTaoKhungChatHoTroDemo() {
     if (document.getElementById('khung-chat-ho-tro-demo')) {
         return;
@@ -742,10 +745,6 @@ function hienThiLichSuChatHoTro() {
     vungTinNhan.scrollTop = vungTinNhan.scrollHeight;
 }
 
-
-/**
- * Hop thoai xac nhan Bootstrap 5 thay the hoan toan hop thoai xac nhan mac dinh cua trinh duyet
- */
 function xacNhanHanhDongBootstrap(tieuDe, noiDung, hamDongY, hamHuy) {
     var hopThoai = document.getElementById('hop-thoai-xac-nhan-chung-edu');
     if (!hopThoai) {
@@ -814,7 +813,7 @@ function hienThiThongBao(noiDungThongBao, loaiThongBao) {
     if (!vungChua) {
         vungChua = document.createElement('div');
         vungChua.id = 'vung-chua-thong-bao-edu';
-        vungChua.className = 'toast-container position-fixed top-0 end-0 p-3 khung-thong-bao-noi';
+        vungChua.className = 'toast-container position-fixed end-0 p-3 khung-thong-bao-noi';
         document.body.appendChild(vungChua);
     }
 
@@ -899,26 +898,36 @@ function kiemTraVaHienThiThongBaoCho() {
 function ganSuKienAnHienMatKhau() {
     var cacNutMatKhau = document.querySelectorAll('.nut-hien-mat-khau');
     for (var i = 0; i < cacNutMatKhau.length; i++) {
-        if (cacNutMatKhau[i].getAttribute('data-da-gan-mat-khau') === '1') {
-            continue;
-        }
-        cacNutMatKhau[i].setAttribute('data-da-gan-mat-khau', '1');
-        cacNutMatKhau[i].addEventListener('click', function() {
-            var maONhap = this.getAttribute('data-o-nhap-muc-tieu');
-            var oNhap = document.getElementById(maONhap);
-            var bieuTuong = this.querySelector('i');
-            if (!oNhap || !bieuTuong) {
-                return;
-            }
-            if (oNhap.type === 'password') {
-                oNhap.type = 'text';
-                bieuTuong.className = 'bi bi-eye-slash';
+        var nut = cacNutMatKhau[i];
+        nut.type = 'button';
+        if (nut.getAttribute('data-da-gan-mat-khau') === '1') continue;
+
+        var nhap = document.getElementById(nut.getAttribute('data-o-nhap-muc-tieu'));
+        var bieuTuong = nut.querySelector('i');
+        if (!nhap || !bieuTuong) continue;
+
+        nut.setAttribute('data-da-gan-mat-khau', '1');
+        nhap.type = 'password';
+        bieuTuong.className = 'bi bi-eye';
+        nut.setAttribute('aria-pressed', 'false');
+        nut.setAttribute('aria-label', 'Hiện mật khẩu');
+        nut.setAttribute('title', 'Hiện mật khẩu');
+
+        nut.addEventListener('click', function() {
+            var maO = this.getAttribute('data-o-nhap-muc-tieu');
+            var oMatKhau = document.getElementById(maO);
+            var icon = this.querySelector('i');
+            if (!oMatKhau || !icon) return;
+
+            if (oMatKhau.type === 'password') {
+                oMatKhau.type = 'text';
+                icon.className = 'bi bi-eye-slash';
                 this.setAttribute('aria-pressed', 'true');
                 this.setAttribute('aria-label', 'Ẩn mật khẩu');
                 this.setAttribute('title', 'Ẩn mật khẩu');
             } else {
-                oNhap.type = 'password';
-                bieuTuong.className = 'bi bi-eye';
+                oMatKhau.type = 'password';
+                icon.className = 'bi bi-eye';
                 this.setAttribute('aria-pressed', 'false');
                 this.setAttribute('aria-label', 'Hiện mật khẩu');
                 this.setAttribute('title', 'Hiện mật khẩu');
@@ -926,7 +935,6 @@ function ganSuKienAnHienMatKhau() {
         });
     }
 }
-
 
 function ganDuPhongAnhLoiToanTrang() {
     window.addEventListener('error', function(e) {
@@ -953,7 +961,7 @@ function ganSuKienDongBoNhieuTab() {
             capNhatHuyHieuGioHang();
         }
         if (e.key === 'EDU_FAVORITES') {
-            capNhatHuyHieuYeuThich();
+            capNhatChiSoHeader();
             var hopYeuThich = document.getElementById('hop-thoai-yeu-thich-chung');
             if (hopYeuThich && hopYeuThich.classList.contains('show')) {
                 hienThiNoiDungHopThoaiYeuThich();
@@ -968,11 +976,6 @@ function ganSuKienDongBoNhieuTab() {
     });
 }
 
-/**
- * Dang nhap / Dang ky bang Google dung chung cho login.html va register.html
- * Ho tro Google Identity Services (Popup chon tai khoan Google that khi da cau hinh GOOGLE_CLIENT_ID)
- * va tu dong chuyen sang hop thoai chon tai khoan Google giao dien toi khi chay demo offline.
- */
 function layGoogleClientIdHieuLuc() {
     var tuMaNguon = (typeof GOOGLE_CLIENT_ID === 'string') ? GOOGLE_CLIENT_ID.trim() : '';
     if (tuMaNguon !== '') return tuMaNguon;

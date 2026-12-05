@@ -109,7 +109,7 @@ function hienThiKhoaHocYeuThichHoSo() {
         var anhAnToan = kiemTraDuongDanAnToan(khoaHoc.image, '');
         var maUrl = encodeURIComponent(khoaHoc.id || '');
 
-        maHTML += '<article class="card border shadow-sm h-100 p-3">';
+        maHTML += '<article class="muc-khoa-hoc-yeu-thich-ho-so bg-light border rounded-3 h-100 p-3">';
         maHTML += '  <div class="d-flex align-items-center gap-3">';
         maHTML += '    <img src="' + maHoaHTML(anhAnToan) + '" alt="' + maHoaHTML(khoaHoc.title) + '" class="rounded anh-san-pham-gio-hang">';
         maHTML += '    <div class="overflow-hidden flex-grow-1">';

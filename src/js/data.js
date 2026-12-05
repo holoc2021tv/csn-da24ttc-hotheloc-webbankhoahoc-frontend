@@ -1168,10 +1168,6 @@ var DANH_SACH_KHOA_HOC_GOC = [
 
 var KHOA_SAO_LUU_KHOA_HOC = 'EDU_COURSES_BACKUP';
 
-
-/**
- * 1. Lay chuoi ngay hien tai dinh dang YYYY-MM-DD bang ham co ban
- */
 function layChuoiNgayHomNay() {
     var thoiDiemHienTai = new Date();
     var nam = thoiDiemHienTai.getFullYear();
@@ -1183,9 +1179,6 @@ function layChuoiNgayHomNay() {
     return nam + '-' + chuoiThang + '-' + chuoiNgay;
 }
 
-/**
- * 2. Ghi nhat ky tuong tac (VIEW, CLICK, PURCHASE, REVIEW) phuc vu thong ke Ngay/Thang/Nam
- */
 function ghiNhatKyTuongTac(loaiSuKien, maKhoaHoc, giaTriSoTien) {
     var ketQuaDoc = docDuLieuJSONCoTrangThai('EDU_ANALYTICS_LOGS', true);
     if (ketQuaDoc.tonTai && !ketQuaDoc.hopLe) {
@@ -1211,9 +1204,6 @@ function ghiNhatKyTuongTac(loaiSuKien, maKhoaHoc, giaTriSoTien) {
     return luuDuLieuJSON('EDU_ANALYTICS_LOGS', danhSachNhatKy);
 }
 
-/**
- * 3.1. Sao luu du lieu khoa hoc hien co truoc khi chuyen doi phien ban hoac dat lai
- */
 function saoLuuDuLieuKhoaHoc(danhSachCu, phienBanCu) {
     var banSaoLuu = {
         version: phienBanCu || 'KHONG_XAC_DINH',
@@ -1223,9 +1213,6 @@ function saoLuuDuLieuKhoaHoc(danhSachCu, phienBanCu) {
     return luuDuLieuJSON(KHOA_SAO_LUU_KHOA_HOC, banSaoLuu);
 }
 
-/**
- * 3.2. Chuyen doi danh sach khoa hoc cu sang cau truc phien ban moi (bao toan ca truong level)
- */
 function chuyenDoiDuLieuKhoaHoc(danhSachCu) {
     if (!Array.isArray(danhSachCu)) {
         return null;
@@ -1270,9 +1257,6 @@ function chuyenDoiDuLieuKhoaHoc(danhSachCu) {
     return danhSachDaChuyenDoi;
 }
 
-/**
- * 3.3. Khoi phuc du lieu khoa hoc tu ban sao luu khi chuyen doi that bai hoac can phuc hoi
- */
 function khoiPhucDuLieuKhoaHocTuSaoLuu() {
     var ketQuaSaoLuu = docDuLieuJSONCoTrangThai(KHOA_SAO_LUU_KHOA_HOC, false);
     if (!ketQuaSaoLuu.tonTai || !ketQuaSaoLuu.hopLe || !ketQuaSaoLuu.duLieu || !Array.isArray(ketQuaSaoLuu.duLieu.courses)) {
@@ -1289,19 +1273,14 @@ function khoiPhucDuLieuKhoaHocTuSaoLuu() {
     return true;
 }
 
-/**
- * 3.4. Khoi tao va bao ve du lieu khoa hoc (phan biet ro: chua ton tai / mang rong hop le / JSON loi)
- */
 function khoiTaoDuLieuKhoaHoc() {
     var phienBanDaLuu = docChuoiThoLocal(KHOA_LUU_PHIEN_BAN_DU_LIEU, null);
     var ketQuaDoc = docDuLieuJSONCoTrangThai(KHOA_LUU_KHOA_HOC, true);
 
-    // Truong hop 1: Du lieu dang bi loi JSON -> khong ghi de, giu nguyen chuoi goc de kiem tra/khoi phuc
     if (ketQuaDoc.tonTai && !ketQuaDoc.hopLe) {
         return false;
     }
 
-    // Truong hop 2: Khoa chua ton tai lan dau -> khoi tao 55 khoa hoc goc
     if (!ketQuaDoc.tonTai) {
         if (luuDuLieuJSON(KHOA_LUU_KHOA_HOC, DANH_SACH_KHOA_HOC_GOC)) {
             luuChuoiThoLocal(KHOA_LUU_PHIEN_BAN_DU_LIEU, PHIEN_BAN_DU_LIEU_HIEN_TAI);
@@ -1310,7 +1289,6 @@ function khoiTaoDuLieuKhoaHoc() {
         return false;
     }
 
-    // Truong hop 3: Mang rong [] hop le do Admin chu dong xoa het -> giu nguyen khong tu seed lai
     if (ketQuaDoc.duLieu.length === 0) {
         if (phienBanDaLuu !== PHIEN_BAN_DU_LIEU_HIEN_TAI) {
             luuChuoiThoLocal(KHOA_LUU_PHIEN_BAN_DU_LIEU, PHIEN_BAN_DU_LIEU_HIEN_TAI);
@@ -1318,12 +1296,10 @@ function khoiTaoDuLieuKhoaHoc() {
         return true;
     }
 
-    // Truong hop 4: Da co du lieu va dung phien ban -> giu nguyen toan bo
     if (phienBanDaLuu === PHIEN_BAN_DU_LIEU_HIEN_TAI) {
         return true;
     }
 
-    // Truong hop 5: Co thay doi phien ban -> sao luu, chuyen doi an toan (giu level), kiem tra roi moi luu
     var danhSachHienTai = ketQuaDoc.duLieu;
     saoLuuDuLieuKhoaHoc(danhSachHienTai, phienBanDaLuu);
 
@@ -1344,9 +1320,6 @@ function khoiTaoDuLieuKhoaHoc() {
     }
 }
 
-/**
- * 4. Lay toan bo danh sach khoa hoc tu LocalStorage (khong tra seed de ghi de neu JSON dang hong)
- */
 function layTatCaKhoaHoc() {
     var ketQuaDoc = docDuLieuJSONCoTrangThai(KHOA_LUU_KHOA_HOC, true);
     if (ketQuaDoc.tonTai && !ketQuaDoc.hopLe) {
@@ -1358,9 +1331,6 @@ function layTatCaKhoaHoc() {
     return DANH_SACH_KHOA_HOC_GOC;
 }
 
-/**
- * 5. Luu mang khoa hoc vao LocalStorage (tra ve boolean, chan ghi de neu JSON hien tai bi hong)
- */
 function luuTatCaKhoaHoc(mangKhoaHoc) {
     if (!Array.isArray(mangKhoaHoc)) {
         return false;
@@ -1372,106 +1342,6 @@ function luuTatCaKhoaHoc(mangKhoaHoc) {
     return luuDuLieuJSON(KHOA_LUU_KHOA_HOC, mangKhoaHoc);
 }
 
-/**
- * 6. Loc danh sach Khoa hoc noi bat bang vong lap for
- */
-function layKhoaHocNoiBat() {
-    var danhSachKhoaHoc = layTatCaKhoaHoc();
-    var ketQua = [];
-    for (var i = 0; i < danhSachKhoaHoc.length; i++) {
-        if (danhSachKhoaHoc[i].isFeatured === true && kiemTraKhoaHocDangMo(danhSachKhoaHoc[i])) {
-            ketQua.push(danhSachKhoaHoc[i]);
-        }
-    }
-    return ketQua;
-}
-
-/**
- * 7. Lay danh sach Khoa hoc ban chay / xem nhieu
- */
-function layKhoaHocBanChay() {
-    var danhSachKhoaHoc = layTatCaKhoaHoc();
-    var danhSachSaoChep = [];
-    for (var i = 0; i < danhSachKhoaHoc.length; i++) {
-        if (kiemTraKhoaHocDangMo(danhSachKhoaHoc[i])) { danhSachSaoChep.push(danhSachKhoaHoc[i]); }
-    }
-
-    danhSachSaoChep.sort(function(a, b) {
-        var diemA = Number(a.purchases || 0) * 10 + Number(a.views || 0) + Number(a.clicks || 0);
-        var diemB = Number(b.purchases || 0) * 10 + Number(b.views || 0) + Number(b.clicks || 0);
-        if (diemB !== diemA) {
-            return diemB - diemA;
-        }
-        if (b.isBestSeller && !a.isBestSeller) {
-            return 1;
-        }
-        if (a.isBestSeller && !b.isBestSeller) {
-            return -1;
-        }
-        return 0;
-    });
-
-    return danhSachSaoChep;
-}
-
-/**
- * 8. Loc danh sach Khoa hoc moi ra mat
- */
-function layKhoaHocMoi() {
-    var danhSachKhoaHoc = layTatCaKhoaHoc();
-    var ketQua = [];
-    for (var i = 0; i < danhSachKhoaHoc.length; i++) {
-        if (danhSachKhoaHoc[i].isNew === true && kiemTraKhoaHocDangMo(danhSachKhoaHoc[i])) {
-            ketQua.push(danhSachKhoaHoc[i]);
-        }
-    }
-    return ketQua;
-}
-
-/**
- * 9. Thong ke so luong khoa hoc, luot xem va luot click theo tung Danh muc (du 7 nhom + danh muc dong)
- */
-function thongKeTheoDanhMuc() {
-    var tatCaKhoaHoc = layTatCaKhoaHoc();
-    var danhSachDanhMuc = ['Frontend', 'JavaScript', 'Database', 'Công cụ', 'Phân tích hệ thống', 'Kỹ năng mềm'];
-    for (var m = 0; m < tatCaKhoaHoc.length; m++) {
-        var dmKh = tatCaKhoaHoc[m].category;
-        if (dmKh && danhSachDanhMuc.indexOf(dmKh) === -1) {
-            danhSachDanhMuc.push(dmKh);
-        }
-    }
-    var danhSachThongKe = [];
-
-    for (var i = 0; i < danhSachDanhMuc.length; i++) {
-        var tenDanhMuc = danhSachDanhMuc[i];
-        var soLuong = 0;
-        var tongLuotXem = 0;
-        var tongLuotClick = 0;
-        var tongLuotMua = 0;
-
-        for (var j = 0; j < tatCaKhoaHoc.length; j++) {
-            if (tatCaKhoaHoc[j].category === tenDanhMuc) {
-                soLuong = soLuong + 1;
-                tongLuotXem = tongLuotXem + Number(tatCaKhoaHoc[j].views || 0);
-                tongLuotClick = tongLuotClick + Number(tatCaKhoaHoc[j].clicks || 0);
-                tongLuotMua = tongLuotMua + Number(tatCaKhoaHoc[j].purchases || 0);
-            }
-        }
-
-        danhSachThongKe.push({
-            category: tenDanhMuc,
-            count: soLuong,
-            totalViews: tongLuotXem,
-            totalClicks: tongLuotClick,
-            totalPurchases: tongLuotMua
-        });
-    }
-    return danhSachThongKe;
-}
-
-/**
- * 10. Tim kiem khoa hoc theo ma ID bang vong lap for
- */
 function timKhoaHocTheoMa(maKhoaHoc) {
     var danhSachKhoaHoc = layTatCaKhoaHoc();
     for (var i = 0; i < danhSachKhoaHoc.length; i++) {
@@ -1482,9 +1352,6 @@ function timKhoaHocTheoMa(maKhoaHoc) {
     return null;
 }
 
-/**
- * 11. Ghi nhan luot Click khi nguoi dung bam vao khoa hoc (chi tang clicks, log CLICK)
- */
 function tangLuotClickKhoaHoc(maKhoaHoc) {
     var ketQuaDoc = docDuLieuJSONCoTrangThai(KHOA_LUU_KHOA_HOC, true);
     if (ketQuaDoc.tonTai && !ketQuaDoc.hopLe) {
@@ -1509,9 +1376,6 @@ function tangLuotClickKhoaHoc(maKhoaHoc) {
     return khoaHocCapNhat;
 }
 
-/**
- * 12. Ghi nhan luot Xem khi nguoi dung mo trang Chi tiet khoa hoc (chi tang views, KHONG tang clicks)
- */
 function tangLuotXemKhoaHoc(maKhoaHoc) {
     var duocTinhLuotMoi = (typeof ghiNhanLuotXemKhoaHoc === 'function') ? ghiNhanLuotXemKhoaHoc(maKhoaHoc) : true;
     if (!duocTinhLuotMoi) {
@@ -1540,9 +1404,6 @@ function tangLuotXemKhoaHoc(maKhoaHoc) {
     return khoaHocCapNhat;
 }
 
-/**
- * 13. Dinh dang hien thi diem danh gia sao
- */
 function dinhDangDiemDanhGia(khoaHoc) {
     var diemSao = Number(khoaHoc.rating || 0);
     var soLuotDanhGia = Number(khoaHoc.ratingCount || 0);
@@ -1552,13 +1413,9 @@ function dinhDangDiemDanhGia(khoaHoc) {
     return diemSao.toFixed(1) + ' (' + soLuotDanhGia + ' đánh giá)';
 }
 
-/**
- * 14. Dinh dang so tien sang chuan VND (VD: 399000 -> "399.000đ")
- */
 function dinhDangTienVND(soTien) {
     var giaTriSo = Number(soTien || 0);
     return giaTriSo.toLocaleString('vi-VN') + 'đ';
 }
 
-// Tu dong khoi tao du lieu an toan khi tai file data.js
 khoiTaoDuLieuKhoaHoc();
