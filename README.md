@@ -39,7 +39,6 @@
 csn-da24ttc-hotheloc-webbankhoahoc-frontend/
 ├── index.html                          # Trang chủ và điểm vào GitHub Pages / Live Server
 ├── README.md                           # Tài liệu giới thiệu, hướng dẫn chạy và thông tin liên lạc
-├── BAO_CAO_KIEM_THU_TOAN_DIEN.md        # Báo cáo rà soát trước khi push
 ├── progress-report/                    # [Bắt buộc] Báo cáo tiến độ thực hiện hằng tuần
 │   └── BAO CAO TIEN DO 2026.doc
 ├── thesis/                             # [Bắt buộc] Tài liệu văn bản của Đồ án
