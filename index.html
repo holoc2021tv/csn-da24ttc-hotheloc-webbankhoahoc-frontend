@@ -51,77 +51,38 @@
     </header>
 
     <main>
-        <!-- Khu vực Hero đầu trang -->
-        <section class="hero-thu-hut py-5">
-            <div class="container py-2">
-                <div id="trinh-chieu-banner-chinh" class="carousel slide" data-bs-ride="carousel">
-                    <div class="carousel-indicators">
-                        <button type="button" data-bs-target="#trinh-chieu-banner-chinh" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-                        <button type="button" data-bs-target="#trinh-chieu-banner-chinh" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                        <button type="button" data-bs-target="#trinh-chieu-banner-chinh" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        <!-- Khu vực Hero Banner toàn khung -->
+        <section class="hero-banner-moi">
+            <h1 class="visually-hidden">EduCourses - Nền tảng khóa học lập trình Công nghệ Thông tin trực tuyến</h1>
+            <div id="trinh-chieu-banner-chinh" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="6000" data-bs-pause="hover">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#trinh-chieu-banner-chinh" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#trinh-chieu-banner-chinh" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#trinh-chieu-banner-chinh" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <a href="src/html/courses.html" aria-label="Khám phá 55 khóa học Công nghệ Thông tin thực chiến">
+                            <img src="src/assets/images/banner-1.jpg" alt="Live Show Lập Trình Frontend - EduCourses" class="d-block w-100 anh-banner-full">
+                        </a>
                     </div>
-                    <div class="carousel-inner pb-4">
-                        <div class="carousel-item active">
-                            <div class="luoi-banner-chinh">
-                                <article class="noi-dung-banner-chinh">
-                                    <div class="nhan-hero-sang">
-                                        <i class="bi bi-broadcast text-danger me-1"></i>LIVE SHOW &amp; WORKSHOP TRỰC TUYẾN
-                                    </div>
-                                    <h1 class="display-6 fw-bold mb-2 tieu-de-hero-sang">Nâng Tầm Kỹ Năng <strong class="chu-nhan-hero">Công Nghệ Thông Tin</strong> Thực Chiến</h1>
-                                    <p class="lead mb-3 mo-ta-hero-sang">Hệ thống 55 khóa học lập trình trực tuyến từ nền tảng đến chuyên sâu, tích hợp video bài giảng, đánh giá thực tế và kích hoạt tự động 24/7.</p>
-                                    <div class="nhom-nut-banner-chinh">
-                                        <a href="src/html/courses.html" class="btn btn-danger btn-lg fw-semibold px-4">Khám phá khóa học</a>
-                                        <a href="src/html/about.html" class="btn btn-hero-phu btn-lg fw-semibold px-4">Tìm hiểu thêm</a>
-                                    </div>
-                                    <ul class="danh-sach-tin-cay-hero list-unstyled mb-0 mt-2">
-                                        <li><i class="bi bi-check-circle-fill text-primary me-1"></i>55 khóa học CNTT</li>
-                                        <li><i class="bi bi-star-fill text-danger me-1"></i>Đánh giá thật 1-5 sao</li>
-                                        <li><i class="bi bi-lightning-charge-fill text-primary me-1"></i>Kích hoạt 24/7</li>
-                                    </ul>
-                                </article>
-                                <div class="text-center">
-                                    <img src="src/assets/images/banner-liveshow-1.svg" alt="Live Show Lập Trình Frontend" class="img-fluid rounded-4 anh-banner-chinh anh-hero-sang">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="luoi-banner-chinh">
-                                <article class="noi-dung-banner-chinh">
-                                    <div class="nhan-hero-sang">
-                                        <i class="bi bi-camera-video-fill text-primary me-1"></i>SỰ KIỆN HỌC TẬP TƯƠNG TÁC 24/7
-                                    </div>
-                                    <h2 class="display-6 fw-bold mb-2 tieu-de-hero-sang">Lộ Trình Học Tập <strong class="chu-nhan-hero">Minh Bạch</strong> &amp; Đánh Giá Thực Tế</h2>
-                                    <p class="lead mb-3 mo-ta-hero-sang">Mọi lượt xem, lượt yêu thích và đánh giá 1-5 sao đều được ghi nhận từ tương tác thật của học viên. Không giới hạn số lượt đăng ký.</p>
-                                    <div class="nhom-nut-banner-chinh">
-                                        <a href="src/html/courses.html" class="btn btn-danger btn-lg fw-semibold px-4">Bắt đầu học ngay</a>
-                                        <a href="src/html/contact.html" class="btn btn-hero-phu btn-lg fw-semibold px-4">Liên hệ tư vấn</a>
-                                    </div>
-                                </article>
-                                <div class="text-center">
-                                    <img src="src/assets/images/banner-liveshow-2.svg" alt="Sự kiện trực tuyến EduCourses" class="img-fluid rounded-4 anh-banner-chinh anh-hero-sang">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="luoi-banner-chinh">
-                                <article class="noi-dung-banner-chinh">
-                                    <div class="nhan-hero-sang">
-                                        <i class="bi bi-record-circle-fill text-danger me-1"></i>LIVE SHOW HỎI ĐÁP CÙNG GIẢNG VIÊN
-                                    </div>
-                                    <h2 class="display-6 fw-bold mb-2 tieu-de-hero-sang">Workshop Thực Chiến &amp; <strong class="chu-nhan-hero">Review Đồ Án</strong> Cuối Tuần</h2>
-                                    <p class="lead mb-3 mo-ta-hero-sang">Tham gia buổi phát sóng trực tiếp tối Thứ 7 hàng tuần (19:30 – 21:30) để giải đáp kỹ thuật, tối ưu giao diện và nhận ưu đãi mã giảm giá TVU2026.</p>
-                                    <div class="nhom-nut-banner-chinh">
-                                        <a href="src/html/courses.html" class="btn btn-danger btn-lg fw-semibold px-4">Xem khóa học ngay</a>
-                                        <a href="src/html/contact.html" class="btn btn-hero-phu btn-lg fw-semibold px-4">Đăng ký giữ chỗ</a>
-                                    </div>
-                                </article>
-                                <div class="text-center">
-                                    <img src="src/assets/images/banner-liveshow-3.svg" alt="Live Show Hỏi Đáp Thực Chiến" class="img-fluid rounded-4 anh-banner-chinh anh-hero-sang">
-                                </div>
-                            </div>
-                        </div>
+                    <div class="carousel-item">
+                        <a href="src/html/courses.html" aria-label="Lộ trình học tập minh bạch và đánh giá thực tế">
+                            <img src="src/assets/images/banner-2.jpg" alt="Sự kiện trực tuyến EduCourses" class="d-block w-100 anh-banner-full">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="src/html/contact.html" aria-label="Workshop thực chiến và review đồ án cuối tuần">
+                            <img src="src/assets/images/banner-3.jpg" alt="Live Show Hỏi Đáp Thực Chiến" class="d-block w-100 anh-banner-full">
+                        </a>
                     </div>
                 </div>
+                <button class="carousel-control-prev nut-chuyen-banner" type="button" data-bs-target="#trinh-chieu-banner-chinh" data-bs-slide="prev" aria-label="Slide trước">
+                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                </button>
+                <button class="carousel-control-next nut-chuyen-banner" type="button" data-bs-target="#trinh-chieu-banner-chinh" data-bs-slide="next" aria-label="Slide tiếp theo">
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </button>
             </div>
         </section>
 

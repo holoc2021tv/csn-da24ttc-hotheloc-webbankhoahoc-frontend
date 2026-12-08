@@ -41,6 +41,8 @@ var KHOA_LUU_DANH_MUC = 'EDU_CATEGORIES';
 var KHOA_LUU_MA_GIAM_GIA = 'EDU_COUPONS';
 var boDemSinhMa = 0;
 
+/* === 1. BAO MAT, MA HOA HTML & DOC/GHI LOCALSTORAGE === */
+
 function maHoaHTML(chuoi) {
     var ketQua = String(chuoi == null ? '' : chuoi);
 
@@ -269,6 +271,8 @@ function taoMaDuyNhat(tienTo, mangHienCo, tenTruong) {
 
 var TIEN_TO_PHIEN_TAB = 'EDU_TAB_SESSION:';
 
+/* === 2. QUAN LY PHIEN DANG NHAP & TAI KHOAN === */
+
 function layPhienRiengCuaTab() {
     if (typeof window === 'undefined' || typeof window.name !== 'string') {
         return null;
@@ -466,26 +470,6 @@ function themHoacCapNhatPhienNguoiDung(nguoiDung) {
         datPhienRiengCuaTab(String(nguoiDung.email).trim().toLowerCase());
     }
     return okMang && okHienTai;
-}
-
-function chuyenDoiPhienNguoiDung(emailCanChuyen) {
-    if (!emailCanChuyen) {
-        return null;
-    }
-    var danhSach = layDanhSachPhienDangNhap();
-    var taiKhoanChon = null;
-    for (var i = 0; i < danhSach.length; i++) {
-        if (danhSach[i] && typeof danhSach[i].email === 'string' && danhSach[i].email.toLowerCase() === String(emailCanChuyen).toLowerCase()) {
-            taiKhoanChon = danhSach[i];
-            break;
-        }
-    }
-    if (!taiKhoanChon) {
-        return null;
-    }
-    datPhienRiengCuaTab(String(taiKhoanChon.email).trim().toLowerCase());
-    luuNguoiDungHienTai(taiKhoanChon);
-    return taiKhoanChon;
 }
 
 function dangXuatPhienNguoiDungHienTai() {
@@ -744,6 +728,8 @@ function xuLyNutYeuThichChung(maKhoaHoc, phanTuNut) {
     }
     return daThem;
 }
+
+/* === 3. GIO HANG, YEU THICH & DA XEM === */
 
 function layEmailNguoiDungDangNhap() {
     var phienTab = layPhienRiengCuaTab();
@@ -1125,6 +1111,8 @@ function layDanhSachKhoaHocVuaXem() {
     return ketQua;
 }
 
+/* === 4. DON HANG, DANH GIA & LIEN HE === */
+
 function layTatCaDonHang() {
     var kiemTra = docDuLieuJSONCoTrangThai(KHOA_LUU_DON_HANG, true);
     return kiemTra.duLieu;
@@ -1277,6 +1265,8 @@ function luuLienHeMoi(hoTen, email, tieuDe, noiDung) {
     };
 }
 
+/* === 5. TAO THE KHOA HOC HIEN THI CHUNG === */
+
 function taoHTMLTheKhoaHoc(khoaHoc, duongDanGoc, danhSachYeuThich) {
     if (!khoaHoc || !khoaHoc.id) {
         return '';
@@ -1323,7 +1313,7 @@ function taoHTMLAnhTheKhoaHoc(khoaHoc, duongDanChiTiet, maKhoaHoc, daYeuThich) {
     var maHTML = '<div class="position-relative">';
     maHTML += '<a href="' + duongDanChiTiet + '" class="lien-ket-dem-click-khoa-hoc" data-ma-khoa-hoc="' + maKhoaHoc + '">';
     maHTML += '<img src="' + anhAnToan + '" class="card-img-top" alt="' + tieuDe + '"></a>';
-    maHTML += '<button type="button" class="btn btn-light btn-sm position-absolute top-0 end-0 m-2 rounded-circle shadow-sm nut-yeu-thich-khoa-hoc" data-ma-khoa-hoc="' + maKhoaHoc + '" title="L&#432;u y&#234;u th&#237;ch">';
+    maHTML += '<button type="button" class="btn btn-light btn-sm position-absolute top-0 end-0 m-2 rounded-circle shadow-sm nut-yeu-thich-khoa-hoc" data-ma-khoa-hoc="' + maKhoaHoc + '" title="Lưu yêu thích">';
     maHTML += '<i class="bi ' + (daYeuThich ? 'bi-heart-fill text-danger' : 'bi-heart text-secondary') + '"></i></button>';
     maHTML += '</div>';
     return maHTML;
@@ -1332,7 +1322,7 @@ function taoHTMLAnhTheKhoaHoc(khoaHoc, duongDanChiTiet, maKhoaHoc, daYeuThich) {
 function taoHTMLNoiDungTheKhoaHoc(khoaHoc, duongDanChiTiet, maKhoaHoc, daYeuThich) {
     var diemDanhGia = maHoaHTML(dinhDangDiemDanhGia(khoaHoc));
     var danhMuc = maHoaHTML(khoaHoc.category || '');
-    var capDo = maHoaHTML(khoaHoc.level || 'C\u01a1 b\u1ea3n');
+    var capDo = maHoaHTML(khoaHoc.level || 'Cơ bản');
     var tenKhoaHoc = maHoaHTML(khoaHoc.title || '');
     var giangVien = maHoaHTML(khoaHoc.instructor || '');
     var luotXem = Number(khoaHoc.views || 0);
@@ -1342,8 +1332,8 @@ function taoHTMLNoiDungTheKhoaHoc(khoaHoc, duongDanChiTiet, maKhoaHoc, daYeuThic
     maHTML += '<small class="text-warning fw-bold"><i class="bi bi-star-fill me-1"></i>' + diemDanhGia + '</small></div>';
     maHTML += '<h5 class="card-title fw-bold fs-6 mb-1"><a href="' + duongDanChiTiet + '" class="text-dark text-decoration-none lien-ket-dem-click-khoa-hoc" data-ma-khoa-hoc="' + maKhoaHoc + '">' + tenKhoaHoc + '</a></h5>';
     maHTML += '<p class="card-text text-muted small mb-1">GV: ' + giangVien + '</p>';
-    maHTML += '<div class="text-secondary small mb-1">' + maHoaHTML(khoaHoc.duration || '12 gi\u1edd h\u1ecdc') + ' (' + Number(khoaHoc.lessonsCount || 20) + ' b&#224;i)</div>';
-    maHTML += '<div class="thong-tin-phu-khoa-hoc text-muted small"><small>' + luotXem + ' l&#432;&#7907;t xem</small><small>' + luotClick + ' l\u01b0\u1ee3t click</small></div>';
+    maHTML += '<div class="text-secondary small mb-1">' + maHoaHTML(khoaHoc.duration || '12 giờ học') + ' (' + Number(khoaHoc.lessonsCount || 20) + ' bài)</div>';
+    maHTML += '<div class="thong-tin-phu-khoa-hoc text-muted small"><small>' + luotXem + ' lượt xem</small><small>' + luotClick + ' lượt click</small></div>';
     maHTML += '<div class="chan-the-khoa-hoc">' + taoHTMLGiaVaNutKhoaHoc(khoaHoc, duongDanChiTiet, maKhoaHoc, daYeuThich) + '</div></div>';
     return maHTML;
 }
@@ -1352,12 +1342,12 @@ function taoHTMLGiaVaNutKhoaHoc(khoaHoc, duongDanChiTiet, maKhoaHoc, daYeuThich)
     var giaGoc = Number(khoaHoc.originalPrice || 0);
     var giaBan = Number(khoaHoc.salePrice || 0);
     var phanTramGiam = giaGoc > giaBan && giaGoc > 0 ? Math.round((giaGoc - giaBan) * 100 / giaGoc) : 0;
-    var giaHTML = giaBan === 0 ? '<strong class="text-success fs-5">Mi&#7877;n ph&#237;</strong>' : '<strong class="text-danger fs-5">' + maHoaHTML(dinhDangTienVND(giaBan)) + '</strong>';
+    var giaHTML = giaBan === 0 ? '<strong class="text-success fs-5">Miễn phí</strong>' : '<strong class="text-danger fs-5">' + maHoaHTML(dinhDangTienVND(giaBan)) + '</strong>';
     if (giaGoc > giaBan && giaBan > 0) giaHTML += '<del class="text-muted small">' + maHoaHTML(dinhDangTienVND(giaGoc)) + '</del>';
     if (phanTramGiam > 0) giaHTML += '<small class="badge bg-danger-subtle text-danger fw-bold">-' + phanTramGiam + '%</small>';
     var maHTML = '<div class="nhom-gia-khoa-hoc">' + giaHTML + '</div><div class="nhom-nut-khoa-hoc">';
-    maHTML += '<button type="button" class="btn btn-primary btn-sm nut-them-gio-khoa-hoc" data-ma-khoa-hoc="' + maKhoaHoc + '"><i class="bi bi-cart-plus me-1"></i> Th&#234;m v&#224;o gi&#7887;</button>';
-    maHTML += '<a href="' + duongDanChiTiet + '" class="btn btn-outline-secondary btn-sm lien-ket-dem-click-khoa-hoc" data-ma-khoa-hoc="' + maKhoaHoc + '">Xem chi ti&#7871;t</a></div>';
+    maHTML += '<button type="button" class="btn btn-primary btn-sm nut-them-gio-khoa-hoc" data-ma-khoa-hoc="' + maKhoaHoc + '"><i class="bi bi-cart-plus me-1"></i> Thêm vào giỏ</button>';
+    maHTML += '<a href="' + duongDanChiTiet + '" class="btn btn-outline-secondary btn-sm lien-ket-dem-click-khoa-hoc" data-ma-khoa-hoc="' + maKhoaHoc + '">Xem chi tiết</a></div>';
     return maHTML;
 }
 
@@ -1375,7 +1365,7 @@ function taoMaHTMLTheKhoaHoc(khoaHoc, tienToLop, tuyChon) {
     maHTML = maHTML.split('nut-yeu-thich-khoa-hoc').join('nut-yeu-thich-khoa-hoc nut-yeu-thich-' + nhomLop);
     maHTML = maHTML.split('nut-them-gio-khoa-hoc').join('nut-them-gio-khoa-hoc nut-them-gio-' + nhomLop);
     if (tuyChon && tuyChon.hienNhanDaSoHuu && kiemTraDaMuaKhoaHoc(khoaHoc.id)) {
-        maHTML = maHTML.replace('</a><button', '</a><strong class="badge bg-success position-absolute top-0 start-0 m-2 shadow-sm">&#272;&#227; s&#7903; h&#7919;u</strong><button');
+        maHTML = maHTML.replace('</a><button', '</a><strong class="badge bg-success position-absolute top-0 start-0 m-2 shadow-sm">Đã sở hữu</strong><button');
     }
     return maHTML;
 }
@@ -1436,6 +1426,8 @@ function taoSlugDanhMuc(tenDanhMuc) {
     chuoi = chuoi.replace(/^-+|-+$/g, '');
     return chuoi || 'danh-muc';
 }
+
+/* === 6. DANH MUC, MA GIAM GIA & TIEN DO HOC === */
 
 function khoiTaoDanhMucMacDinh() {
     var kiemTra = docDuLieuJSONCoTrangThai(KHOA_LUU_DANH_MUC, true);

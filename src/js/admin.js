@@ -444,16 +444,16 @@ function taoHangKhoaHocQuanTri(item) {
     var trangThai = '';
     var icon = '';
     var nhan = '';
-    if (Number(item.salePrice || 0) === 0) { gia = '<div class="badge bg-success-subtle text-success fw-bold">Mi&#7877;n ph&#237; (0&#273;)</div>'; }
+    if (Number(item.salePrice || 0) === 0) { gia = '<div class="badge bg-success-subtle text-success fw-bold">Miễn phí (0đ)</div>'; }
     else { gia = '<div class="fw-bold text-danger">' + maHoaHTML(dinhDangTienVND(item.salePrice)) + '</div>'; }
-    if (dangMo) { trangThai = '<div class="badge bg-success-subtle text-success">&#272;ang m&#7903; b&#225;n</div>'; icon = 'bi-eye-slash'; nhan = 'T&#7841;m &#7849;n kh&#243;a h&#7885;c'; }
-    else { trangThai = '<div class="badge bg-secondary-subtle text-secondary">&#272;ang t&#7841;m &#7849;n</div>'; icon = 'bi-eye'; nhan = 'M&#7903; b&#225;n l&#7841;i'; }
+    if (dangMo) { trangThai = '<div class="badge bg-success-subtle text-success">Đang mở bán</div>'; icon = 'bi-eye-slash'; nhan = 'Tạm ẩn khóa học'; }
+    else { trangThai = '<div class="badge bg-secondary-subtle text-secondary">Đang tạm ẩn</div>'; icon = 'bi-eye'; nhan = 'Mở bán lại'; }
     var html = '<tr><td class="fw-bold text-primary small">' + ma + '</td>';
     html += '<td><div class="admin-course-cell d-flex align-items-center gap-2"><img src="' + anh + '" alt="' + tieuDe + '" class="rounded anh-thu-nho-quan-tri"><div class="admin-course-copy"><div class="fw-bold small admin-course-name" title="' + tieuDe + '">' + tieuDe + '</div><small class="text-muted admin-course-instructor" title="' + giangVien + '">GV: ' + giangVien + '</small></div></div></td>';
-    html += '<td><div class="badge bg-primary-subtle text-primary">' + maHoaHTML(item.category || '') + '</div><small class="text-muted d-block">' + maHoaHTML(item.level || 'C\u01a1 b\u1ea3n') + '</small></td><td>' + gia + '</td>';
-    html += '<td class="text-center small">' + Number(item.views || 0) + ' xem &#183; ' + Number(item.purchases || 0) + ' mua</td><td class="text-center">' + trangThai + '</td>';
-    html += '<td class="text-end text-nowrap"><button type="button" class="btn btn-outline-primary btn-sm me-1 nut-sua-khoa-hoc-quan-tri" data-ma-khoa-hoc="' + ma + '" title="Ch&#7881;nh s&#7917;a"><i class="bi bi-pencil-square"></i></button>';
-    html += '<button type="button" class="btn btn-outline-warning btn-sm me-1 nut-an-hien-khoa-hoc-quan-tri" data-ma-khoa-hoc="' + ma + '" title="' + nhan + '"><i class="bi ' + icon + '"></i></button><button type="button" class="btn btn-outline-danger btn-sm nut-xoa-khoa-hoc-quan-tri" data-ma-khoa-hoc="' + ma + '" title="X&#243;a kh&#243;a h&#7885;c"><i class="bi bi-trash"></i></button></td></tr>';
+    html += '<td><div class="badge bg-primary-subtle text-primary">' + maHoaHTML(item.category || '') + '</div><small class="text-muted d-block">' + maHoaHTML(item.level || 'Cơ bản') + '</small></td><td>' + gia + '</td>';
+    html += '<td class="text-center small">' + Number(item.views || 0) + ' xem · ' + Number(item.purchases || 0) + ' mua</td><td class="text-center">' + trangThai + '</td>';
+    html += '<td class="text-end text-nowrap"><button type="button" class="btn btn-outline-primary btn-sm me-1 nut-sua-khoa-hoc-quan-tri" data-ma-khoa-hoc="' + ma + '" title="Chỉnh sửa"><i class="bi bi-pencil-square"></i></button>';
+    html += '<button type="button" class="btn btn-outline-warning btn-sm me-1 nut-an-hien-khoa-hoc-quan-tri" data-ma-khoa-hoc="' + ma + '" title="' + nhan + '"><i class="bi ' + icon + '"></i></button><button type="button" class="btn btn-outline-danger btn-sm nut-xoa-khoa-hoc-quan-tri" data-ma-khoa-hoc="' + ma + '" title="Xóa khóa học"><i class="bi bi-trash"></i></button></td></tr>';
     return html;
 }
 
@@ -469,16 +469,16 @@ function taoHangDonHangQuanTri(don) {
     }
     var trangThaiDon = String(don.orderStatus || (hopLe ? 'paid' : 'cancelled')).toLowerCase();
     var badge = '';
-    if (hopLe) { badge = '<div class="badge bg-success-subtle text-success">&#272;&#227; thanh to&#225;n</div>'; }
-    else if (trangThaiDon === 'refunded') { badge = '<div class="badge bg-secondary-subtle text-secondary">&#272;&#227; ho&#224;n ti&#7873;n</div>'; }
-    else { badge = '<div class="badge bg-danger-subtle text-danger">&#272;&#227; h&#7911;y</div>'; }
-    var nhanNut = hopLe ? 'H&#7911;y &#273;&#417;n' : 'K&#237;ch ho&#7841;t l&#7841;i';
+    if (hopLe) { badge = '<div class="badge bg-success-subtle text-success">Đã thanh toán</div>'; }
+    else if (trangThaiDon === 'refunded') { badge = '<div class="badge bg-secondary-subtle text-secondary">Đã hoàn tiền</div>'; }
+    else { badge = '<div class="badge bg-danger-subtle text-danger">Đã hủy</div>'; }
+    var nhanNut = hopLe ? 'Hủy đơn' : 'Kích hoạt lại';
     var lopNut = hopLe ? 'btn-outline-danger' : 'btn-outline-success';
     var html = '<tr><td class="fw-bold text-primary small">' + ma + '</td>';
     html += '<td><div class="fw-semibold small admin-table-name" title="' + maHoaHTML(don.customerName || '') + '">' + maHoaHTML(don.customerName || '') + '</div><small class="text-muted admin-table-secondary">' + maHoaHTML(don.customerEmail || '') + '</small></td>';
-    html += '<td class="small">' + maHoaHTML(tenMon) + '<div class="text-muted">' + maHoaHTML(don.createdAt || don.dateISO || '') + '</div></td><td class="small">' + maHoaHTML(don.paymentMethod || 'M&#244; ph&#7887;ng') + '</td>';
+    html += '<td class="small">' + maHoaHTML(tenMon) + '<div class="text-muted">' + maHoaHTML(don.createdAt || don.dateISO || '') + '</div></td><td class="small">' + maHoaHTML(don.paymentMethod || 'Mô phỏng') + '</td>';
     html += '<td class="fw-bold text-danger small">' + maHoaHTML(dinhDangTienVND(don.totalAmount)) + '</td><td>' + badge + '</td>';
-    html += '<td class="text-end text-nowrap"><button type="button" class="btn btn-outline-primary btn-sm me-1 nut-xem-chi-tiet-don-hang" data-ma-don-hang="' + ma + '">Chi ti&#7871;t</button><button type="button" class="btn ' + lopNut + ' btn-sm nut-doi-trang-thai-don-hang" data-ma-don-hang="' + ma + '">' + nhanNut + '</button></td></tr>';
+    html += '<td class="text-end text-nowrap"><button type="button" class="btn btn-outline-primary btn-sm me-1 nut-xem-chi-tiet-don-hang" data-ma-don-hang="' + ma + '">Chi tiết</button><button type="button" class="btn ' + lopNut + ' btn-sm nut-doi-trang-thai-don-hang" data-ma-don-hang="' + ma + '">' + nhanNut + '</button></td></tr>';
     return html;
 }
 
@@ -489,14 +489,14 @@ function taoHangNguoiDungQuanTri(taiKhoan, danhSachNguoiDung, adminHienTai) {
     var laAdminCuoi = taiKhoan.role === 'admin' && !dangBiKhoa && tongAdmin <= 1;
     var laAdminChinh = laAdminCuoi || Boolean(adminHienTai && taiKhoan.email === adminHienTai.email);
     var ma = maHoaHTML(taiKhoan.id);
-    var badgeVaiTro = taiKhoan.role === 'admin' ? '<div class="badge bg-warning text-dark">Qu&#7843;n tr&#7883; vi&#234;n</div>' : '<div class="badge bg-info-subtle text-dark">H&#7885;c vi&#234;n</div>';
-    var badgeTrangThai = dangBiKhoa ? '<div class="badge bg-danger-subtle text-danger">&#272;ang b&#7883; kh&#243;a</div>' : '<div class="badge bg-success-subtle text-success">&#272;ang ho&#7841;t &#273;&#7897;ng</div>';
-    var nhanNut = dangBiKhoa ? 'M&#7903; kh&#243;a' : 'Kh&#243;a';
+    var badgeVaiTro = taiKhoan.role === 'admin' ? '<div class="badge bg-warning text-dark">Quản trị viên</div>' : '<div class="badge bg-info-subtle text-dark">Học viên</div>';
+    var badgeTrangThai = dangBiKhoa ? '<div class="badge bg-danger-subtle text-danger">Đang bị khóa</div>' : '<div class="badge bg-success-subtle text-success">Đang hoạt động</div>';
+    var nhanNut = dangBiKhoa ? 'Mở khóa' : 'Khóa';
     var disabled = laAdminChinh ? 'disabled' : '';
     var html = '<tr><td class="small fw-bold text-secondary">' + ma + '</td>';
     html += '<td class="fw-semibold small admin-table-name" title="' + maHoaHTML(taiKhoan.fullName || '') + '">' + maHoaHTML(taiKhoan.fullName || '') + '</td>';
     html += '<td class="small">' + maHoaHTML(taiKhoan.email || '') + '<div class="text-muted">' + maHoaHTML(taiKhoan.phone || '') + '</div></td><td>' + badgeVaiTro + '</td><td>' + badgeTrangThai + '</td>';
-    html += '<td class="text-end text-nowrap"><button type="button" class="btn btn-outline-primary btn-sm me-1 nut-xem-chi-tiet-hoc-vien" data-ma-nguoi-dung="' + ma + '">Chi ti&#7871;t</button>';
+    html += '<td class="text-end text-nowrap"><button type="button" class="btn btn-outline-primary btn-sm me-1 nut-xem-chi-tiet-hoc-vien" data-ma-nguoi-dung="' + ma + '">Chi tiết</button>';
     html += '<button type="button" class="btn btn-outline-warning btn-sm nut-khoa-mo-nguoi-dung" data-ma-nguoi-dung="' + ma + '" ' + disabled + '>' + nhanNut + '</button></td></tr>';
     return html;
 }
@@ -504,29 +504,29 @@ function taoHangNguoiDungQuanTri(taiKhoan, danhSachNguoiDung, adminHienTai) {
 function taoHangDanhMucQuanTri(danhMuc, soKhoaHoc) {
     if (!danhMuc || !danhMuc.id) { return ''; }
     var dangHien = String(danhMuc.status || 'active') !== 'hidden';
-    var badge = dangHien ? '<div class="badge bg-success-subtle text-success">&#272;ang hi&#7875;n th&#7883;</div>' : '<div class="badge bg-secondary-subtle text-secondary">&#272;ang &#7849;n</div>';
+    var badge = dangHien ? '<div class="badge bg-success-subtle text-success">Đang hiển thị</div>' : '<div class="badge bg-secondary-subtle text-secondary">Đang ẩn</div>';
     var ma = maHoaHTML(danhMuc.id);
     var html = '<tr><td class="small fw-bold text-secondary">' + ma + '</td>';
     html += '<td><div class="fw-bold small">' + maHoaHTML(danhMuc.name || '') + '</div><small class="text-muted">' + maHoaHTML(danhMuc.description || '') + '</small></td>';
-    html += '<td class="small text-muted">' + maHoaHTML(danhMuc.slug || '') + '</td><td class="text-center"><div class="badge bg-primary-subtle text-primary">' + Number(soKhoaHoc || 0) + ' kh&#243;a</div></td><td class="text-center">' + badge + '</td>';
-    html += '<td class="text-end text-nowrap"><button type="button" class="btn btn-outline-primary btn-sm me-1 nut-sua-danh-muc" data-ma-danh-muc="' + ma + '">S&#7917;a</button><button type="button" class="btn btn-outline-danger btn-sm nut-xoa-danh-muc" data-ma-danh-muc="' + ma + '">X&#243;a</button></td></tr>';
+    html += '<td class="small text-muted">' + maHoaHTML(danhMuc.slug || '') + '</td><td class="text-center"><div class="badge bg-primary-subtle text-primary">' + Number(soKhoaHoc || 0) + ' khóa</div></td><td class="text-center">' + badge + '</td>';
+    html += '<td class="text-end text-nowrap"><button type="button" class="btn btn-outline-primary btn-sm me-1 nut-sua-danh-muc" data-ma-danh-muc="' + ma + '">Sửa</button><button type="button" class="btn btn-outline-danger btn-sm nut-xoa-danh-muc" data-ma-danh-muc="' + ma + '">Xóa</button></td></tr>';
     return html;
 }
 
 function taoHangVoucherQuanTri(voucher, trangThai) {
     if (!voucher || !voucher.code) { return ''; }
     var mucGiam = voucher.discountType === 'percent' ? Number(voucher.discountValue) + '%' : dinhDangTienVND(voucher.discountValue);
-    var gioiHan = Number(voucher.usageLimit || 0) > 0 ? Number(voucher.usedCount || 0) + ' / ' + Number(voucher.usageLimit) : Number(voucher.usedCount || 0) + ' / Kh\u00f4ng gi\u1edbi h\u1ea1n';
-    var nhan = { ACTIVE: '&#272;ang ho&#7841;t &#273;&#7897;ng', INACTIVE: '&#272;ang t&#7855;t', EXPIRED: 'H&#7871;t h&#7841;n', EXHAUSTED: 'H&#7871;t l&#432;&#7907;t' };
+    var gioiHan = Number(voucher.usageLimit || 0) > 0 ? Number(voucher.usedCount || 0) + ' / ' + Number(voucher.usageLimit) : Number(voucher.usedCount || 0) + ' / Không giới hạn';
+    var nhan = { ACTIVE: 'Đang hoạt động', INACTIVE: 'Đang tắt', EXPIRED: 'Hết hạn', EXHAUSTED: 'Hết lượt' };
     var mau = { ACTIVE: 'success', INACTIVE: 'secondary', EXPIRED: 'danger', EXHAUSTED: 'warning' };
     var ma = maHoaHTML(voucher.code);
     var maMau = mau[trangThai] || 'secondary';
-    var tenTrangThai = nhan[trangThai] || 'Kh&#244;ng x&#225;c &#273;&#7883;nh';
+    var tenTrangThai = nhan[trangThai] || 'Không xác định';
     var html = '<tr><td class="fw-bold text-primary">' + ma + '</td><td class="fw-semibold">' + maHoaHTML(mucGiam) + '</td>';
     html += '<td class="small">' + maHoaHTML(dinhDangTienVND(voucher.minOrderValue || 0)) + '</td><td class="text-center small">' + maHoaHTML(gioiHan) + '</td>';
-    html += '<td class="small text-muted">' + maHoaHTML(voucher.expiresAt || 'Kh\u00f4ng gi\u1edbi h\u1ea1n') + '</td><td class="text-center"><div class="badge bg-' + maMau + '-subtle text-' + maMau + '">' + tenTrangThai + '</div></td>';
-    html += '<td class="text-end text-nowrap"><button type="button" class="btn btn-outline-primary btn-sm me-1 nut-sua-voucher" data-ma-voucher="' + ma + '">S&#7917;a</button>';
-    html += '<button type="button" class="btn btn-outline-warning btn-sm me-1 nut-bat-tat-voucher" data-ma-voucher="' + ma + '">' + (voucher.isActive ? 'T&#7855;t' : 'B&#7853;t') + '</button><button type="button" class="btn btn-outline-danger btn-sm nut-xoa-voucher" data-ma-voucher="' + ma + '">X&#243;a</button></td></tr>';
+    html += '<td class="small text-muted">' + maHoaHTML(voucher.expiresAt || 'Không giới hạn') + '</td><td class="text-center"><div class="badge bg-' + maMau + '-subtle text-' + maMau + '">' + tenTrangThai + '</div></td>';
+    html += '<td class="text-end text-nowrap"><button type="button" class="btn btn-outline-primary btn-sm me-1 nut-sua-voucher" data-ma-voucher="' + ma + '">Sửa</button>';
+    html += '<button type="button" class="btn btn-outline-warning btn-sm me-1 nut-bat-tat-voucher" data-ma-voucher="' + ma + '">' + (voucher.isActive ? 'Tắt' : 'Bật') + '</button><button type="button" class="btn btn-outline-danger btn-sm nut-xoa-voucher" data-ma-voucher="' + ma + '">Xóa</button></td></tr>';
     return html;
 }
 
@@ -537,7 +537,7 @@ function taoHangDanhGiaQuanTri(danhGia) {
     var html = '<tr><td class="small fw-bold text-primary">' + maHoaHTML(danhGia.courseId || '') + '</td>';
     html += '<td class="small fw-semibold">' + maHoaHTML(khoaHoc ? khoaHoc.title : danhGia.courseId) + '</td>';
     html += '<td class="small">' + maHoaHTML(danhGia.userName || '') + '<div class="text-muted">' + maHoaHTML(danhGia.createdAt || '') + '</div></td>';
-    html += '<td class="text-warning fw-bold">' + soSao + ' &#9733;</td><td class="small">' + maHoaHTML(danhGia.comment || '') + '</td>';
+    html += '<td class="text-warning fw-bold">' + soSao + ' ★</td><td class="small">' + maHoaHTML(danhGia.comment || '') + '</td>';
     html += '<td class="text-end"><button type="button" class="btn btn-outline-danger btn-sm nut-xoa-danh-gia-quan-tri" data-ma-danh-gia="' + maHoaHTML(danhGia.id || '') + '" data-ma-khoa-hoc="' + maHoaHTML(danhGia.courseId || '') + '"><i class="bi bi-trash"></i></button></td></tr>';
     return html;
 }

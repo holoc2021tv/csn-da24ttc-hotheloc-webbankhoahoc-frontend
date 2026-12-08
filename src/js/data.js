@@ -5,7 +5,7 @@
 
 var KHOA_LUU_KHOA_HOC = 'EDU_COURSES';
 var KHOA_LUU_PHIEN_BAN_DU_LIEU = 'EDU_DATA_SCHEMA_VERSION';
-var PHIEN_BAN_DU_LIEU_HIEN_TAI = 'REAL_DATA_V4';
+var PHIEN_BAN_DU_LIEU_HIEN_TAI = 'REAL_DATA_V5';
 
 // Danh sach 55 khoa hoc voi chi so ban dau bang 0 (chi tang theo tuong tac thuc te)
 var DANH_SACH_KHOA_HOC_GOC = [
@@ -91,7 +91,44 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "16 giờ học",
         "lessonsCount": 28,
         "description": "Chuyển đổi bản vẽ Wireframe và Prototype từ Figma sang mã nguồn HTML/CSS chuẩn xác từng pixel.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://www.youtube.com/watch?v=hMwoL5-i7Pc",
+        "roadmap": [
+            "Giai đoạn 1: Làm quen Figma & Tư duy UI/UX (7 bài)",
+            "Giai đoạn 2: Frame, Auto Layout & Components (8 bài)",
+            "Giai đoạn 3: Design System & Prototype Tương Tác (7 bài)",
+            "Giai đoạn 4: Bàn giao Dev & Xuất mã HTML/CSS (6 bài)"
+        ],
+        "lessons": [
+            { "title": "Bài 1: Tổng quan giao diện Figma và quy trình UI/UX cho Developer", "videoUrl": "https://www.youtube.com/watch?v=hMwoL5-i7Pc", "isPreview": true },
+            { "title": "Bài 2: Cài đặt Figma Desktop, quản lý Workspace và Team", "videoUrl": "https://www.youtube.com/watch?v=FTFaQWZBqQ8", "isPreview": false },
+            { "title": "Bài 3: Làm chủ Frame, Grid System và Responsive Breakpoints", "videoUrl": "https://www.youtube.com/watch?v=jwCmIBJ8Jtc", "isPreview": false },
+            { "title": "Bài 4: Thao tác Shape, Pen Tool và Vector cơ bản", "videoUrl": "https://www.youtube.com/watch?v=3q3FV65ZrUs", "isPreview": false },
+            { "title": "Bài 5: Typography, hệ thống phân cấp chữ và Font Pairing", "videoUrl": "https://www.youtube.com/watch?v=1pW_sk-2y40", "isPreview": false },
+            { "title": "Bài 6: Color Styles, Contrast WCAG và phối màu giao diện Web", "videoUrl": "https://www.youtube.com/watch?v=K1naz9wNyq0", "isPreview": false },
+            { "title": "Bài 7: Thực hành dựng Wireframe trang chủ EduCourses", "videoUrl": "https://www.youtube.com/watch?v=c9Wg6Cb_YlU", "isPreview": false },
+            { "title": "Bài 8: Auto Layout căn chỉnh khoảng cách chuẩn CSS Flexbox", "videoUrl": "https://www.youtube.com/watch?v=TyaY2M4s8wI", "isPreview": false },
+            { "title": "Bài 9: Constraints và Resize hành vi co giãn đa màn hình", "videoUrl": "https://www.youtube.com/watch?v=NRV6j5s5o6Q", "isPreview": false },
+            { "title": "Bài 10: Xây dựng Component tái sử dụng (Button, Badge, Card)", "videoUrl": "https://www.youtube.com/watch?v=k74IrUNaJJQ", "isPreview": false },
+            { "title": "Bài 11: Variants và Component Properties nâng cao", "videoUrl": "https://www.youtube.com/watch?v=y29Xwt90G3s", "isPreview": false },
+            { "title": "Bài 12: Quản lý Icon SVG và tối ưu Asset cho Frontend", "videoUrl": "https://www.youtube.com/watch?v=68w2VwalD5w", "isPreview": false },
+            { "title": "Bài 13: Thiết kế Navbar, Hero Banner và Search Bar", "videoUrl": "https://www.youtube.com/watch?v=jk1T0CdLxwU", "isPreview": false },
+            { "title": "Bài 14: Thiết kế Card khóa học, Grid 4 cột và Bộ lọc Sidebar", "videoUrl": "https://www.youtube.com/watch?v=C_3hVE8_i9M", "isPreview": false },
+            { "title": "Bài 15: Thực hành hoàn thiện trang Danh sách & Chi tiết khóa học", "videoUrl": "https://www.youtube.com/watch?v=HZuk6Wkx_Eg", "isPreview": false },
+            { "title": "Bài 16: Xây dựng Design Tokens (Colors, Spacing, Shadows)", "videoUrl": "https://www.youtube.com/watch?v=8zaXa365o8Q", "isPreview": false },
+            { "title": "Bài 17: Figma Variables cho Light/Dark Mode và Responsive", "videoUrl": "https://www.youtube.com/watch?v=1ONhZS80860", "isPreview": false },
+            { "title": "Bài 18: Tạo Prototype tương tác, Smart Animate và Overlay", "videoUrl": "https://www.youtube.com/watch?v=X5fq5e3V5k0", "isPreview": false },
+            { "title": "Bài 19: Thiết kế luồng Giỏ hàng & Thanh toán VietQR", "videoUrl": "https://www.youtube.com/watch?v=uOk474p_3x0", "isPreview": false },
+            { "title": "Bài 20: Thiết kế trang Đăng nhập, Đăng ký và Hồ sơ cá nhân", "videoUrl": "https://www.youtube.com/watch?v=II-6dDzc-80", "isPreview": false },
+            { "title": "Bài 21: Kiểm thử trải nghiệm người dùng (Usability Testing)", "videoUrl": "https://www.youtube.com/watch?v=B242LvQb3yE", "isPreview": false },
+            { "title": "Bài 22: Sử dụng Plugin hữu ích (Unsplash, Iconify, Contrast)", "videoUrl": "https://www.youtube.com/watch?v=9x25y6f0rK8", "isPreview": false },
+            { "title": "Bài 23: Tổ chức file Figma chuyên nghiệp & đặt tên Layer chuẩn Dev", "videoUrl": "https://www.youtube.com/watch?v=5B1X9y5vN3A", "isPreview": false },
+            { "title": "Bài 24: Dev Mode: Inspect CSS, khoảng cách và Export ảnh chuẩn", "videoUrl": "https://www.youtube.com/watch?v=4rW3z5nJ9zE", "isPreview": false },
+            { "title": "Bài 25: Chuyển thiết kế Figma sang HTML5 & Bootstrap 5.3", "videoUrl": "https://www.youtube.com/watch?v=O_9u1P5YjVc", "isPreview": false },
+            { "title": "Bài 26: Cắt CSS Variables, Flexbox và CSS Grid từ bản vẽ", "videoUrl": "https://www.youtube.com/watch?v=JJSoEo8JSnc", "isPreview": false },
+            { "title": "Bài 27: Kiểm tra Pixel-Perfect & Responsive trên đa thiết bị", "videoUrl": "https://www.youtube.com/watch?v=srvUrASNj0s", "isPreview": false },
+            { "title": "Bài 28: Tổng kết đồ án Figma UI/UX & Bàn giao sản phẩm hoàn chỉnh", "videoUrl": "https://www.youtube.com/watch?v=Dv1cPVif-BI", "isPreview": false }
+        ]
     },
     {
         "id": "KH05",
@@ -1213,6 +1250,15 @@ function saoLuuDuLieuKhoaHoc(danhSachCu, phienBanCu) {
     return luuDuLieuJSON(KHOA_SAO_LUU_KHOA_HOC, banSaoLuu);
 }
 
+function timKhoaHocGocTheoMa(maKhoaHoc) {
+    for (var i = 0; i < DANH_SACH_KHOA_HOC_GOC.length; i++) {
+        if (DANH_SACH_KHOA_HOC_GOC[i].id === maKhoaHoc) {
+            return DANH_SACH_KHOA_HOC_GOC[i];
+        }
+    }
+    return null;
+}
+
 function chuyenDoiDuLieuKhoaHoc(danhSachCu) {
     if (!Array.isArray(danhSachCu)) {
         return null;
@@ -1225,6 +1271,7 @@ function chuyenDoiDuLieuKhoaHoc(danhSachCu) {
             continue;
         }
 
+        var banGhiGoc = timKhoaHocGocTheoMa(String(banGhiCu.id));
         var banGhiMoi = {
             id: String(banGhiCu.id),
             title: String(banGhiCu.title),
@@ -1248,8 +1295,20 @@ function chuyenDoiDuLieuKhoaHoc(danhSachCu) {
             description: banGhiCu.description || ''
         };
 
-        if (banGhiCu.videoUrl) {
+        if (banGhiGoc && banGhiGoc.videoUrl) {
+            banGhiMoi.videoUrl = banGhiGoc.videoUrl;
+        } else if (banGhiCu.videoUrl) {
             banGhiMoi.videoUrl = banGhiCu.videoUrl;
+        }
+        if (banGhiGoc && Array.isArray(banGhiGoc.roadmap)) {
+            banGhiMoi.roadmap = banGhiGoc.roadmap.slice();
+        } else if (Array.isArray(banGhiCu.roadmap)) {
+            banGhiMoi.roadmap = banGhiCu.roadmap.slice();
+        }
+        if (banGhiGoc && Array.isArray(banGhiGoc.lessons)) {
+            banGhiMoi.lessons = banGhiGoc.lessons.slice();
+        } else if (Array.isArray(banGhiCu.lessons)) {
+            banGhiMoi.lessons = banGhiCu.lessons.slice();
         }
         danhSachDaChuyenDoi.push(banGhiMoi);
     }

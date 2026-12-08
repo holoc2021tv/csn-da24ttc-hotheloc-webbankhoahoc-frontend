@@ -161,11 +161,12 @@ function apDungBoLocKhoaHoc() {
         if (!kiemTraKhoaHocDangMo(khoaHoc)) {
             continue;
         }
+        var maKhoaHocKhongDau = boDauTiengViet(khoaHoc.id || '');
         var tieuDeKhongDau = boDauTiengViet(khoaHoc.title || '');
         var giangVienKhongDau = boDauTiengViet(khoaHoc.instructor || '');
         var danhMucKhongDau = boDauTiengViet(khoaHoc.category || '');
 
-        var khopTuKhoa = (tuKhoa === '') || (tieuDeKhongDau.indexOf(tuKhoa) > -1) || (giangVienKhongDau.indexOf(tuKhoa) > -1) || (danhMucKhongDau.indexOf(tuKhoa) > -1);
+        var khopTuKhoa = (tuKhoa === '') || (maKhoaHocKhongDau.indexOf(tuKhoa) > -1) || (tieuDeKhongDau.indexOf(tuKhoa) > -1) || (giangVienKhongDau.indexOf(tuKhoa) > -1) || (danhMucKhongDau.indexOf(tuKhoa) > -1);
         var khopNhom = true;
         if (nhomLocDangChon === 'featured') {
             khopNhom = Boolean(khoaHoc.isFeatured);
