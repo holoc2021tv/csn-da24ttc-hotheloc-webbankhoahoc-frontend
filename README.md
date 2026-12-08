@@ -24,7 +24,7 @@
 
 ## 3. Công nghệ sử dụng
 - **Cấu trúc và định dạng:** HTML5 ngữ nghĩa, CSS3 (biến `:root`, Flexbox, CSS Grid, Media Queries).
-- **Thư viện giao diện:** Bootstrap 5.3.3 và Bootstrap Icons 1.11.3 (nhúng qua CDN).
+- **Thư viện giao diện:** Bootstrap 5.3.8 và Bootstrap Icons 1.11.3 (nhúng qua CDN).
 - **Xử lý logic phía trình duyệt:** JavaScript ES5 thuần (16 tệp tách theo từng trang và chức năng).
 - **Lưu trữ dữ liệu phía trình duyệt:** `localStorage`, được truy cập tập trung qua `src/js/storage.js`.
 - **Công cụ phát triển và triển khai:** Visual Studio Code, Git, GitHub, GitHub Pages.
@@ -49,7 +49,11 @@ csn-da24ttc-hotheloc-webbankhoahoc-frontend/
 │   └── refs/                           # Tài liệu tham khảo của đồ án
 ├── src/                                # Mã nguồn chính của website EduCourses
 │   ├── assets/
-│   │   └── images/                     # Logo EduCourses và 3 banner liveshow
+│   │   └── images/                     # Hình ảnh logo và banner của website
+│   │       ├── banner-1.jpg            # Banner slide 1 (Trang chủ)
+│   │       ├── banner-2.jpg            # Banner slide 2 (Trang chủ)
+│   │       ├── banner-3.jpg            # Banner slide 3 (Trang chủ & Giới thiệu)
+│   │       └── logo-chinh.svg          # Logo thương hiệu EduCourses
 │   ├── css/
 │   │   └── style.css                   # Biến CSS (:root), bố cục Grid/Flexbox và Responsive
 │   ├── js/
