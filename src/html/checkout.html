@@ -70,80 +70,80 @@
                         </div>
 
                         <form id="bieu-mau-thanh-toan">
-                            <div class="mb-3">
-                                <label for="ho-ten-thanh-toan" class="form-label fw-semibold">Họ và tên <div class="text-danger d-inline-block">*</div></label>
-                                <input type="text" class="form-control" id="ho-ten-thanh-toan" placeholder="Nhập họ tên đầy đủ" required>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-6">
-                                    <label for="email-thanh-toan" class="form-label fw-semibold">Email nhận kích hoạt <div class="text-danger d-inline-block">*</div></label>
-                                    <input type="email" class="form-control" id="email-thanh-toan" placeholder="Nhập địa chỉ email" required>
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="so-dien-thoai-thanh-toan" class="form-label fw-semibold">Số điện thoại <div class="text-danger d-inline-block">*</div></label>
-                                    <input type="tel" class="form-control" id="so-dien-thoai-thanh-toan" placeholder="Nhập chính xác 10 chữ số" minlength="10" maxlength="10" pattern="[0-9]{10}" required>
+                            <div class="the-chon-nguoi-nhan mb-3">
+                                <div class="vien-phong-bi-shopee"></div>
+                                <div id="danh-sach-chon-nguoi-nhan" class="danh-sach-nguoi-nhan"></div>
+                                <div class="p-3 border-top bg-light d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <button type="button" id="nut-them-nguoi-nhan-moi" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-plus-circle me-1"></i>Thêm thông tin người nhận mới
+                                    </button>
+                                    <small class="text-muted">Nhấn vào mục bất kỳ để chọn người nhận khóa học</small>
                                 </div>
                             </div>
 
-                            <div id="nhom-dia-chi-da-luu" class="mb-3">
-                                <label for="dia-chi-thanh-toan" class="form-label fw-semibold">Địa chỉ mặc định của người đăng ký</label>
-                                <input type="text" class="form-control bg-light" id="dia-chi-thanh-toan" placeholder="Địa chỉ mặc định từ tài khoản" readonly>
-                            </div>
-
-                            <div class="border rounded-3 p-3 mb-3 bg-light">
-                                <div class="fw-semibold small text-dark mb-2">Hình thức nhận thông tin / địa chỉ hóa đơn:</div>
-                                <div class="form-check mb-2">
-                                    <input class="form-check-input" type="radio" name="recipientMode" id="che-do-nguoi-nhan-mac-dinh" value="self" checked>
-                                    <label class="form-check-label fw-semibold" for="che-do-nguoi-nhan-mac-dinh">
-                                        Dùng địa chỉ mặc định của tài khoản đăng ký
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="radio" name="recipientMode" id="che-do-nguoi-nhan-khac" value="other">
-                                    <label class="form-check-label fw-semibold text-primary" for="che-do-nguoi-nhan-khac">
-                                        Gửi cho người khác (Nhập địa chỉ mới)
-                                    </label>
-                                </div>
-                            </div>
-
-                            <div id="hop-nhap-dia-chi-khac" class="border border-primary rounded-3 p-3 mb-4 bg-white d-none">
-                                <h6 class="fw-bold text-primary mb-3"><i class="bi bi-gift me-1"></i>Thông tin &amp; Địa chỉ người nhận mới</h6>
+                            <div id="khung-chinh-sua-nguoi-nhan" class="border rounded-3 p-3 mb-3 bg-light d-none">
+                                <h6 id="tieu-de-khung-nguoi-nhan" class="fw-bold text-primary mb-3">Cập nhật thông tin người nhận</h6>
+                                <input type="hidden" id="ma-nguoi-nhan-dang-sua" value="">
                                 <div class="row g-2 mb-2">
                                     <div class="col-md-6">
-                                        <label for="ho-ten-nguoi-nhan-khac" class="form-label small fw-semibold">Họ tên người nhận *</label>
-                                        <input type="text" class="form-control" id="ho-ten-nguoi-nhan-khac" placeholder="Nhập họ tên người nhận">
+                                        <label for="sua-ho-ten-nguoi-nhan" class="form-label small fw-semibold">Họ và tên *</label>
+                                        <input type="text" class="form-control form-control-sm" id="sua-ho-ten-nguoi-nhan" placeholder="Nhập họ tên đầy đủ">
                                     </div>
                                     <div class="col-md-6">
-                                        <label for="so-dien-thoai-nguoi-nhan-khac" class="form-label small fw-semibold">SĐT người nhận (10 số) *</label>
-                                        <input type="tel" class="form-control" id="so-dien-thoai-nguoi-nhan-khac" minlength="10" maxlength="10" placeholder="Nhập 10 chữ số">
+                                        <label for="sua-sdt-nguoi-nhan" class="form-label small fw-semibold">Số điện thoại (10 số) *</label>
+                                        <input type="tel" class="form-control form-control-sm" id="sua-sdt-nguoi-nhan" minlength="10" maxlength="10" placeholder="Nhập 10 chữ số">
                                     </div>
                                 </div>
-                                <div>
-                                    <label for="o-nhap-dia-chi-khac" class="form-label small fw-semibold">Địa chỉ người nhận mới *</label>
-                                    <input type="text" class="form-control border-primary" id="o-nhap-dia-chi-khac" placeholder="Nhập đầy đủ số nhà, tên đường, phường/xã, tỉnh/thành phố...">
+                                <div class="row g-2 mb-3">
+                                    <div class="col-md-6">
+                                        <label for="sua-email-nguoi-nhan" class="form-label small fw-semibold">Email liên hệ *</label>
+                                        <input type="email" class="form-control form-control-sm" id="sua-email-nguoi-nhan" placeholder="Nhập địa chỉ email">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="sua-dia-chi-nguoi-nhan" class="form-label small fw-semibold">Địa chỉ chi tiết *</label>
+                                        <input type="text" class="form-control form-control-sm" id="sua-dia-chi-nguoi-nhan" placeholder="Số nhà, đường, phường/xã, tỉnh/thành phố">
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-end gap-2">
+                                    <button type="button" id="nut-huy-sua-nguoi-nhan" class="btn btn-outline-secondary btn-sm">Hủy</button>
+                                    <button type="button" id="nut-luu-sua-nguoi-nhan" class="btn btn-primary btn-sm">Lưu thông tin</button>
+                                </div>
+                            </div>
+
+                            <div class="d-none">
+                                <input type="text" id="ho-ten-thanh-toan" required>
+                                <input type="email" id="email-thanh-toan" required>
+                                <input type="tel" id="so-dien-thoai-thanh-toan" minlength="10" maxlength="10" pattern="[0-9]{10}" required>
+                                <input type="text" id="dia-chi-thanh-toan" readonly>
+                                <input type="radio" name="recipientMode" id="che-do-nguoi-nhan-mac-dinh" value="self" checked>
+                                <input type="radio" name="recipientMode" id="che-do-nguoi-nhan-khac" value="other">
+                                <div id="hop-nhap-dia-chi-khac">
+                                    <input type="text" id="ho-ten-nguoi-nhan-khac">
+                                    <input type="tel" id="so-dien-thoai-nguoi-nhan-khac">
+                                    <input type="text" id="o-nhap-dia-chi-khac">
                                 </div>
                             </div>
 
                             <h4 class="fw-bold mt-4 mb-3">Phương thức thanh toán</h4>
 
-                            <div class="form-check border p-3 rounded mb-2 bg-white">
-                                <input class="form-check-input ms-1" type="radio" name="paymentMethod" id="phuong-thuc-ma-qr" value="Quét mã QR minh họa (Mô phỏng)" checked>
-                                <label class="form-check-label fw-semibold ms-2 d-flex align-items-center" for="phuong-thuc-ma-qr">
-                                    <i class="bi bi-qr-code-scan text-danger fs-4 me-2"></i> Quét mã QR minh họa (Mô phỏng – không kết nối ngân hàng thật)
+                            <div class="form-check border py-3 pe-3 ps-5 rounded mb-2 bg-white">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="phuong-thuc-ma-qr" value="Quét mã QR" checked>
+                                <label class="form-check-label fw-semibold d-flex align-items-center" for="phuong-thuc-ma-qr">
+                                    <i class="bi bi-qr-code-scan text-danger fs-4 me-2"></i> Quét mã QR
                                 </label>
                             </div>
 
-                            <div class="form-check border p-3 rounded mb-2 bg-white">
-                                <input class="form-check-input ms-1" type="radio" name="paymentMethod" id="phuong-thuc-vi-dien-tu" value="Ví điện tử (MoMo, ShopeePay)">
-                                <label class="form-check-label fw-semibold ms-2 d-flex align-items-center" for="phuong-thuc-vi-dien-tu">
-                                    <i class="bi bi-wallet2 text-primary fs-4 me-2"></i> Ví điện tử (Mô phỏng trên trình duyệt)
+                            <div class="form-check border py-3 pe-3 ps-5 rounded mb-2 bg-white">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="phuong-thuc-vi-dien-tu" value="Ví điện tử">
+                                <label class="form-check-label fw-semibold d-flex align-items-center" for="phuong-thuc-vi-dien-tu">
+                                    <i class="bi bi-wallet2 text-primary fs-4 me-2"></i> Ví điện tử
                                 </label>
                             </div>
 
-                            <div class="form-check border p-3 rounded mb-4 bg-white">
-                                <input class="form-check-input ms-1" type="radio" name="paymentMethod" id="phuong-thuc-chuyen-khoan" value="Chuyển khoản ngân hàng">
-                                <label class="form-check-label fw-semibold ms-2 d-flex align-items-center" for="phuong-thuc-chuyen-khoan">
-                                    <i class="bi bi-bank2 text-success fs-4 me-2"></i> Chuyển khoản ngân hàng (Mô phỏng trên trình duyệt)
+                            <div class="form-check border py-3 pe-3 ps-5 rounded mb-4 bg-white">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="phuong-thuc-chuyen-khoan" value="Chuyển khoản ngân hàng">
+                                <label class="form-check-label fw-semibold d-flex align-items-center" for="phuong-thuc-chuyen-khoan">
+                                    <i class="bi bi-bank2 text-success fs-4 me-2"></i> Chuyển khoản ngân hàng
                                 </label>
                             </div>
 
@@ -189,16 +189,13 @@
                                                 </div>
                                                 <div id="noi-dung-chuyen-khoan-qr" class="text-secondary mt-2 border-top pt-2">Chuyển đúng nội dung để hệ thống tự động đối soát.</div>
                                             </div>
-                                            <div id="trang-thai-cho-vietqr" class="alert alert-info small py-2 px-3 mt-2 mb-2 d-flex align-items-center gap-2 d-none">
+                                            <div id="trang-thai-cho-vietqr" class="alert alert-info small py-2 px-3 mt-2 mb-2 d-flex align-items-center gap-2">
                                                 <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
-                                                <div>Đang tự động kiểm tra giao dịch mỗi 3 giây... Vui lòng chuyển khoản đúng nội dung!</div>
+                                                <div>Đang chờ xác nhận giao dịch chuyển khoản... Khóa học sẽ tự động kích hoạt ngay sau khi thanh toán thành công.</div>
                                             </div>
                                             <div class="d-flex flex-wrap gap-2 mt-2">
                                                 <button type="button" id="nut-tao-lai-ma-thanh-toan" class="btn btn-outline-primary btn-sm">
                                                     <i class="bi bi-arrow-clockwise me-1"></i>Tạo mã đơn mới
-                                                </button>
-                                                <button type="button" id="nut-mo-phong-webhook-paid" class="btn btn-outline-success btn-sm d-none">
-                                                    <i class="bi bi-lightning-charge-fill me-1"></i>Mô phỏng Webhook báo PAID (Test)
                                                 </button>
                                             </div>
                                         </div>
@@ -217,7 +214,7 @@
                         <h4 class="fw-bold mb-4">Đơn hàng của bạn</h4>
                         <div id="tom-tat-don-hang-thanh-toan" class="mb-4"></div>
                         <div class="mb-3">
-                            <label for="o-nhap-ma-giam-gia" class="form-label fw-semibold small text-secondary">Mã giảm giá (Mô phỏng: TVU2026 hoặc EDU50K)</label>
+                            <label for="o-nhap-ma-giam-gia" class="form-label fw-semibold small text-secondary">Mã giảm giá (Ưu đãi: TVU2026 hoặc EDU50K)</label>
                             <div class="input-group input-group-sm">
                                 <input type="text" id="o-nhap-ma-giam-gia" class="form-control" placeholder="Nhập mã giảm giá...">
                                 <button type="button" id="nut-ap-dung-ma-giam-gia" class="btn btn-outline-primary fw-semibold">Áp dụng</button>
@@ -242,7 +239,7 @@
 
     <footer class="chan-trang bg-dark text-light pt-5 pb-4 mt-auto border-top">
         <div class="container">
-            <div class="bo-cuc-chan-trang pb-4 border-bottom border-secondary">
+            <div class="bo-cuc-chan-trang">
                 <section class="cot-thuong-hieu-chan-trang">
                     <a href="../../index.html" class="d-inline-block">
                         <img src="../assets/images/logo-chinh.svg" alt="EduCourses Logo" class="anh-logo-chan-trang">
@@ -290,11 +287,6 @@
                         <div>Hỗ trợ học viên trực tuyến qua Email &amp; trang <a href="contact.html" class="text-info text-decoration-none">Liên hệ</a>.</div>
                     </div>
                 </aside>
-            </div>
-
-            <div class="text-center pt-3">
-                <p class="mb-1 fw-semibold small text-light">Đồ Án Cơ Sở Ngành - Thiết kế front-end cho Website bán khóa học (EduCourses)</p>
-                <small class="text-secondary">Sinh viên thực hiện: Hồ Thế Lộc (MSSV: 110124109 - Lớp: DA24TTC) | GVHD: ThS. Phạm Minh Đương | SĐT/Zalo: 0372765126</small>
             </div>
         </div>
     </footer>

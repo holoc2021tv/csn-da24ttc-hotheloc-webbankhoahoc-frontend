@@ -5,7 +5,7 @@
 
 var KHOA_LUU_KHOA_HOC = 'EDU_COURSES';
 var KHOA_LUU_PHIEN_BAN_DU_LIEU = 'EDU_DATA_SCHEMA_VERSION';
-var PHIEN_BAN_DU_LIEU_HIEN_TAI = 'REAL_DATA_V5';
+var PHIEN_BAN_DU_LIEU_HIEN_TAI = 'REAL_DATA_V6';
 
 // Danh sach 55 khoa hoc voi chi so ban dau bang 0 (chi tang theo tuong tac thuc te)
 var DANH_SACH_KHOA_HOC_GOC = [
@@ -101,32 +101,32 @@ var DANH_SACH_KHOA_HOC_GOC = [
         ],
         "lessons": [
             { "title": "Bài 1: Tổng quan giao diện Figma và quy trình UI/UX cho Developer", "videoUrl": "https://www.youtube.com/watch?v=hMwoL5-i7Pc", "isPreview": true },
-            { "title": "Bài 2: Cài đặt Figma Desktop, quản lý Workspace và Team", "videoUrl": "https://www.youtube.com/watch?v=FTFaQWZBqQ8", "isPreview": false },
-            { "title": "Bài 3: Làm chủ Frame, Grid System và Responsive Breakpoints", "videoUrl": "https://www.youtube.com/watch?v=jwCmIBJ8Jtc", "isPreview": false },
-            { "title": "Bài 4: Thao tác Shape, Pen Tool và Vector cơ bản", "videoUrl": "https://www.youtube.com/watch?v=3q3FV65ZrUs", "isPreview": false },
-            { "title": "Bài 5: Typography, hệ thống phân cấp chữ và Font Pairing", "videoUrl": "https://www.youtube.com/watch?v=1pW_sk-2y40", "isPreview": false },
-            { "title": "Bài 6: Color Styles, Contrast WCAG và phối màu giao diện Web", "videoUrl": "https://www.youtube.com/watch?v=K1naz9wNyq0", "isPreview": false },
-            { "title": "Bài 7: Thực hành dựng Wireframe trang chủ EduCourses", "videoUrl": "https://www.youtube.com/watch?v=c9Wg6Cb_YlU", "isPreview": false },
-            { "title": "Bài 8: Auto Layout căn chỉnh khoảng cách chuẩn CSS Flexbox", "videoUrl": "https://www.youtube.com/watch?v=TyaY2M4s8wI", "isPreview": false },
-            { "title": "Bài 9: Constraints và Resize hành vi co giãn đa màn hình", "videoUrl": "https://www.youtube.com/watch?v=NRV6j5s5o6Q", "isPreview": false },
-            { "title": "Bài 10: Xây dựng Component tái sử dụng (Button, Badge, Card)", "videoUrl": "https://www.youtube.com/watch?v=k74IrUNaJJQ", "isPreview": false },
-            { "title": "Bài 11: Variants và Component Properties nâng cao", "videoUrl": "https://www.youtube.com/watch?v=y29Xwt90G3s", "isPreview": false },
-            { "title": "Bài 12: Quản lý Icon SVG và tối ưu Asset cho Frontend", "videoUrl": "https://www.youtube.com/watch?v=68w2VwalD5w", "isPreview": false },
-            { "title": "Bài 13: Thiết kế Navbar, Hero Banner và Search Bar", "videoUrl": "https://www.youtube.com/watch?v=jk1T0CdLxwU", "isPreview": false },
+            { "title": "Bài 2: Cài đặt Figma Desktop, quản lý Workspace và Team", "videoUrl": "https://www.youtube.com/watch?v=HPXoyMjODvc", "isPreview": false },
+            { "title": "Bài 3: Làm chủ Frame, Grid System và Responsive Breakpoints", "videoUrl": "https://www.youtube.com/watch?v=b0aCQgtgW-g", "isPreview": false },
+            { "title": "Bài 4: Thao tác Shape, Pen Tool và Vector cơ bản", "videoUrl": "https://www.youtube.com/watch?v=ZCQpa6YzCzU", "isPreview": false },
+            { "title": "Bài 5: Typography, hệ thống phân cấp chữ và Font Pairing", "videoUrl": "https://www.youtube.com/watch?v=DeW8HQm66yg", "isPreview": false },
+            { "title": "Bài 6: Color Styles, Contrast WCAG và phối màu giao diện Web", "videoUrl": "https://www.youtube.com/watch?v=wUoyP4GH258", "isPreview": false },
+            { "title": "Bài 7: Thực hành dựng Wireframe trang chủ EduCourses", "videoUrl": "https://www.youtube.com/watch?v=3JXHzBGOaH4", "isPreview": false },
+            { "title": "Bài 8: Auto Layout căn chỉnh khoảng cách chuẩn CSS Flexbox", "videoUrl": "https://www.youtube.com/watch?v=Dz1MzK1oTu8", "isPreview": false },
+            { "title": "Bài 9: Constraints và Resize hành vi co giãn đa màn hình", "videoUrl": "https://www.youtube.com/watch?v=9S9I530rEgE", "isPreview": false },
+            { "title": "Bài 10: Xây dựng Component tái sử dụng (Button, Badge, Card)", "videoUrl": "https://www.youtube.com/watch?v=B2wAzEy4ywY", "isPreview": false },
+            { "title": "Bài 11: Variants và Component Properties nâng cao", "videoUrl": "https://www.youtube.com/watch?v=YGjyo2eMds0", "isPreview": false },
+            { "title": "Bài 12: Quản lý Icon SVG và tối ưu Asset cho Frontend", "videoUrl": "https://www.youtube.com/watch?v=-WV8l7hPIy0", "isPreview": false },
+            { "title": "Bài 13: Thiết kế Navbar, Hero Banner và Search Bar", "videoUrl": "https://www.youtube.com/watch?v=7ddwWITPq5U", "isPreview": false },
             { "title": "Bài 14: Thiết kế Card khóa học, Grid 4 cột và Bộ lọc Sidebar", "videoUrl": "https://www.youtube.com/watch?v=C_3hVE8_i9M", "isPreview": false },
-            { "title": "Bài 15: Thực hành hoàn thiện trang Danh sách & Chi tiết khóa học", "videoUrl": "https://www.youtube.com/watch?v=HZuk6Wkx_Eg", "isPreview": false },
-            { "title": "Bài 16: Xây dựng Design Tokens (Colors, Spacing, Shadows)", "videoUrl": "https://www.youtube.com/watch?v=8zaXa365o8Q", "isPreview": false },
-            { "title": "Bài 17: Figma Variables cho Light/Dark Mode và Responsive", "videoUrl": "https://www.youtube.com/watch?v=1ONhZS80860", "isPreview": false },
-            { "title": "Bài 18: Tạo Prototype tương tác, Smart Animate và Overlay", "videoUrl": "https://www.youtube.com/watch?v=X5fq5e3V5k0", "isPreview": false },
-            { "title": "Bài 19: Thiết kế luồng Giỏ hàng & Thanh toán VietQR", "videoUrl": "https://www.youtube.com/watch?v=uOk474p_3x0", "isPreview": false },
-            { "title": "Bài 20: Thiết kế trang Đăng nhập, Đăng ký và Hồ sơ cá nhân", "videoUrl": "https://www.youtube.com/watch?v=II-6dDzc-80", "isPreview": false },
-            { "title": "Bài 21: Kiểm thử trải nghiệm người dùng (Usability Testing)", "videoUrl": "https://www.youtube.com/watch?v=B242LvQb3yE", "isPreview": false },
-            { "title": "Bài 22: Sử dụng Plugin hữu ích (Unsplash, Iconify, Contrast)", "videoUrl": "https://www.youtube.com/watch?v=9x25y6f0rK8", "isPreview": false },
-            { "title": "Bài 23: Tổ chức file Figma chuyên nghiệp & đặt tên Layer chuẩn Dev", "videoUrl": "https://www.youtube.com/watch?v=5B1X9y5vN3A", "isPreview": false },
-            { "title": "Bài 24: Dev Mode: Inspect CSS, khoảng cách và Export ảnh chuẩn", "videoUrl": "https://www.youtube.com/watch?v=4rW3z5nJ9zE", "isPreview": false },
-            { "title": "Bài 25: Chuyển thiết kế Figma sang HTML5 & Bootstrap 5.3", "videoUrl": "https://www.youtube.com/watch?v=O_9u1P5YjVc", "isPreview": false },
-            { "title": "Bài 26: Cắt CSS Variables, Flexbox và CSS Grid từ bản vẽ", "videoUrl": "https://www.youtube.com/watch?v=JJSoEo8JSnc", "isPreview": false },
-            { "title": "Bài 27: Kiểm tra Pixel-Perfect & Responsive trên đa thiết bị", "videoUrl": "https://www.youtube.com/watch?v=srvUrASNj0s", "isPreview": false },
+            { "title": "Bài 15: Thực hành hoàn thiện trang Danh sách & Chi tiết khóa học", "videoUrl": "https://www.youtube.com/watch?v=JU29ZztcUk4", "isPreview": false },
+            { "title": "Bài 16: Xây dựng Design Tokens (Colors, Spacing, Shadows)", "videoUrl": "https://www.youtube.com/watch?v=ijYhA0zO2e8", "isPreview": false },
+            { "title": "Bài 17: Figma Variables cho Light/Dark Mode và Responsive", "videoUrl": "https://www.youtube.com/watch?v=jDXZ_9w2OlE", "isPreview": false },
+            { "title": "Bài 18: Tạo Prototype tương tác, Smart Animate và Overlay", "videoUrl": "https://www.youtube.com/watch?v=YX7AgBPLcvA", "isPreview": false },
+            { "title": "Bài 19: Thiết kế luồng Giỏ hàng & Thanh toán VietQR", "videoUrl": "https://www.youtube.com/watch?v=mngISPPTVbM", "isPreview": false },
+            { "title": "Bài 20: Thiết kế trang Đăng nhập, Đăng ký và Hồ sơ cá nhân", "videoUrl": "https://www.youtube.com/watch?v=jVuJs-BxSW0", "isPreview": false },
+            { "title": "Bài 21: Kiểm thử trải nghiệm người dùng (Usability Testing)", "videoUrl": "https://www.youtube.com/watch?v=aTFGQeaMWRM", "isPreview": false },
+            { "title": "Bài 22: Sử dụng Plugin hữu ích (Unsplash, Iconify, Contrast)", "videoUrl": "https://www.youtube.com/watch?v=CZgh45WOVUo", "isPreview": false },
+            { "title": "Bài 23: Tổ chức file Figma chuyên nghiệp & đặt tên Layer chuẩn Dev", "videoUrl": "https://www.youtube.com/watch?v=q9GIsk5vvFk", "isPreview": false },
+            { "title": "Bài 24: Dev Mode: Inspect CSS, khoảng cách và Export ảnh chuẩn", "videoUrl": "https://www.youtube.com/watch?v=WJbIZ1FPQXE", "isPreview": false },
+            { "title": "Bài 25: Chuyển thiết kế Figma sang HTML5 & Bootstrap 5.3", "videoUrl": "https://www.youtube.com/watch?v=vhLRujed7P4", "isPreview": false },
+            { "title": "Bài 26: Cắt CSS Variables, Flexbox và CSS Grid từ bản vẽ", "videoUrl": "https://www.youtube.com/watch?v=hy3z1XEtLEk", "isPreview": false },
+            { "title": "Bài 27: Kiểm tra Pixel-Perfect & Responsive trên đa thiết bị", "videoUrl": "https://www.youtube.com/watch?v=9RWuMeEIncE", "isPreview": false },
             { "title": "Bài 28: Tổng kết đồ án Figma UI/UX & Bàn giao sản phẩm hoàn chỉnh", "videoUrl": "https://www.youtube.com/watch?v=Dv1cPVif-BI", "isPreview": false }
         ]
     },

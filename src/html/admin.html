@@ -120,92 +120,212 @@
             <main class="admin-content">
                 <!-- PHAN HE 1: TONG QUAN -->
                 <section id="panel-tong-quan" class="admin-panel">
-                    <div class="mb-3">
-                        <h1 class="h3 fw-bold mb-1">Tổng quan hệ thống</h1>
-                        <p class="text-muted small mb-0">Số liệu vận hành tổng hợp trực tiếp từ dữ liệu hiện có của website</p>
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h1 class="h3 fw-bold mb-1">Tổng quan hệ thống</h1>
+                            <p class="text-muted small mb-0">Số liệu doanh thu, đơn hàng và hiệu quả khóa học tổng hợp trực tiếp từ dữ liệu thực tế</p>
+                        </div>
+                        <a href="../../index.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm fw-semibold">
+                            <i class="bi bi-box-arrow-up-right me-1"></i>Xem trang chủ
+                        </a>
                     </div>
 
-                    <!-- 4 KPI CHINH (THEO SO DO: KHOA HOC, DANH MUC, HOC VIEN, DON DA BAN) -->
-                    <div class="admin-kpi-grid-v2 mb-4">
-                        <article class="admin-card admin-kpi-card kpi-sac-indigo admin-kpi-clickable nut-chuyen-phan-he" data-phan-he="khoa-hoc" role="button" tabindex="0" title="Mở quản lý Khóa học">
-                            <div class="admin-kpi-icon admin-kpi-icon-blue"><i class="bi bi-journal-bookmark-fill"></i></div>
-                            <div>
-                                <div class="kpi-nhan-tren small fw-semibold">Khóa học</div>
-                                <h4 id="thong-ke-tong-khoa-hoc" class="fw-bold text-dark mb-0">0</h4>
-                                <small id="thong-ke-khoa-hoc-phu" class="text-secondary">0 mở bán · 0 ẩn/nháp</small>
+                    <!-- THANH THAO TAC NHANH (CHUAN SHOPIFY / SHOPEE SELLER) -->
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <button type="button" class="btn btn-primary btn-sm fw-semibold nut-chuyen-phan-he" data-phan-he="khoa-hoc">
+                            <i class="bi bi-book-half me-1"></i>Quản lý &amp; Thêm khóa học
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm fw-semibold nut-chuyen-phan-he" data-phan-he="don-hang">
+                            <i class="bi bi-cart-check-fill me-1"></i>Xử lý đơn hàng
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm fw-semibold nut-chuyen-phan-he" data-phan-he="ma-giam-gia">
+                            <i class="bi bi-ticket-perforated-fill me-1"></i>Tạo mã giảm giá
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm fw-semibold nut-chuyen-phan-he" data-phan-he="danh-gia">
+                            <i class="bi bi-star-fill me-1"></i>Kiểm duyệt đánh giá
+                        </button>
+                    </div>
+
+                    <!-- HANG 1 KPI: DOANH THU & DON HANG (2 COT CAN DOI) -->
+                    <div class="luoi-the-thong-ke-admin mb-3">
+                        <article class="admin-card admin-kpi-feature p-4">
+                            <div class="d-flex justify-content-between align-items-start gap-3">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <div class="admin-kpi-icon admin-kpi-icon-blue"><i class="bi bi-graph-up-arrow"></i></div>
+                                        <div class="small fw-semibold text-secondary">Doanh thu <strong class="badge bg-primary-subtle text-primary fw-semibold ms-1">30 ngày qua</strong></div>
+                                    </div>
+                                    <h2 id="thong-ke-doanh-thu-30ngay" class="fw-bold text-primary mb-1">0đ</h2>
+                                    <div class="small text-muted">Tổng từ trước tới nay: <strong id="thong-ke-doanh-thu-tong" class="text-dark">0đ</strong></div>
+                                    <div id="thong-ke-don-hoan-thanh" class="small text-secondary mt-1">Từ 0 đơn hoàn thành</div>
+                                </div>
+                                <div id="sparkline-doanh-thu" class="admin-sparkline-box"></div>
                             </div>
                         </article>
 
-                        <article class="admin-card admin-kpi-card kpi-sac-emerald admin-kpi-clickable nut-chuyen-phan-he" data-phan-he="danh-muc" role="button" tabindex="0" title="Mở quản lý Danh mục">
-                            <div class="admin-kpi-icon admin-kpi-icon-green"><i class="bi bi-grid-fill"></i></div>
-                            <div>
-                                <div class="kpi-nhan-tren small fw-semibold">Danh mục</div>
-                                <h4 id="thong-ke-tong-danh-muc" class="fw-bold text-dark mb-0">0</h4>
-                                <small id="thong-ke-danh-muc-phu" class="text-secondary">0 đang hiển thị</small>
-                            </div>
-                        </article>
-
-                        <article class="admin-card admin-kpi-card kpi-sac-rose admin-kpi-clickable nut-chuyen-phan-he" data-phan-he="hoc-vien" role="button" tabindex="0" title="Mở quản lý Tài khoản">
-                            <div class="admin-kpi-icon admin-kpi-icon-purple"><i class="bi bi-people-fill"></i></div>
-                            <div>
-                                <div class="kpi-nhan-tren small fw-semibold">Học viên</div>
-                                <h4 id="thong-ke-tong-nguoi-dung" class="fw-bold text-dark mb-0">0</h4>
-                                <small id="thong-ke-nguoi-dung-phu" class="text-secondary">0 hoạt động · 0 bị khóa</small>
-                            </div>
-                        </article>
-
-                        <article class="admin-card admin-kpi-card kpi-sac-amber admin-kpi-clickable nut-chuyen-phan-he" data-phan-he="don-hang" role="button" tabindex="0" title="Mở quản lý Đơn hàng">
-                            <div class="admin-kpi-icon admin-kpi-icon-orange"><i class="bi bi-bag-check-fill"></i></div>
-                            <div>
-                                <div class="kpi-nhan-tren small fw-semibold">Đơn đã bán</div>
-                                <h4 id="thong-ke-tong-don-hang" class="fw-bold text-dark mb-0">0</h4>
-                                <small id="thong-ke-don-hang-phu" class="text-secondary">0đ doanh thu mô phỏng</small>
+                        <article class="admin-card p-4 admin-kpi-clickable nut-chuyen-phan-he" data-phan-he="don-hang" role="button" tabindex="0">
+                            <div class="d-flex justify-content-between align-items-start gap-3">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <div class="admin-kpi-icon admin-kpi-icon-green"><i class="bi bi-cart-check-fill"></i></div>
+                                        <div class="small fw-semibold text-secondary">Đơn hàng <strong class="badge bg-success-subtle text-success fw-semibold ms-1">30 ngày qua</strong></div>
+                                    </div>
+                                    <h2 id="thong-ke-tong-don-hang" class="fw-bold text-dark mb-1">0</h2>
+                                    <div id="thong-ke-don-hang-phu" class="small text-muted">Tổng từ trước tới nay: 0</div>
+                                    <div id="thong-ke-don-huy" class="small text-secondary mt-1">0 đơn đã hủy</div>
+                                </div>
+                                <div id="sparkline-don-hang" class="admin-sparkline-box"></div>
                             </div>
                         </article>
                     </div>
 
-                    <!-- LUOI 2x2: 4 BIEU DO TRUC QUAN TU DU LIEU THUC -->
+                    <!-- HANG 2 KPI: KHOA HOC & NGUOI DUNG (DONG NHAT BO CUC VOI HANG 1) -->
+                    <div class="luoi-the-thong-ke-admin mb-4">
+                        <article class="admin-card p-4 admin-kpi-clickable nut-chuyen-phan-he" data-phan-he="khoa-hoc" role="button" tabindex="0" title="Mở quản lý Khóa học">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <div class="admin-kpi-icon admin-kpi-icon-blue"><i class="bi bi-book-half"></i></div>
+                                <div class="small fw-semibold text-secondary">Khóa học</div>
+                            </div>
+                            <h3 id="thong-ke-tong-khoa-hoc" class="fw-bold text-dark mb-1">0</h3>
+                            <small id="thong-ke-khoa-hoc-phu" class="text-secondary">0 mở bán · 0 ẩn/nháp</small>
+                        </article>
+
+                        <article class="admin-card p-4 admin-kpi-clickable nut-chuyen-phan-he" data-phan-he="hoc-vien" role="button" tabindex="0" title="Mở quản lý Tài khoản">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <div class="admin-kpi-icon admin-kpi-icon-purple"><i class="bi bi-people-fill"></i></div>
+                                <div class="small fw-semibold text-secondary">Người dùng</div>
+                            </div>
+                            <h3 id="thong-ke-tong-nguoi-dung" class="fw-bold text-dark mb-1">0</h3>
+                            <small id="thong-ke-nguoi-dung-phu" class="text-secondary">0 hoạt động · 0 bị khóa</small>
+                        </article>
+                    </div>
+
+                    <!-- BIEU DO DOANH THU THEO KY (NGAY / TUAN / QUY / NAM) -->
+                    <article class="admin-card p-4 mb-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-0"><i class="bi bi-bar-chart-line-fill text-primary me-2"></i>Doanh thu</h5>
+                                <small class="text-muted">Đơn đã hoàn thành, theo ngày đặt hàng</small>
+                            </div>
+                            <div class="btn-group btn-group-sm" role="group" aria-label="Chọn kỳ thống kê doanh thu">
+                                <button type="button" class="btn btn-outline-primary active nut-loc-ky-doanh-thu" data-ky="day">Ngày</button>
+                                <button type="button" class="btn btn-outline-primary nut-loc-ky-doanh-thu" data-ky="week">Tuần</button>
+                                <button type="button" class="btn btn-outline-primary nut-loc-ky-doanh-thu" data-ky="quarter">Quý</button>
+                                <button type="button" class="btn btn-outline-primary nut-loc-ky-doanh-thu" data-ky="year">Năm</button>
+                            </div>
+                        </div>
+                        <div class="admin-revenue-summary-grid mb-3">
+                            <div class="admin-summary-box">
+                                <small class="text-muted d-block">Tổng doanh thu</small>
+                                <strong id="dt-tong-ky" class="fs-5 text-dark">0đ</strong>
+                                <small id="dt-tang-truong-ky" class="d-block text-muted"></small>
+                            </div>
+                            <div class="admin-summary-box">
+                                <small class="text-muted d-block">Số đơn</small>
+                                <strong id="dt-so-don-ky" class="fs-5 text-dark">0</strong>
+                            </div>
+                            <div class="admin-summary-box">
+                                <small class="text-muted d-block">Trung bình mỗi đơn</small>
+                                <strong id="dt-trung-binh-ky" class="fs-5 text-dark">0đ</strong>
+                            </div>
+                            <div class="admin-summary-box">
+                                <small class="text-muted d-block">Ngày cao nhất</small>
+                                <strong id="dt-cao-nhat-ky" class="fs-5 text-primary">0đ</strong>
+                                <small id="dt-ngay-cao-nhat" class="d-block text-muted"></small>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <small id="dt-nhan-khoang-ky" class="fw-semibold text-secondary"><i class="bi bi-square-fill text-primary me-1"></i>30 ngày gần nhất</small>
+                        </div>
+                        <div id="bieu-do-doanh-thu-chi-tiet"></div>
+                        <div class="mt-2">
+                            <button type="button" id="nut-xem-dang-bang-doanh-thu" class="btn btn-link btn-sm text-decoration-none p-0 fw-semibold">▶ Xem dạng bảng</button>
+                        </div>
+                        <div id="khung-bang-doanh-thu" class="table-responsive mt-2 d-none"></div>
+                    </article>
+
+                    <!-- HANG 2 COT: KHOA HOC TAM AN & KHOA HOC CHUA CO LUOT MUA -->
                     <div class="admin-chart-grid-2x2 mb-4">
                         <article class="admin-card p-4">
                             <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h5 class="fw-bold mb-0"><i class="bi bi-bar-chart-fill text-info me-2"></i>Top 10 khóa học có lượt xem cao nhất</h5>
-                                <small class="text-muted">Dữ liệu thực tế</small>
+                                <div>
+                                    <h5 class="fw-bold mb-0"><i class="bi bi-eye-slash-fill text-danger me-2"></i>Khóa học đang tạm ẩn</h5>
+                                    <small class="text-muted">Các khóa học chưa mở bán công khai</small>
+                                </div>
+                                <strong id="badge-khoa-hoc-tam-an" class="badge bg-danger-subtle text-danger">0 ẩn</strong>
                             </div>
-                            <div id="bieu-do-top10-luot-xem"></div>
+                            <div id="danh-sach-khoa-hoc-tam-an"></div>
                         </article>
 
                         <article class="admin-card p-4">
                             <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h5 class="fw-bold mb-0"><i class="bi bi-people-fill text-primary me-2"></i>Top 5 học viên mua nhiều khóa nhất</h5>
-                                <small class="text-muted">Tính từ đơn hợp lệ</small>
+                                <div>
+                                    <h5 class="fw-bold mb-0"><i class="bi bi-megaphone-fill text-warning me-2"></i>Khóa học chưa có lượt mua</h5>
+                                    <small class="text-muted">Nên ưu tiên truyền thông hoặc tạo mã giảm giá</small>
+                                </div>
+                                <button type="button" class="btn btn-outline-primary btn-sm fw-semibold nut-chuyen-phan-he" data-phan-he="ma-giam-gia">Tạo mã giảm giá →</button>
                             </div>
-                            <div id="bieu-do-top5-hoc-vien-mua"></div>
-                        </article>
-
-                        <article class="admin-card p-4">
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h5 class="fw-bold mb-0"><i class="bi bi-pie-chart-fill text-primary me-2"></i>Top danh mục có lượt xem cao nhất</h5>
-                                <small class="text-muted">Theo lượt xem thực tế</small>
-                            </div>
-                            <div id="bieu-do-top-danh-muc-luot-xem"></div>
-                        </article>
-
-                        <article class="admin-card p-4">
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h5 class="fw-bold mb-0"><i class="bi bi-columns-gap text-warning me-2"></i>Số lượng khóa học theo từng danh mục</h5>
-                                <small class="text-muted">Phân bố chuyên ngành</small>
-                            </div>
-                            <div id="bieu-do-khoa-hoc-theo-danh-muc"></div>
+                            <div id="danh-sach-khoa-hoc-can-kich-cau"></div>
                         </article>
                     </div>
 
-                    <!-- PHEU CHUYEN DOI: TU XEM DEN MUA (THANG NAY) -->
-                    <article class="admin-card p-4">
-                        <div class="mb-3">
-                            <h5 class="fw-bold mb-1"><i class="bi bi-funnel-fill text-warning me-2"></i>Từ xem đến mua (tháng này)</h5>
-                            <p class="text-muted small mb-0">Cho biết có bao nhiêu khách bấm xem, thêm vào giỏ và mua thành công trong tháng hiện tại</p>
+                    <!-- HANG 2 COT: DON THEO TRANG THAI & KHOA HOC BAN CHAY NHAT -->
+                    <div class="admin-chart-grid-2x2 mb-4">
+                        <article class="admin-card p-4">
+                            <div class="mb-3">
+                                <h5 class="fw-bold mb-0"><i class="bi bi-pie-chart-fill text-success me-2"></i>Đơn theo trạng thái</h5>
+                                <small class="text-muted">Mọi đơn đã đặt, kể cả đơn đã hủy</small>
+                            </div>
+                            <div id="bieu-do-don-theo-trang-thai"></div>
+                        </article>
+
+                        <article class="admin-card p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="fw-bold mb-0"><i class="bi bi-award-fill text-warning me-2"></i>Bán chạy nhất</h5>
+                                    <small class="text-muted">Đã bán tính từ đơn hợp lệ</small>
+                                </div>
+                                <button type="button" class="btn btn-link btn-sm text-decoration-none p-0 fw-semibold nut-chuyen-phan-he" data-phan-he="khoa-hoc">Xem tất cả →</button>
+                            </div>
+                            <div id="danh-sach-khoa-hoc-ban-chay"></div>
+                        </article>
+                    </div>
+
+                    <!-- DON HANG GAN DAY -->
+                    <article class="admin-card p-4 mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-0"><i class="bi bi-cart-check-fill text-primary me-2"></i>Đơn hàng gần đây</h5>
+                                <small class="text-muted">5 giao dịch mới nhất trong hệ thống</small>
+                            </div>
+                            <button type="button" class="btn btn-link btn-sm text-decoration-none p-0 fw-semibold nut-chuyen-phan-he" data-phan-he="don-hang">Xem tất cả →</button>
                         </div>
-                        <div id="bieu-do-pheu-xem-den-mua"></div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Mã đơn</th>
+                                        <th>Học viên</th>
+                                        <th>Ngày đặt</th>
+                                        <th>Tổng tiền</th>
+                                        <th>Trạng thái</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bang-don-hang-gan-day"></tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <!-- DANH GIA MOI NHAT (CHUAN UDEMY / COURSERA) -->
+                    <article class="admin-card p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-0"><i class="bi bi-star-fill text-warning me-2"></i>Đánh giá mới nhất từ học viên</h5>
+                                <small class="text-muted">Phản hồi thực tế giúp theo dõi chất lượng giảng dạy</small>
+                            </div>
+                            <button type="button" class="btn btn-link btn-sm text-decoration-none p-0 fw-semibold nut-chuyen-phan-he" data-phan-he="danh-gia">Xem tất cả →</button>
+                        </div>
+                        <div id="danh-sach-danh-gia-gan-day"></div>
                     </article>
                 </section>
 
@@ -296,9 +416,10 @@
                             <div class="col-md-3">
                                 <select id="loc-trang-thai-don-hang-admin" class="form-select form-select-sm">
                                     <option value="ALL">Tất cả trạng thái</option>
-                                    <option value="paid_simulated">Đã thanh toán – Đã kích hoạt</option>
-                                    <option value="cancelled">Đã hủy (Cancelled)</option>
-                                    <option value="refunded">Đã hoàn tiền (Refunded)</option>
+                                    <option value="pending">Chờ xác nhận thanh toán</option>
+                                    <option value="paid">Đã thanh toán – Đã kích hoạt</option>
+                                    <option value="cancelled">Đã hủy</option>
+                                    <option value="refunded">Đã hoàn tiền</option>
                                 </select>
                             </div>
                         </div>
@@ -487,7 +608,7 @@
                 <section id="panel-lien-he" class="admin-panel d-none">
                     <div class="mb-3">
                         <h3 class="fw-bold mb-1">Quản lý Liên hệ khách hàng</h3>
-                        <p class="text-muted small mb-0">Tin nhắn lưu cục bộ trên trình duyệt (EDU_CONTACTS – mô phỏng front-end)</p>
+                        <p class="text-muted small mb-0">Danh sách tin nhắn hỗ trợ được lưu trong hệ thống</p>
                     </div>
 
                     <div class="admin-card p-4">
@@ -776,6 +897,31 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/storage.js"></script>
     <script src="../js/data.js"></script>
+    <!-- MODAL TRA LOI DANH GIA / LIEN HE -->
+    <div class="modal fade" id="hop-thoai-tra-loi-admin" tabindex="-1" aria-labelledby="tieu-de-tra-loi-admin" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="tieu-de-tra-loi-admin">Trả lời phản hồi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <form id="bieu-mau-tra-loi-admin">
+                    <div class="modal-body">
+                        <input type="hidden" id="loai-tra-loi-admin">
+                        <input type="hidden" id="ma-muc-tra-loi-admin">
+                        <div id="thong-tin-goc-tra-loi-admin" class="p-3 bg-light rounded border small mb-3"></div>
+                        <label for="noi-dung-tra-loi-admin" class="form-label fw-semibold small">Nội dung phản hồi của Quản trị viên *</label>
+                        <textarea id="noi-dung-tra-loi-admin" class="form-control" rows="4" placeholder="Nhập nội dung trả lời học viên..." required></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+                        <button type="submit" class="btn btn-primary fw-semibold">Lưu phản hồi</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <script src="../js/auth.js"></script>
     <script src="../js/admin.js"></script>
 </body>

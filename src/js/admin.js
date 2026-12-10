@@ -163,6 +163,48 @@ function capNhatDanhMucTrongFormVaBoLoc() {
 /* =========================================================================
    PHAN HE 1: DASHBOARD TONG QUAN, KPI, BIEU DO SVG DONG
    ========================================================================= */
+var kyDoanhThuDangChon = 'day';
+
+function dinhDangTienNganGon(soTien) {
+    var val = Number(soTien || 0);
+    if (val <= 0) return '0';
+    if (val >= 1000000) {
+        var tr = (val / 1000000).toFixed(1).replace(/\.0$/, '').replace('.', ',');
+        return tr + 'tr';
+    }
+    if (val >= 1000) {
+        return Math.round(val / 1000) + 'k';
+    }
+    return val + 'đ';
+}
+
+function layNgayDonHangHopLe(don) {
+    if (!don) return null;
+    if (don.dateISO && /^\d{4}-\d{2}-\d{2}/.test(String(don.dateISO))) {
+        return new Date(String(don.dateISO).slice(0, 10) + 'T00:00:00');
+    }
+    return new Date();
+}
+
+function veSparklineSVG(mangGiaTri, mau) {
+    if (!Array.isArray(mangGiaTri) || mangGiaTri.length === 0) {
+        return '';
+    }
+    var w = 110;
+    var h = 44;
+    var maxVal = 1;
+    for (var i = 0; i < mangGiaTri.length; i++) {
+        if (mangGiaTri[i] > maxVal) maxVal = mangGiaTri[i];
+    }
+    var diem = [];
+    for (var j = 0; j < mangGiaTri.length; j++) {
+        var x = mangGiaTri.length > 1 ? (j * (w - 8) / (mangGiaTri.length - 1)) + 4 : w / 2;
+        var y = h - 6 - ((mangGiaTri[j] / maxVal) * (h - 12));
+        diem.push(x.toFixed(1) + ',' + y.toFixed(1));
+    }
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" class="w-100 h-100" aria-hidden="true"><polyline fill="none" stroke="' + mau + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="' + diem.join(' ') + '"></polyline></svg>';
+}
+
 function hienThiThongKeVaBieuDoQuanTri() {
     var danhSachKhoaHoc = layTatCaKhoaHoc();
     var danhSachDanhMuc = layTatCaDanhMuc();
@@ -170,26 +212,57 @@ function hienThiThongKeVaBieuDoQuanTri() {
     var danhSachDonHang = layTatCaDonHang();
     var danhSachLienHe = layTatCaLienHe();
 
-    var doanhThuMoPhong = 0;
-    var donDaBan = 0;
+    var homNay = new Date();
+    var moc30Ngay = new Date(homNay.getTime() - 30 * 86400000);
+    var doanhThuTong = 0;
+    var doanhThu30Ngay = 0;
+    var donHoanThanh = 0;
+    var don30Ngay = 0;
+    var donHuy = 0;
+    var donChoTT = 0;
+    var tienChoTT = 0;
+    var chuoi7NgayDT = [0, 0, 0, 0, 0, 0, 0];
+    var chuoi7NgayDon = [0, 0, 0, 0, 0, 0, 0];
+
     for (var i = 0; i < danhSachDonHang.length; i++) {
         var don = danhSachDonHang[i];
-        if (kiemTraTrangThaiDonHopLe(don)) {
-            donDaBan = donDaBan + 1;
-            doanhThuMoPhong = doanhThuMoPhong + Number(don.totalAmount || 0);
+        var ngayDon = layNgayDonHangHopLe(don);
+        var trong30Ngay = ngayDon && ngayDon >= moc30Ngay;
+        var tien = Number(don.totalAmount || 0);
+        var tt = String(don.orderStatus || '').toLowerCase();
+
+        if (trong30Ngay) don30Ngay += 1;
+        if (tt === 'pending') {
+            donChoTT += 1;
+            tienChoTT += tien;
+        } else if (tt === 'cancelled' || tt === 'refunded') {
+            donHuy += 1;
+        } else if (kiemTraTrangThaiDonHopLe(don)) {
+            donHoanThanh += 1;
+            doanhThuTong += tien;
+            if (trong30Ngay) doanhThu30Ngay += tien;
+        }
+
+        if (ngayDon) {
+            var lechNgay = Math.floor((homNay.getTime() - ngayDon.getTime()) / 86400000);
+            if (lechNgay >= 0 && lechNgay < 7) {
+                var idx = 6 - lechNgay;
+                chuoi7NgayDon[idx] += 1;
+                if (kiemTraTrangThaiDonHopLe(don)) chuoi7NgayDT[idx] += tien;
+            }
         }
     }
 
     var khoaDangMo = 0;
     var khoaTamAn = 0;
     for (var c = 0; c < danhSachKhoaHoc.length; c++) {
-        if (kiemTraKhoaHocDangMo(danhSachKhoaHoc[c])) khoaDangMo = khoaDangMo + 1;
-        else khoaTamAn = khoaTamAn + 1;
+        if (kiemTraKhoaHocDangMo(danhSachKhoaHoc[c])) khoaDangMo += 1;
+        else khoaTamAn += 1;
     }
 
     var dmHienThi = 0;
     for (var d = 0; d < danhSachDanhMuc.length; d++) {
-        if (danhSachDanhMuc[d] && danhSachDanhMuc[d].status !== 'hidden') dmHienThi = dmHienThi + 1;
+        if (danhSachDanhMuc[d] && danhSachDanhMuc[d].status !== 'hidden') dmHienThi += 1;
     }
 
     var tongHocVien = 0;
@@ -197,28 +270,527 @@ function hienThiThongKeVaBieuDoQuanTri() {
     var hvBiKhoa = 0;
     for (var u = 0; u < danhSachNguoiDung.length; u++) {
         if (danhSachNguoiDung[u] && danhSachNguoiDung[u].role !== 'admin') {
-            tongHocVien = tongHocVien + 1;
-            if (kiemTraTaiKhoanBiKhoa(danhSachNguoiDung[u])) hvBiKhoa = hvBiKhoa + 1;
-            else hvHoatDong = hvHoatDong + 1;
+            tongHocVien += 1;
+            if (kiemTraTaiKhoanBiKhoa(danhSachNguoiDung[u])) hvBiKhoa += 1;
+            else hvHoatDong += 1;
+        }
+    }
+
+    var ganText = function(id, val) { var o = document.getElementById(id); if (o) o.textContent = val; };
+    ganText('thong-ke-doanh-thu-30ngay', dinhDangTienVND(doanhThu30Ngay));
+    ganText('thong-ke-doanh-thu-tong', dinhDangTienVND(doanhThuTong));
+    ganText('thong-ke-don-hoan-thanh', 'Từ ' + donHoanThanh + ' đơn hoàn thành');
+    ganText('thong-ke-tong-don-hang', String(don30Ngay));
+    ganText('thong-ke-don-hang-phu', 'Tổng từ trước tới nay: ' + danhSachDonHang.length);
+    ganText('thong-ke-don-huy', donHuy + ' đơn đã hủy');
+    ganText('thong-ke-don-cho-thanh-toan', String(donChoTT));
+    ganText('thong-ke-tien-cho-thanh-toan', dinhDangTienVND(tienChoTT) + ' chuyển khoản chưa nhận');
+    ganText('thong-ke-tong-khoa-hoc', String(danhSachKhoaHoc.length));
+    ganText('thong-ke-khoa-hoc-phu', khoaDangMo + ' mở bán · ' + khoaTamAn + ' ẩn/nháp');
+    ganText('thong-ke-tong-danh-muc', String(danhSachDanhMuc.length));
+    ganText('thong-ke-danh-muc-phu', dmHienThi + ' đang hiển thị');
+    ganText('thong-ke-tong-nguoi-dung', String(tongHocVien));
+    ganText('thong-ke-nguoi-dung-phu', hvHoatDong + ' hoạt động · ' + hvBiKhoa + ' bị khóa');
+
+    var spDT = document.getElementById('sparkline-doanh-thu');
+    if (spDT) spDT.innerHTML = veSparklineSVG(chuoi7NgayDT, '#329DD2');
+    var spDon = document.getElementById('sparkline-don-hang');
+    if (spDon) spDon.innerHTML = veSparklineSVG(chuoi7NgayDon, '#198754');
+
+    hienThiDoanhThuTheoKy(danhSachDonHang, kyDoanhThuDangChon);
+    hienThiDonTheoTrangThaiSVG(danhSachDonHang);
+    hienThiKhoaHocBanChayNhat(danhSachKhoaHoc, danhSachDonHang);
+    hienThiKhoaHocTamAn(danhSachKhoaHoc);
+    hienThiKhoaHocCanKichCau(danhSachKhoaHoc);
+    hienThiDonHangGanDay(danhSachDonHang);
+    hienThiDanhGiaGanDay();
+    capNhatThongBaoVaHuyHieuAdmin(danhSachLienHe);
+}
+
+function veBieuDoDoanhThuSVG(nhan, giaTriHienTai) {
+    var W = 960;
+    var H = 260;
+    var L = 58;
+    var R = 20;
+    var T = 28;
+    var B = 34;
+
+    var tichLuy = [];
+    var congDon = 0;
+    var i;
+    for (i = 0; i < giaTriHienTai.length; i++) {
+        congDon += Number(giaTriHienTai[i] || 0);
+        tichLuy.push(congDon);
+    }
+
+    var maxVal = Math.max(100000, congDon);
+    var dinhTruc = Math.ceil((maxVal * 1.15) / 100000) * 100000;
+    if (dinhTruc <= 0) dinhTruc = 500000;
+
+    var plotW = W - L - R;
+    var plotH = H - T - B;
+    var gw = plotW / nhan.length;
+
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="admin-svg-chart admin-chart-t" role="img" aria-label="Biểu đồ vùng doanh thu tích lũy">';
+    svg += '<defs><linearGradient id="eduAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#329DD2" stop-opacity="0.28"></stop><stop offset="100%" stop-color="#329DD2" stop-opacity="0.02"></stop></linearGradient></defs>';
+
+    for (var g = 0; g <= 3; g++) {
+        var yGrid = T + plotH * (1 - g / 3);
+        var valGrid = Math.round((dinhTruc * g) / 3);
+        svg += '<line class="admin-chart-gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + yGrid.toFixed(1) + '" y2="' + yGrid.toFixed(1) + '"></line>';
+        svg += '<text x="' + (L - 8) + '" y="' + (yGrid + 4).toFixed(1) + '" text-anchor="end">' + dinhDangTienNganGon(valGrid) + '</text>';
+    }
+
+    var diem = [];
+    for (var p = 0; p < tichLuy.length; p++) {
+        var px = L + gw * p + gw / 2;
+        var py = T + plotH - (plotH * tichLuy[p] / dinhTruc);
+        diem.push(px.toFixed(1) + ',' + py.toFixed(1));
+    }
+    if (diem.length > 1) {
+        var xDau = (L + gw / 2).toFixed(1);
+        var xCuoi = (L + gw * (diem.length - 1) + gw / 2).toFixed(1);
+        var yDay = (T + plotH).toFixed(1);
+        svg += '<polygon fill="url(#eduAreaGrad)" points="' + xDau + ',' + yDay + ' ' + diem.join(' ') + ' ' + xCuoi + ',' + yDay + '"></polygon>';
+        svg += '<polyline fill="none" stroke="#329DD2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="' + diem.join(' ') + '"></polyline>';
+    }
+
+    var buocNhan = nhan.length > 14 ? 2 : 1;
+    for (var k = 0; k < nhan.length; k++) {
+        var dtNgay = Number(giaTriHienTai[k] || 0);
+        var dtTichLuy = tichLuy[k];
+        var cx = L + gw * k + gw / 2;
+        var cy = T + plotH - (plotH * dtTichLuy / dinhTruc);
+        var laCotCuoi = k === nhan.length - 1;
+
+        svg += '<g class="admin-svg-bar">';
+        if (dtNgay > 0) {
+            svg += '  <circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.5" fill="#FFFFFF" stroke="#1D6E99" stroke-width="2.5"></circle>';
+            svg += '  <text x="' + cx.toFixed(1) + '" y="' + (cy - 10).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">+' + dinhDangTienNganGon(dtNgay) + '</text>';
+        } else if (laCotCuoi && dtTichLuy > 0) {
+            svg += '  <circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4" fill="#329DD2"></circle>';
+            svg += '  <text x="' + (cx - 4).toFixed(1) + '" y="' + (cy - 10).toFixed(1) + '" text-anchor="end" font-size="10" font-weight="700" fill="#1D6E99">' + dinhDangTienNganGon(dtTichLuy) + '</text>';
+        }
+        if (buocNhan === 1 || (k % buocNhan === 0 && k < nhan.length - 2) || laCotCuoi) {
+            svg += '  <text x="' + cx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10">' + maHoaHTML(nhan[k]) + '</text>';
+        }
+        svg += '  <rect class="vung-re-chuot-dt" x="' + (L + gw * k).toFixed(1) + '" y="' + T + '" width="' + gw.toFixed(1) + '" height="' + plotH + '" fill="transparent" data-idx="' + k + '" data-cx="' + cx.toFixed(1) + '" data-cy="' + cy.toFixed(1) + '"></rect>';
+        svg += '</g>';
+    }
+
+    svg += '<line id="duong-dong-doanh-thu" x1="0" x2="0" y1="' + T + '" y2="' + (T + plotH) + '" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3" visibility="hidden" pointer-events="none"></line>';
+    svg += '<circle id="diem-chon-doanh-thu" cx="0" cy="0" r="6" fill="#329DD2" stroke="#FFFFFF" stroke-width="2.5" visibility="hidden" pointer-events="none"></circle>';
+    svg += '<g id="tooltip-doanh-thu" visibility="hidden" pointer-events="none">';
+    svg += '  <rect x="0" y="0" width="210" height="64" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>';
+    svg += '  <text id="tt-dt-ngay" x="12" y="20" font-size="11" font-weight="700"></text>';
+    svg += '  <text id="tt-dt-phatsinh" x="12" y="38" font-size="11" font-weight="700"></text>';
+    svg += '  <text id="tt-dt-tichluy" x="12" y="54" font-size="10"></text>';
+    svg += '</g>';
+    svg += '</svg>';
+    return svg;
+}
+
+function ganTuongTacBieuDoDoanhThu(khung, nhanDayDu, giaTri, soDonTheoCot) {
+    var tichLuy = [];
+    var tong = 0;
+    for (var i = 0; i < giaTri.length; i++) {
+        tong += Number(giaTri[i] || 0);
+        tichLuy.push(tong);
+    }
+    var duongDong = document.getElementById('duong-dong-doanh-thu');
+    var diemChon = document.getElementById('diem-chon-doanh-thu');
+    var tooltip = document.getElementById('tooltip-doanh-thu');
+    var ttNgay = document.getElementById('tt-dt-ngay');
+    var ttPhatSinh = document.getElementById('tt-dt-phatsinh');
+    var ttTichLuy = document.getElementById('tt-dt-tichluy');
+    if (!tooltip || !duongDong || !diemChon) return;
+
+    var cacVung = khung.querySelectorAll('.vung-re-chuot-dt');
+    for (var j = 0; j < cacVung.length; j++) {
+        cacVung[j].addEventListener('mouseenter', function() {
+            var idx = Number(this.getAttribute('data-idx'));
+            var cx = Number(this.getAttribute('data-cx'));
+            var cy = Number(this.getAttribute('data-cy'));
+            duongDong.setAttribute('x1', cx);
+            duongDong.setAttribute('x2', cx);
+            duongDong.setAttribute('visibility', 'visible');
+            diemChon.setAttribute('cx', cx);
+            diemChon.setAttribute('cy', cy);
+            diemChon.setAttribute('visibility', 'visible');
+
+            if (ttNgay) ttNgay.textContent = (nhanDayDu[idx] || '') + ' (' + (soDonTheoCot[idx] || 0) + ' đơn)';
+            if (ttPhatSinh) ttPhatSinh.textContent = 'Doanh thu: ' + dinhDangTienVND(giaTri[idx] || 0);
+            if (ttTichLuy) ttTichLuy.textContent = 'Tích lũy: ' + dinhDangTienVND(tichLuy[idx] || 0);
+
+            var tx = cx + 12;
+            if (tx + 200 > 950) tx = cx - 208;
+            var ty = Math.max(8, Math.min(185, cy - 32));
+            tooltip.setAttribute('transform', 'translate(' + tx.toFixed(1) + ',' + ty.toFixed(1) + ')');
+            tooltip.setAttribute('visibility', 'visible');
+        });
+    }
+
+    var svgEl = khung.querySelector('svg');
+    if (svgEl) {
+        svgEl.addEventListener('mouseleave', function() {
+            duongDong.setAttribute('visibility', 'hidden');
+            diemChon.setAttribute('visibility', 'hidden');
+            tooltip.setAttribute('visibility', 'hidden');
+        });
+    }
+}
+
+function hienThiDoanhThuTheoKy(danhSachDonHang, ky) {
+    var khung = document.getElementById('bieu-do-doanh-thu-chi-tiet');
+    if (!khung) return;
+
+    var homNay = new Date();
+    var nhan = [];
+    var nhanDayDu = [];
+    var giaTri = [];
+    var giaTriKyTruoc = [];
+    var soDonTheoCot = [];
+    var i;
+
+    if (ky === 'week') {
+        for (i = 7; i >= 0; i--) {
+            nhan.push('Tuần -' + i);
+            nhanDayDu.push('Tuần -' + i);
+            giaTri.push(0); giaTriKyTruoc.push(0); soDonTheoCot.push(0);
+        }
+    } else if (ky === 'quarter') {
+        var namHT = homNay.getFullYear();
+        for (i = 1; i <= 4; i++) {
+            nhan.push('Q' + i + '/' + namHT);
+            nhanDayDu.push('Quý ' + i + '/' + namHT);
+            giaTri.push(0); giaTriKyTruoc.push(0); soDonTheoCot.push(0);
+        }
+    } else if (ky === 'year') {
+        var namCuoi = homNay.getFullYear();
+        for (i = 3; i >= 0; i--) {
+            nhan.push(String(namCuoi - i));
+            nhanDayDu.push('Năm ' + (namCuoi - i));
+            giaTri.push(0); giaTriKyTruoc.push(0); soDonTheoCot.push(0);
+        }
+    } else {
+        for (i = 29; i >= 0; i--) {
+            var d = new Date(homNay.getTime() - i * 86400000);
+            var dd = d.getDate() < 10 ? '0' + d.getDate() : d.getDate();
+            var mm = (d.getMonth() + 1) < 10 ? '0' + (d.getMonth() + 1) : (d.getMonth() + 1);
+            nhan.push(dd + '/' + mm);
+            nhanDayDu.push(dd + '/' + mm + '/' + d.getFullYear());
+            giaTri.push(0); giaTriKyTruoc.push(0); soDonTheoCot.push(0);
+        }
+    }
+
+    var tongDT = 0;
+    var tongKyTruoc = 0;
+    var tongDon = 0;
+
+    for (var j = 0; j < danhSachDonHang.length; j++) {
+        var don = danhSachDonHang[j];
+        if (!kiemTraTrangThaiDonHopLe(don)) continue;
+        var ngay = layNgayDonHangHopLe(don);
+        var tien = Number(don.totalAmount || 0);
+        var idx = -1;
+        var idxTruoc = -1;
+
+        if (ky === 'week') {
+            var tuanLech = Math.floor((homNay.getTime() - ngay.getTime()) / (7 * 86400000));
+            if (tuanLech >= 0 && tuanLech < 8) idx = 7 - tuanLech;
+            else if (tuanLech >= 8 && tuanLech < 16) idxTruoc = 15 - tuanLech;
+        } else if (ky === 'quarter') {
+            if (ngay.getFullYear() === homNay.getFullYear()) idx = Math.floor(ngay.getMonth() / 3);
+            else if (ngay.getFullYear() === homNay.getFullYear() - 1) idxTruoc = Math.floor(ngay.getMonth() / 3);
+        } else if (ky === 'year') {
+            var namLech = homNay.getFullYear() - ngay.getFullYear();
+            if (namLech >= 0 && namLech < 4) idx = 3 - namLech;
+            else if (namLech >= 4 && namLech < 8) idxTruoc = 7 - namLech;
+        } else {
+            var ngayLech = Math.floor((homNay.getTime() - ngay.getTime()) / 86400000);
+            if (ngayLech >= 0 && ngayLech < 30) idx = 29 - ngayLech;
+            else if (ngayLech >= 30 && ngayLech < 60) idxTruoc = 59 - ngayLech;
+        }
+
+        if (idx >= 0 && idx < giaTri.length) {
+            giaTri[idx] += tien;
+            soDonTheoCot[idx] += 1;
+            tongDT += tien;
+            tongDon += 1;
+        } else if (idxTruoc >= 0 && idxTruoc < giaTriKyTruoc.length) {
+            giaTriKyTruoc[idxTruoc] += tien;
+            tongKyTruoc += tien;
+        }
+    }
+
+    var caoNhat = 0;
+    var nhanCaoNhat = '';
+    for (var k = 0; k < giaTri.length; k++) {
+        if (giaTri[k] > caoNhat) {
+            caoNhat = giaTri[k];
+            nhanCaoNhat = nhanDayDu[k];
         }
     }
 
     var el;
-    el = document.getElementById('thong-ke-tong-khoa-hoc'); if (el) el.textContent = String(danhSachKhoaHoc.length);
-    el = document.getElementById('thong-ke-khoa-hoc-phu'); if (el) el.textContent = khoaDangMo + ' mở bán · ' + khoaTamAn + ' ẩn/nháp';
-    el = document.getElementById('thong-ke-tong-danh-muc'); if (el) el.textContent = String(danhSachDanhMuc.length);
-    el = document.getElementById('thong-ke-danh-muc-phu'); if (el) el.textContent = dmHienThi + ' đang hiển thị';
-    el = document.getElementById('thong-ke-tong-nguoi-dung'); if (el) el.textContent = String(tongHocVien);
-    el = document.getElementById('thong-ke-nguoi-dung-phu'); if (el) el.textContent = hvHoatDong + ' hoạt động · ' + hvBiKhoa + ' bị khóa';
-    el = document.getElementById('thong-ke-tong-don-hang'); if (el) el.textContent = String(donDaBan);
-    el = document.getElementById('thong-ke-don-hang-phu'); if (el) el.textContent = dinhDangTienVND(doanhThuMoPhong);
+    el = document.getElementById('dt-tong-ky'); if (el) el.textContent = dinhDangTienVND(tongDT);
+    el = document.getElementById('dt-so-don-ky'); if (el) el.textContent = String(tongDon);
+    el = document.getElementById('dt-trung-binh-ky'); if (el) el.textContent = dinhDangTienVND(tongDon > 0 ? Math.round(tongDT / tongDon) : 0);
+    el = document.getElementById('dt-cao-nhat-ky'); if (el) el.textContent = dinhDangTienVND(caoNhat);
+    el = document.getElementById('dt-ngay-cao-nhat'); if (el) el.textContent = caoNhat > 0 ? nhanCaoNhat : 'Chưa có đơn';
 
-    hienThiBieuDoTop10LuotXemSVG(danhSachKhoaHoc);
-    hienThiBieuDoTop5HocVienMuaSVG(danhSachDonHang);
-    hienThiBieuDoTopDanhMucLuotXemSVG(danhSachKhoaHoc);
-    hienThiBieuDoKhoaHocTheoDanhMucSVG(danhSachKhoaHoc);
-    hienThiPheuXemDenMuaThangNay(danhSachDonHang);
-    capNhatThongBaoVaHuyHieuAdmin(danhSachLienHe);
+    var elTT = document.getElementById('dt-tang-truong-ky');
+    if (elTT) {
+        if (tongKyTruoc > 0) {
+            var pt = Math.round(((tongDT - tongKyTruoc) / tongKyTruoc) * 100);
+            elTT.textContent = (pt >= 0 ? '↑ Tăng ' : '↓ Giảm ') + Math.abs(pt) + '% so với kỳ trước';
+            elTT.className = pt >= 0 ? 'd-block text-success fw-semibold' : 'd-block text-danger fw-semibold';
+        } else {
+            elTT.textContent = tongDT > 0 ? 'Kỳ đầu tiên ghi nhận doanh thu' : 'Chưa có dữ liệu kỳ trước';
+            elTT.className = 'd-block text-muted';
+        }
+    }
+
+    var nhanKhoang = document.getElementById('dt-nhan-khoang-ky');
+    if (nhanKhoang) {
+        var tenKhoang = ky === 'week' ? '8 tuần gần nhất' : (ky === 'quarter' ? '4 quý trong năm' : (ky === 'year' ? '4 năm gần nhất' : '30 ngày gần nhất'));
+        nhanKhoang.innerHTML = '<i class="bi bi-graph-up-arrow text-primary me-1"></i>' + tenKhoang + ' (Doanh thu tích lũy)';
+    }
+
+    khung.innerHTML = veBieuDoDoanhThuSVG(nhan, giaTri);
+    ganTuongTacBieuDoDoanhThu(khung, nhanDayDu, giaTri, soDonTheoCot);
+
+    var khungBang = document.getElementById('khung-bang-doanh-thu');
+    if (khungBang) {
+        var htmlBang = '<table class="table table-sm table-bordered mb-0"><thead class="table-light"><tr><th>Thời gian</th><th>Số đơn</th><th>Doanh thu kỳ này</th><th>Kỳ trước</th></tr></thead><tbody>';
+        for (var b = giaTri.length - 1; b >= 0; b--) {
+            if (giaTri[b] === 0 && giaTriKyTruoc[b] === 0) continue;
+            htmlBang += '<tr><td>' + maHoaHTML(nhanDayDu[b]) + '</td><td>' + soDonTheoCot[b] + '</td><td class="fw-bold text-primary">' + dinhDangTienVND(giaTri[b]) + '</td><td class="text-muted">' + dinhDangTienVND(giaTriKyTruoc[b]) + '</td></tr>';
+        }
+        htmlBang += '</tbody></table>';
+        khungBang.innerHTML = htmlBang;
+    }
+}
+
+function hienThiDonTheoTrangThaiSVG(danhSachDonHang) {
+    var khung = document.getElementById('bieu-do-don-theo-trang-thai');
+    if (!khung) return;
+
+    var hoanThanh = 0;
+    var daHuy = 0;
+    var hocTrucTiep = 0;
+    var guiDiaChiKhac = 0;
+    for (var i = 0; i < danhSachDonHang.length; i++) {
+        var tt = String(danhSachDonHang[i].orderStatus || '').toLowerCase();
+        if (tt === 'cancelled' || tt === 'refunded') daHuy += 1;
+        else hoanThanh += 1;
+
+        if (danhSachDonHang[i].recipientType === 'other') guiDiaChiKhac += 1;
+        else hocTrucTiep += 1;
+    }
+    var tong = danhSachDonHang.length;
+    if (tong === 0) {
+        khung.innerHTML = '<div class="text-muted small py-4 text-center">Chưa có đơn hàng nào để thống kê trạng thái.</div>';
+        return;
+    }
+
+    var muc = [
+        { ten: 'Hoàn thành', sl: hoanThanh, mau: '#16A34A', lopCham: 'text-success' },
+        { ten: 'Đã hủy', sl: daHuy, mau: '#DC2626', lopCham: 'text-danger' }
+    ];
+    var chuVi = 2 * Math.PI * 52;
+    var offset = 0;
+    var vongSVG = '';
+    var chuThich = '';
+
+    for (var j = 0; j < muc.length; j++) {
+        var pt = Math.round((muc[j].sl / tong) * 100);
+        var doDai = (muc[j].sl / tong) * chuVi;
+        if (muc[j].sl > 0) {
+            vongSVG += '<circle cx="70" cy="70" r="52" fill="none" stroke="' + muc[j].mau + '" stroke-width="18" stroke-dasharray="' + doDai.toFixed(1) + ' ' + chuVi.toFixed(1) + '" stroke-dashoffset="-' + offset.toFixed(1) + '" transform="rotate(-90 70 70)"></circle>';
+            offset += doDai;
+        }
+        chuThich += '<div class="d-flex justify-content-between align-items-center small py-1 border-bottom"><div><i class="bi bi-circle-fill ' + muc[j].lopCham + ' me-2"></i>' + maHoaHTML(muc[j].ten) + '</div><div><strong>' + muc[j].sl + '</strong> <small class="text-muted">(' + pt + '%)</small></div></div>';
+    }
+
+    var ptTrucTiep = Math.round((hocTrucTiep / tong) * 100);
+    var ptDiaChiKhac = 100 - ptTrucTiep;
+    chuThich += '<div class="small fw-semibold text-secondary mt-3 mb-1">Hình thức nhận khóa học / tài liệu</div>';
+    chuThich += '<div class="d-flex justify-content-between align-items-center small py-1 border-bottom"><div><i class="bi bi-laptop text-primary me-2"></i>Học trực tiếp</div><div><strong>' + hocTrucTiep + '</strong> <small class="text-muted">(' + ptTrucTiep + '%)</small></div></div>';
+    chuThich += '<div class="d-flex justify-content-between align-items-center small py-1"><div><i class="bi bi-truck text-info me-2"></i>Gửi địa chỉ khác</div><div><strong>' + guiDiaChiKhac + '</strong> <small class="text-muted">(' + ptDiaChiKhac + '%)</small></div></div>';
+
+    khung.innerHTML = '<div class="d-flex flex-wrap align-items-center gap-4">' +
+        '<svg viewBox="0 0 140 140" class="admin-donut-svg" width="140" height="140" role="img" aria-label="Biểu đồ đơn theo trạng thái">' +
+        '  <circle cx="70" cy="70" r="52" fill="none" stroke="#E2E8F0" stroke-width="18"></circle>' + vongSVG +
+        '  <text x="70" y="68" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">' + tong + '</text>' +
+        '  <text x="70" y="86" text-anchor="middle" font-size="11" fill="#64748B">tổng đơn</text>' +
+        '</svg>' +
+        '<div class="flex-grow-1">' + chuThich + '</div></div>';
+}
+
+function hienThiKhoaHocBanChayNhat(danhSachKhoaHoc, danhSachDonHang) {
+    var khung = document.getElementById('danh-sach-khoa-hoc-ban-chay');
+    if (!khung) return;
+
+    var banSao = danhSachKhoaHoc.slice().sort(function(a, b) {
+        return Number(b.purchases || 0) - Number(a.purchases || 0);
+    }).slice(0, 5);
+
+    var coLuotBan = [];
+    for (var i = 0; i < banSao.length; i++) {
+        if (Number(banSao[i].purchases || 0) > 0) coLuotBan.push(banSao[i]);
+    }
+    if (coLuotBan.length === 0) {
+        khung.innerHTML = '<div class="text-muted small py-4 text-center">Chưa có khóa học nào được mua để xếp hạng bán chạy.</div>';
+        return;
+    }
+
+    var maxMua = Math.max(1, Number(coLuotBan[0].purchases || 1));
+    var html = '<div class="admin-course-rank-list">';
+    for (var j = 0; j < coLuotBan.length; j++) {
+        var kh = coLuotBan[j];
+        var sl = Number(kh.purchases || 0);
+        var pt = Math.round((sl / maxMua) * 100);
+        var dtUocTinh = sl * Number(kh.salePrice || 0);
+        var anh = maHoaHTML(kiemTraDuongDanAnToan(kh.image, ''));
+        html += '<div class="admin-course-rank-item">' +
+            '<div class="admin-course-rank-num">' + (j + 1) + '</div>' +
+            '<img src="' + anh + '" alt="' + maHoaHTML(kh.title) + '" class="admin-course-rank-thumb">' +
+            '<div class="flex-grow-1 min-w-0">' +
+            '  <div class="fw-semibold small text-truncate">' + maHoaHTML(kh.title) + '</div>' +
+            '  <progress class="w-100" max="100" value="' + pt + '"></progress>' +
+            '</div>' +
+            '<div class="text-end text-nowrap"><div class="fw-bold small">' + sl + ' đã bán</div><small class="text-muted">' + dinhDangTienVND(dtUocTinh) + '</small></div>' +
+            '</div>';
+    }
+    html += '</div>';
+    khung.innerHTML = html;
+}
+
+function hienThiKhoaHocTamAn(danhSachKhoaHoc) {
+    var danhSachAn = [];
+    for (var i = 0; i < danhSachKhoaHoc.length; i++) {
+        if (!kiemTraKhoaHocDangMo(danhSachKhoaHoc[i])) {
+            danhSachAn.push(danhSachKhoaHoc[i]);
+        }
+    }
+    var badge = document.getElementById('badge-khoa-hoc-tam-an');
+    if (badge) badge.textContent = danhSachAn.length + ' ẩn';
+
+    var khung = document.getElementById('danh-sach-khoa-hoc-tam-an');
+    if (!khung) return;
+    if (danhSachAn.length === 0) {
+        khung.innerHTML = '<div class="text-success small fw-semibold py-2"><i class="bi bi-check-circle-fill me-1"></i>Tất cả ' + danhSachKhoaHoc.length + ' khóa học hiện đang mở bán công khai.</div>';
+        return;
+    }
+
+    var top5 = danhSachAn.slice(0, 5);
+    var html = '<div class="admin-course-rank-list">';
+    for (var j = 0; j < top5.length; j++) {
+        var kh = top5[j];
+        var anh = maHoaHTML(kiemTraDuongDanAnToan(kh.image, ''));
+        html += '<div class="admin-course-rank-item">' +
+            '<img src="' + anh + '" alt="' + maHoaHTML(kh.title) + '" class="admin-course-rank-thumb">' +
+            '<div class="flex-grow-1 min-w-0">' +
+            '  <div class="fw-semibold small text-truncate">' + maHoaHTML(kh.title) + '</div>' +
+            '  <small class="text-muted">' + maHoaHTML(kh.category || '') + ' · ' + dinhDangTienVND(kh.salePrice || 0) + '</small>' +
+            '</div>' +
+            '<strong class="badge bg-secondary-subtle text-secondary">Đang ẩn</strong>' +
+            '</div>';
+    }
+    html += '</div>';
+    khung.innerHTML = html;
+}
+
+function hienThiKhoaHocCanKichCau(danhSachKhoaHoc) {
+    var chuaMua = [];
+    for (var i = 0; i < danhSachKhoaHoc.length; i++) {
+        var kh = danhSachKhoaHoc[i];
+        if (kiemTraKhoaHocDangMo(kh) && Number(kh.purchases || 0) === 0) {
+            chuaMua.push(kh);
+        }
+    }
+
+    var khung = document.getElementById('danh-sach-khoa-hoc-can-kich-cau');
+    if (!khung) return;
+    if (chuaMua.length === 0) {
+        khung.innerHTML = '<div class="text-success small fw-semibold py-2"><i class="bi bi-check-circle-fill me-1"></i>Tuyệt vời! Tất cả khóa học đang mở đều đã có lượt mua.</div>';
+        return;
+    }
+
+    var top5 = chuaMua.slice(0, 5);
+    var html = '<div class="admin-course-rank-list">';
+    for (var j = 0; j < top5.length; j++) {
+        var item = top5[j];
+        var anh = maHoaHTML(kiemTraDuongDanAnToan(item.image, ''));
+        html += '<div class="admin-course-rank-item">' +
+            '<div class="admin-course-rank-num">' + (j + 1) + '</div>' +
+            '<img src="' + anh + '" alt="' + maHoaHTML(item.title) + '" class="admin-course-rank-thumb">' +
+            '<div class="flex-grow-1 min-w-0">' +
+            '  <div class="fw-semibold small text-truncate">' + maHoaHTML(item.title) + '</div>' +
+            '  <small class="text-muted">' + maHoaHTML(item.category || '') + ' · ' + Number(item.views || 0) + ' lượt xem</small>' +
+            '</div>' +
+            '<div class="text-end text-nowrap"><strong class="badge bg-warning-subtle text-warning-emphasis">0 lượt mua</strong><div class="small text-muted">' + dinhDangTienVND(item.salePrice || 0) + '</div></div>' +
+            '</div>';
+    }
+    html += '</div>';
+    khung.innerHTML = html;
+}
+
+function hienThiDonHangGanDay(danhSachDonHang) {
+    var tbody = document.getElementById('bang-don-hang-gan-day');
+    if (!tbody) return;
+
+    if (!Array.isArray(danhSachDonHang) || danhSachDonHang.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">Chưa có đơn hàng nào trong hệ thống.</td></tr>';
+        return;
+    }
+
+    var top5 = danhSachDonHang.slice(0, 5);
+    var html = '';
+    for (var i = 0; i < top5.length; i++) {
+        var don = top5[i];
+        var tt = String(don.orderStatus || '').toLowerCase();
+        var badge = tt === 'pending'
+            ? '<div class="badge bg-warning-subtle text-warning-emphasis">Chờ xác nhận</div>'
+            : ((tt === 'cancelled' || tt === 'refunded') ? '<div class="badge bg-danger-subtle text-danger">Đã hủy</div>' : '<div class="badge bg-success-subtle text-success">Hoàn thành</div>');
+        html += '<tr>' +
+            '<td class="fw-bold text-primary">' + maHoaHTML(don.orderId) + '</td>' +
+            '<td>' + maHoaHTML(don.customerName || don.customerEmail || '') + '</td>' +
+            '<td class="small text-muted">' + maHoaHTML(don.createdAt || don.dateISO || '') + '</td>' +
+            '<td class="fw-bold">' + dinhDangTienVND(don.totalAmount || 0) + '</td>' +
+            '<td>' + badge + ' <button type="button" class="btn btn-outline-primary btn-sm ms-1 nut-xem-chi-tiet-don-gan-day" data-ma-don-hang="' + maHoaHTML(don.orderId) + '">Xem</button></td>' +
+            '</tr>';
+    }
+    tbody.innerHTML = html;
+}
+
+function hienThiDanhGiaGanDay() {
+    var khung = document.getElementById('danh-sach-danh-gia-gan-day');
+    if (!khung) return;
+
+    var tatCaDanhGia = typeof layTatCaDanhGia === 'function' ? layTatCaDanhGia() : [];
+    if (!Array.isArray(tatCaDanhGia) || tatCaDanhGia.length === 0) {
+        khung.innerHTML = '<div class="text-muted small py-2">Chưa có đánh giá nào từ học viên.</div>';
+        return;
+    }
+
+    var top5 = tatCaDanhGia.slice(0, 5);
+    var html = '<div class="admin-course-rank-list">';
+    for (var i = 0; i < top5.length; i++) {
+        var dg = top5[i];
+        var sao = Math.max(1, Math.min(5, Number(dg.stars || 5)));
+        html += '<div class="admin-course-rank-item">' +
+            '<div class="badge bg-warning-subtle text-warning-emphasis fw-bold">' + sao + ' ★</div>' +
+            '<div class="flex-grow-1 min-w-0">' +
+            '  <div class="fw-semibold small text-truncate">' + maHoaHTML(dg.userName || 'Học viên') + ' · <small class="text-primary">' + maHoaHTML(dg.courseId || '') + '</small></div>' +
+            '  <div class="small text-muted text-truncate">' + maHoaHTML(dg.comment || '') + '</div>' +
+            '</div>' +
+            '<small class="text-muted text-nowrap">' + maHoaHTML(dg.createdAt || '') + '</small>' +
+            '</div>';
+    }
+    html += '</div>';
+    khung.innerHTML = html;
 }
 
 function veBieuDoCotDungSVG(nhanCot, giaTriCot, mauCot, nhanAria) {
@@ -462,23 +1034,30 @@ function taoHangDonHangQuanTri(don) {
     var hopLe = kiemTraTrangThaiDonHopLe(don);
     var ma = maHoaHTML(don.orderId || '');
     var danhSachMon = Array.isArray(don.items) ? don.items : [];
-    var tenMon = '';
+    var danhSachMonHTML = '<ul class="mb-1 ps-3">';
     for (var i = 0; i < danhSachMon.length; i++) {
-        if (i > 0) { tenMon += ', '; }
-        tenMon += String(danhSachMon[i].title || danhSachMon[i].id || '') + ' (x' + Number(danhSachMon[i].quantity || 1) + ')';
+        var tenKhoaHoc = String(danhSachMon[i].title || danhSachMon[i].id || '') + ' (x' + Number(danhSachMon[i].quantity || 1) + ')';
+        danhSachMonHTML += '<li>' + maHoaHTML(tenKhoaHoc) + '</li>';
     }
+    danhSachMonHTML += '</ul>';
     var trangThaiDon = String(don.orderStatus || (hopLe ? 'paid' : 'cancelled')).toLowerCase();
     var badge = '';
     if (hopLe) { badge = '<div class="badge bg-success-subtle text-success">Đã thanh toán</div>'; }
+    else if (trangThaiDon === 'pending') { badge = '<div class="badge bg-warning-subtle text-warning border border-warning-subtle">Chờ xác nhận</div>'; }
     else if (trangThaiDon === 'refunded') { badge = '<div class="badge bg-secondary-subtle text-secondary">Đã hoàn tiền</div>'; }
     else { badge = '<div class="badge bg-danger-subtle text-danger">Đã hủy</div>'; }
-    var nhanNut = hopLe ? 'Hủy đơn' : 'Kích hoạt lại';
-    var lopNut = hopLe ? 'btn-outline-danger' : 'btn-outline-success';
+    var nutTrangThaiHTML = hopLe ? '' : '<button type="button" class="btn btn-outline-success btn-sm nut-doi-trang-thai-don-hang" data-ma-don-hang="' + ma + '">Kích hoạt lại</button>';
+    var nutXacNhanNhanh = (trangThaiDon === 'pending')
+        ? '<button type="button" class="btn btn-success btn-sm me-1 nut-xac-nhan-thanh-toan-don" data-ma-don-hang="' + ma + '">Xác nhận thanh toán</button>'
+        : '';
     var html = '<tr><td class="fw-bold text-primary small">' + ma + '</td>';
     html += '<td><div class="fw-semibold small admin-table-name" title="' + maHoaHTML(don.customerName || '') + '">' + maHoaHTML(don.customerName || '') + '</div><small class="text-muted admin-table-secondary">' + maHoaHTML(don.customerEmail || '') + '</small></td>';
-    html += '<td class="small">' + maHoaHTML(tenMon) + '<div class="text-muted">' + maHoaHTML(don.createdAt || don.dateISO || '') + '</div></td><td class="small">' + maHoaHTML(don.paymentMethod || 'Mô phỏng') + '</td>';
+    var phuongThuc = typeof chuanHoaPhuongThucThanhToan === 'function'
+        ? chuanHoaPhuongThucThanhToan(don.paymentMethod)
+        : String(don.paymentMethod || 'Quét mã QR');
+    html += '<td class="small">' + danhSachMonHTML + '<div class="text-muted">' + maHoaHTML(don.createdAt || don.dateISO || '') + '</div></td><td class="small">' + maHoaHTML(phuongThuc) + '</td>';
     html += '<td class="fw-bold text-danger small">' + maHoaHTML(dinhDangTienVND(don.totalAmount)) + '</td><td>' + badge + '</td>';
-    html += '<td class="text-end text-nowrap"><button type="button" class="btn btn-outline-primary btn-sm me-1 nut-xem-chi-tiet-don-hang" data-ma-don-hang="' + ma + '">Chi tiết</button><button type="button" class="btn ' + lopNut + ' btn-sm nut-doi-trang-thai-don-hang" data-ma-don-hang="' + ma + '">' + nhanNut + '</button></td></tr>';
+    html += '<td class="text-end text-nowrap">' + nutXacNhanNhanh + '<button type="button" class="btn btn-outline-primary btn-sm me-1 nut-xem-chi-tiet-don-hang" data-ma-don-hang="' + ma + '">Chi tiết</button>' + nutTrangThaiHTML + '</td></tr>';
     return html;
 }
 
@@ -534,11 +1113,14 @@ function taoHangDanhGiaQuanTri(danhGia) {
     if (!danhGia) { return ''; }
     var khoaHoc = timKhoaHocTheoMa(danhGia.courseId);
     var soSao = Number(danhGia.stars || 0);
+    var phanHoiHTML = danhGia.adminReply
+        ? '<div class="mt-1 p-2 bg-light border-start border-3 border-primary rounded small"><strong class="text-primary">Phản hồi Admin:</strong> ' + maHoaHTML(danhGia.adminReply) + '</div>'
+        : '';
     var html = '<tr><td class="small fw-bold text-primary">' + maHoaHTML(danhGia.courseId || '') + '</td>';
     html += '<td class="small fw-semibold">' + maHoaHTML(khoaHoc ? khoaHoc.title : danhGia.courseId) + '</td>';
     html += '<td class="small">' + maHoaHTML(danhGia.userName || '') + '<div class="text-muted">' + maHoaHTML(danhGia.createdAt || '') + '</div></td>';
-    html += '<td class="text-warning fw-bold">' + soSao + ' ★</td><td class="small">' + maHoaHTML(danhGia.comment || '') + '</td>';
-    html += '<td class="text-end"><button type="button" class="btn btn-outline-danger btn-sm nut-xoa-danh-gia-quan-tri" data-ma-danh-gia="' + maHoaHTML(danhGia.id || '') + '" data-ma-khoa-hoc="' + maHoaHTML(danhGia.courseId || '') + '"><i class="bi bi-trash"></i></button></td></tr>';
+    html += '<td class="text-warning fw-bold">' + soSao + ' ★</td><td class="small">' + maHoaHTML(danhGia.comment || '') + phanHoiHTML + '</td>';
+    html += '<td class="text-end text-nowrap"><button type="button" class="btn btn-outline-primary btn-sm me-1 nut-tra-loi-danh-gia-quan-tri" data-ma-danh-gia="' + maHoaHTML(danhGia.id || '') + '" title="Trả lời đánh giá"><i class="bi bi-reply-fill"></i></button><button type="button" class="btn btn-outline-danger btn-sm nut-xoa-danh-gia-quan-tri" data-ma-danh-gia="' + maHoaHTML(danhGia.id || '') + '" data-ma-khoa-hoc="' + maHoaHTML(danhGia.courseId || '') + '" title="Xóa đánh giá"><i class="bi bi-trash"></i></button></td></tr>';
     return html;
 }
 
@@ -547,14 +1129,87 @@ function taoHangLienHeQuanTri(lienHe) {
     var ma = maHoaHTML(lienHe.id);
     var trangThai = String(lienHe.status || 'Mới');
     var moiChon = trangThai === 'Mới' || trangThai.indexOf('cục bộ') > -1;
+    var phanHoiHTML = lienHe.adminReply
+        ? '<div class="mt-1 p-2 bg-light border-start border-3 border-success rounded small"><strong class="text-success">Phản hồi Admin:</strong> ' + maHoaHTML(lienHe.adminReply) + '</div>'
+        : '';
     var html = '<tr><td class="small fw-bold text-primary">' + ma + '</td>';
     html += '<td class="small"><div class="fw-bold">' + maHoaHTML(lienHe.fullName || '') + '</div><div class="text-muted">' + maHoaHTML(lienHe.email || '') + '</div></td>';
-    html += '<td class="small"><div class="fw-semibold">' + maHoaHTML(lienHe.subject || '') + '</div><div class="text-secondary">' + maHoaHTML(lienHe.message || '') + '</div><small class="text-muted">' + maHoaHTML(lienHe.createdAt || '') + '</small></td>';
+    html += '<td class="small"><div class="fw-semibold">' + maHoaHTML(lienHe.subject || '') + '</div><div class="text-secondary">' + maHoaHTML(lienHe.message || '') + '</div><small class="text-muted">' + maHoaHTML(lienHe.createdAt || '') + '</small>' + phanHoiHTML + '</td>';
     html += '<td><select class="form-select form-select-sm chon-trang-thai-lien-he" data-ma-lien-he="' + ma + '">';
-    html += '<option value="Mới"' + (moiChon ? ' selected' : '') + '>Mới (cục bộ)</option><option value="Đang xử lý"' + (trangThai === 'Đang xử lý' ? ' selected' : '') + '>Đang xử lý</option>';
+    html += '<option value="Mới"' + (moiChon ? ' selected' : '') + '>Mới</option><option value="Đang xử lý"' + (trangThai === 'Đang xử lý' ? ' selected' : '') + '>Đang xử lý</option>';
     html += '<option value="Đã xử lý"' + (trangThai === 'Đã xử lý' ? ' selected' : '') + '>Đã xử lý</option></select></td>';
-    html += '<td class="text-end"><button type="button" class="btn btn-outline-danger btn-sm nut-xoa-lien-he-quan-tri" data-ma-lien-he="' + ma + '"><i class="bi bi-trash"></i></button></td></tr>';
+    html += '<td class="text-end text-nowrap"><button type="button" class="btn btn-outline-primary btn-sm me-1 nut-tra-loi-lien-he-quan-tri" data-ma-lien-he="' + ma + '" title="Trả lời liên hệ"><i class="bi bi-reply-fill"></i></button><button type="button" class="btn btn-outline-danger btn-sm nut-xoa-lien-he-quan-tri" data-ma-lien-he="' + ma + '" title="Xóa liên hệ"><i class="bi bi-trash"></i></button></td></tr>';
     return html;
+}
+
+function moHopThoaiTraLoiAdmin(loai, maMuc) {
+    var oLoai = document.getElementById('loai-tra-loi-admin');
+    var oMa = document.getElementById('ma-muc-tra-loi-admin');
+    var oTieuDe = document.getElementById('tieu-de-tra-loi-admin');
+    var oGoc = document.getElementById('thong-tin-goc-tra-loi-admin');
+    var oNoiDung = document.getElementById('noi-dung-tra-loi-admin');
+    if (!oLoai || !oMa || !oNoiDung) return;
+
+    oLoai.value = loai;
+    oMa.value = maMuc;
+
+    if (loai === 'review') {
+        var dsDG = layTatCaDanhGia();
+        var dg = null;
+        for (var i = 0; i < dsDG.length; i++) if (dsDG[i].id === maMuc) { dg = dsDG[i]; break; }
+        if (!dg) return;
+        if (oTieuDe) oTieuDe.textContent = 'Trả lời đánh giá (' + (dg.courseId || '') + ')';
+        if (oGoc) oGoc.innerHTML = '<strong>' + maHoaHTML(dg.userName || 'Học viên') + '</strong> (' + Number(dg.stars || 5) + ' ★): ' + maHoaHTML(dg.comment || '');
+        oNoiDung.value = dg.adminReply || '';
+    } else {
+        var dsLH = layTatCaLienHe();
+        var lh = null;
+        for (var j = 0; j < dsLH.length; j++) if (dsLH[j].id === maMuc) { lh = dsLH[j]; break; }
+        if (!lh) return;
+        if (oTieuDe) oTieuDe.textContent = 'Trả lời liên hệ (' + (lh.fullName || '') + ')';
+        if (oGoc) oGoc.innerHTML = '<strong>' + maHoaHTML(lh.subject || '') + '</strong>: ' + maHoaHTML(lh.message || '');
+        oNoiDung.value = lh.adminReply || '';
+    }
+    moModalBootstrap('hop-thoai-tra-loi-admin');
+}
+
+function xuLyLuuTraLoiAdmin() {
+    var loai = document.getElementById('loai-tra-loi-admin').value;
+    var maMuc = document.getElementById('ma-muc-tra-loi-admin').value;
+    var noiDung = document.getElementById('noi-dung-tra-loi-admin').value.trim();
+    if (!noiDung) {
+        hienThiThongBao('Vui lòng nhập nội dung phản hồi!', 'warning');
+        return;
+    }
+    var thoiGian = new Date().toLocaleString('vi-VN');
+
+    if (loai === 'review') {
+        var dsDG = layTatCaDanhGia();
+        for (var i = 0; i < dsDG.length; i++) {
+            if (dsDG[i].id === maMuc) {
+                dsDG[i].adminReply = noiDung;
+                dsDG[i].repliedAt = thoiGian;
+                break;
+            }
+        }
+        luuTatCaDanhGia(dsDG);
+        hienThiBangQuanLyDanhGia();
+    } else {
+        var dsLH = layTatCaLienHe();
+        for (var j = 0; j < dsLH.length; j++) {
+            if (dsLH[j].id === maMuc) {
+                dsLH[j].adminReply = noiDung;
+                dsLH[j].repliedAt = thoiGian;
+                dsLH[j].status = 'Đã xử lý';
+                break;
+            }
+        }
+        luuTatCaLienHe(dsLH);
+        hienThiBangQuanLyLienHe();
+        capNhatThongBaoVaHuyHieuAdmin(dsLH);
+    }
+    dongModalBootstrap('hop-thoai-tra-loi-admin');
+    hienThiThongBao('Đã lưu phản hồi của Quản trị viên!', 'success');
 }
 
 function hienThiBangQuanLyKhoaHoc() {
@@ -832,14 +1487,16 @@ function hienThiBangQuanLyDonHang() {
     for (var i = 0; i < tatCa.length; i++) {
         var don = tatCa[i];
         var hopLe = kiemTraTrangThaiDonHopLe(don);
-        var ttDon = don.orderStatus ? String(don.orderStatus).toLowerCase() : (hopLe ? 'paid_simulated' : 'cancelled');
+        var ttDon = don.orderStatus ? String(don.orderStatus).toLowerCase() : (hopLe ? 'paid' : 'cancelled');
         var khopTK = tuKhoa === '' ||
             (don.orderId || '').toLowerCase().indexOf(tuKhoa) > -1 ||
             (don.paymentCode || '').toLowerCase().indexOf(tuKhoa) > -1 ||
+            (don.transferContent || '').toLowerCase().indexOf(tuKhoa) > -1 ||
             (don.customerName || '').toLowerCase().indexOf(tuKhoa) > -1 ||
             (don.customerEmail || '').toLowerCase().indexOf(tuKhoa) > -1;
         var khopTT = (locTT === 'ALL') ||
-            (locTT === 'paid_simulated' && hopLe) ||
+            (locTT === 'pending' && ttDon === 'pending') ||
+            ((locTT === 'paid' || locTT === 'paid_simulated') && hopLe) ||
             (locTT === 'cancelled' && ttDon === 'cancelled') ||
             (locTT === 'refunded' && ttDon === 'refunded');
         if (khopTK && khopTT) danhSach.push(don);
@@ -891,6 +1548,7 @@ function moChiTietDonHang(maDonHang) {
     html += '  <div class="col-md-6"><strong>SĐT:</strong> ' + maHoaHTML(don.customerPhone || '') + '</div>';
     html += '  <div class="col-md-6"><strong>Ngày đặt:</strong> ' + maHoaHTML(don.createdAt || don.dateISO || '') + '</div>';
     html += '  <div class="col-md-6"><strong>Phương thức:</strong> ' + maHoaHTML(don.paymentMethod || '') + '</div>';
+    html += '  <div class="col-md-6"><strong>Mã giao dịch / Nội dung CK:</strong> <strong class="text-danger">' + maHoaHTML(don.transferContent || don.paymentCode || '---') + '</strong></div>';
     html += '  <div class="col-md-6"><strong>Trạng thái:</strong> ' + maHoaHTML(don.status || '') + '</div>';
     html += '</div>';
     html += '<div class="table-responsive mb-3"><table class="table table-sm table-bordered mb-0"><thead class="table-light"><tr><th>Mã KH</th><th>Khóa học</th><th class="text-center">SL</th><th class="text-end">Đơn giá</th></tr></thead><tbody>' + monHtml + '</tbody></table></div>';
@@ -905,6 +1563,7 @@ function moChiTietDonHang(maDonHang) {
     html += '  <div class="d-flex align-items-center gap-2">';
     html += '    <label for="chon-trang-thai-don-chi-tiet" class="small fw-bold mb-0">Cập nhật trạng thái:</label>';
     html += '    <select id="chon-trang-thai-don-chi-tiet" class="form-select form-select-sm w-auto">';
+    html += '      <option value="pending"' + (ttHienTai === 'pending' ? ' selected' : '') + '>Chờ xác nhận thanh toán (Pending)</option>';
     html += '      <option value="paid"' + (ttHienTai === 'paid' ? ' selected' : '') + '>Đã thanh toán (Paid)</option>';
     html += '      <option value="cancelled"' + (ttHienTai === 'cancelled' ? ' selected' : '') + '>Đã hủy (Cancelled)</option>';
     html += '      <option value="refunded"' + (ttHienTai === 'refunded' ? ' selected' : '') + '>Đã hoàn tiền (Refunded)</option>';
@@ -934,14 +1593,24 @@ function capNhatTrangThaiDonHangCuThe(maDonHang, trangThaiMoi) {
     if (!donMucTieu) return false;
 
     var nhanTrangThai = {
+        pending: 'Chờ xác nhận thanh toán',
         paid: 'Đã thanh toán - Đã kích hoạt khóa học',
         cancelled: 'Đã hủy (thu hồi quyền học)',
         refunded: 'Đã hoàn tiền (thu hồi quyền học)'
     };
     if (!nhanTrangThai[trangThaiMoi]) return false;
 
-    donMucTieu.orderStatus = (trangThaiMoi === 'paid') ? 'paid_simulated' : trangThaiMoi;
+    donMucTieu.orderStatus = trangThaiMoi;
     donMucTieu.status = nhanTrangThai[trangThaiMoi];
+    if (Array.isArray(donMucTieu.items)) {
+        for (var j = 0; j < donMucTieu.items.length; j++) {
+            if (donMucTieu.items[j]) {
+                donMucTieu.items[j].itemStatus = (trangThaiMoi === 'paid')
+                    ? 'Đã kích hoạt'
+                    : (trangThaiMoi === 'pending' ? 'Chờ xác nhận thanh toán' : 'Đã thu hồi');
+            }
+        }
+    }
     if (!luuTatCaDonHang(danhSach)) {
         hienThiThongBao('Không thể lưu trạng thái đơn hàng mới.', 'danger');
         return false;
@@ -950,6 +1619,20 @@ function capNhatTrangThaiDonHangCuThe(maDonHang, trangThaiMoi) {
     lamMoiBangDieuKhienQuanTri();
     hienThiThongBao('Đã cập nhật đơn ' + maDonHang + ' sang trạng thái: ' + nhanTrangThai[trangThaiMoi], 'success');
     return true;
+}
+
+function xacNhanThanhToanDonHang(maDonHang) {
+    var danhSach = layTatCaDonHang();
+    var donMucTieu = null;
+    for (var i = 0; i < danhSach.length; i++) {
+        if (danhSach[i].orderId === maDonHang) { donMucTieu = danhSach[i]; break; }
+    }
+    if (!donMucTieu) return;
+    var maCK = donMucTieu.transferContent || donMucTieu.paymentCode || maDonHang;
+    var cauHoi = 'Xác nhận đã nhận đủ ' + dinhDangTienVND(donMucTieu.totalAmount) + ' với nội dung chuyển khoản "' + maCK + '" cho đơn ' + maDonHang + '?';
+    xacNhanHanhDongBootstrap('Xác nhận đã nhận tiền', cauHoi, function() {
+        capNhatTrangThaiDonHangCuThe(maDonHang, 'paid');
+    });
 }
 
 function xuLyDoiTrangThaiDonHang(maDonHang, boQuaXacNhan) {
@@ -963,7 +1646,7 @@ function xuLyDoiTrangThaiDonHang(maDonHang, boQuaXacNhan) {
     var dangHopLe = kiemTraTrangThaiDonHopLe(donMucTieu);
     var cauHoi = dangHopLe
         ? 'Xác nhận HỦY đơn hàng ' + maDonHang + '? Quyền học từ đơn này sẽ bị thu hồi nếu học viên không có đơn hợp lệ khác.'
-        : 'Xác nhận KÍCH HOẠT LẠI đơn hàng ' + maDonHang + ' (paid_simulated)?';
+        : 'Xác nhận KÍCH HOẠT LẠI đơn hàng ' + maDonHang + '?';
 
     if (!boQuaXacNhan) {
         xacNhanHanhDongBootstrap('Cập nhật đơn hàng', cauHoi, function() {
@@ -976,8 +1659,8 @@ function xuLyDoiTrangThaiDonHang(maDonHang, boQuaXacNhan) {
         donMucTieu.orderStatus = 'cancelled';
         donMucTieu.status = 'Đã hủy (thu hồi quyền học từ đơn này)';
     } else {
-        donMucTieu.orderStatus = 'paid_simulated';
-        donMucTieu.status = 'Thanh toán mô phỏng thành công - Đã kích hoạt khóa học';
+        donMucTieu.orderStatus = 'paid';
+        donMucTieu.status = 'Đã thanh toán - Đã kích hoạt khóa học';
     }
 
     if (!luuTatCaDonHang(danhSach)) {
@@ -1744,6 +2427,37 @@ function ganSuKienTrangQuanTri() {
         if (elLoc) elLoc.addEventListener(dsInputLoc[f][1], dsInputLoc[f][2]);
     }
 
+    var cacNutKy = document.querySelectorAll('.nut-loc-ky-doanh-thu');
+    for (var kyIdx = 0; kyIdx < cacNutKy.length; kyIdx++) {
+        cacNutKy[kyIdx].addEventListener('click', function() {
+            kyDoanhThuDangChon = this.getAttribute('data-ky') || 'day';
+            for (var b = 0; b < cacNutKy.length; b++) cacNutKy[b].classList.remove('active');
+            this.classList.add('active');
+            hienThiDoanhThuTheoKy(layTatCaDonHang(), kyDoanhThuDangChon);
+        });
+    }
+
+    var nutXemBang = document.getElementById('nut-xem-dang-bang-doanh-thu');
+    if (nutXemBang) {
+        nutXemBang.addEventListener('click', function() {
+            var kb = document.getElementById('khung-bang-doanh-thu');
+            if (!kb) return;
+            var dangAn = kb.classList.contains('d-none');
+            kb.classList.toggle('d-none', !dangAn);
+            this.textContent = dangAn ? '▼ Ẩn dạng bảng' : '▶ Xem dạng bảng';
+        });
+    }
+
+    var formTraLoi = document.getElementById('bieu-mau-tra-loi-admin');
+    if (formTraLoi) formTraLoi.addEventListener('submit', function(e) { e.preventDefault(); xuLyLuuTraLoiAdmin(); });
+
+    document.addEventListener('click', function(e) {
+        var nutTL_DG = e.target.closest('.nut-tra-loi-danh-gia-quan-tri');
+        if (nutTL_DG) { moHopThoaiTraLoiAdmin('review', nutTL_DG.getAttribute('data-ma-danh-gia')); return; }
+        var nutTL_LH = e.target.closest('.nut-tra-loi-lien-he-quan-tri');
+        if (nutTL_LH) { moHopThoaiTraLoiAdmin('contact', nutTL_LH.getAttribute('data-ma-lien-he')); return; }
+    });
+
     var nutThemKH = document.getElementById('nut-mo-them-khoa-hoc');
     if (nutThemKH) nutThemKH.addEventListener('click', moHopThoaiThemKhoaHoc);
     var formKH = document.getElementById('bieu-mau-khoa-hoc-quan-tri');
@@ -1771,9 +2485,19 @@ function ganSuKienTrangQuanTri() {
         });
     }
 
+    var bangDonGanDay = document.getElementById('bang-don-hang-gan-day');
+    if (bangDonGanDay) {
+        bangDonGanDay.addEventListener('click', function(e) {
+            var nutXem = e.target.closest('.nut-xem-chi-tiet-don-gan-day');
+            if (nutXem) { moChiTietDonHang(nutXem.getAttribute('data-ma-don-hang')); }
+        });
+    }
+
     var bangDon = document.getElementById('bang-quan-ly-don-hang');
     if (bangDon) {
         bangDon.addEventListener('click', function(e) {
+            var nutXacNhan = e.target.closest('.nut-xac-nhan-thanh-toan-don');
+            if (nutXacNhan) { xacNhanThanhToanDonHang(nutXacNhan.getAttribute('data-ma-don-hang')); return; }
             var nutXem = e.target.closest('.nut-xem-chi-tiet-don-hang');
             if (nutXem) { moChiTietDonHang(nutXem.getAttribute('data-ma-don-hang')); return; }
             var nutDoi = e.target.closest('.nut-doi-trang-thai-don-hang');

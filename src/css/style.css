@@ -2709,6 +2709,10 @@ main .sticky-top,
         font-weight: 600;
     }
 
+    .thanh-dieu-huong .input-group {
+        min-width: 310px;
+    }
+
     .thanh-dieu-huong .input-group .form-control,
     .thanh-dieu-huong .input-group .btn {
         min-height: 44px;
@@ -2725,6 +2729,12 @@ main .sticky-top,
 
     .nhom-nut-menu-phai {
         gap: 0.6rem;
+    }
+
+    .nhom-nut-menu-phai .dropdown-toggle {
+        max-width: 185px;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 }
 
@@ -2781,4 +2791,469 @@ header.sticky-top {
     padding: 0.45rem 0.45rem;
     font-size: 0.84rem;
     vertical-align: middle;
+}
+
+/* ==========================================================================
+   THANH CUON TRANG (SCROLLBAR) DONG BO MAU THONG HIEU EDUCOURSES
+   ========================================================================== */
+
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #329DD2 #F1F5F9;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #329DD2 0%, #2384B5 100%);
+    border-radius: 999px;
+    border: 2px solid #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #1D6E99;
+}
+
+/* ==========================================================================
+   BO CUC DASHBOARD TONG QUAN ADMIN NANG CAO
+   ========================================================================== */
+
+.luoi-the-thong-ke-admin {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 1rem;
+}
+
+.luoi-the-thong-ke-admin > .admin-card {
+    height: 100%;
+    min-height: 158px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.admin-kpi-feature {
+    background: linear-gradient(135deg, #F0F9FF 0%, #FFFFFF 100%);
+    border-color: #BAE6FD;
+}
+
+.admin-kpi-warning {
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 100%);
+    border-color: #FDE68A;
+}
+
+.admin-sparkline-box {
+    width: 110px;
+    height: 52px;
+    flex-shrink: 0;
+}
+
+.admin-sparkline-wide {
+    width: 100%;
+    height: 34px;
+}
+
+.admin-revenue-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.admin-summary-box {
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+}
+
+.admin-course-rank-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.admin-chart-grid-2x2 > .admin-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.admin-course-rank-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.admin-course-rank-item > .min-w-0 {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.admin-course-rank-item > .text-end {
+    flex-shrink: 0;
+}
+
+.admin-course-rank-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #EFF6FF;
+    color: #329DD2;
+    font-weight: 700;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.admin-course-rank-thumb {
+    width: 44px;
+    height: 34px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.admin-course-rank-bar {
+    height: 6px;
+    border-radius: 999px;
+    background-color: #E2E8F0;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.admin-course-rank-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #329DD2 0%, #2384B5 100%);
+}
+
+@media (max-width: 1199.98px) {
+    .admin-revenue-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .luoi-the-thong-ke-admin,
+    .admin-revenue-summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   QUY UOC MAU NGU NGHIA CHO DASHBOARD ADMIN (SIDEBAR, CHU, DU LIEU)
+   - Xanh duong (#329DD2): Doanh thu, Khoa hoc mo ban, Dieu huong dang chon
+   - Xanh la    (#16A34A): Don hoan thanh, Tang truong duong, Hoat dong
+   - Vang cam   (#D97706): Cho thanh toan, Cho xac nhan, Can kich cau
+   - Do         (#DC2626): Don huy, Khoa hoc tam an, Giam sut
+   - Tim        (#7C3AED): Nguoi dung / Hoc vien & Phan tich thong ke
+   ========================================================================== */
+
+:root {
+    --edu-color-revenue: #329DD2;
+    --edu-color-success: #16A34A;
+    --edu-color-warning: #D97706;
+    --edu-color-danger: #DC2626;
+    --edu-color-users: #7C3AED;
+    --edu-text-strong: #0F172A;
+    --edu-text-muted: #64748B;
+}
+
+.admin-sidebar {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    border-right: 1px solid #E2E8F0 !important;
+    color: var(--edu-text-strong) !important;
+}
+
+.admin-sidebar .admin-nav-btn,
+.admin-sidebar .btn {
+    color: var(--edu-text-strong) !important;
+    font-weight: 500;
+    border-radius: 10px;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.admin-sidebar .admin-nav-btn:hover {
+    background-color: #F1F5F9 !important;
+    color: var(--edu-color-revenue) !important;
+}
+
+.admin-sidebar .admin-nav-btn.active {
+    background: #EFF6FF !important;
+    background-color: #EFF6FF !important;
+    color: var(--edu-color-revenue) !important;
+    font-weight: 700;
+    box-shadow: none !important;
+}
+
+.luoi-the-thong-ke-admin .admin-kpi-icon-blue {
+    background-color: #EFF6FF !important;
+    color: #329DD2 !important;
+}
+
+.luoi-the-thong-ke-admin .admin-kpi-icon-purple {
+    background-color: #F5F3FF !important;
+    color: #7C3AED !important;
+}
+
+#tooltip-doanh-thu rect {
+    filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.14));
+}
+
+#tt-dt-ngay {
+    fill: #329DD2 !important;
+}
+
+#tt-dt-phatsinh {
+    fill: #0F172A !important;
+}
+
+#tt-dt-tichluy {
+    fill: #64748B !important;
+}
+
+/* ==========================================================================
+   THANH THONG BAO CHAY NGANG (ANNOUNCEMENT BAR)
+   ========================================================================== */
+
+.thanh-thong-bao-chay-ngang {
+    background: linear-gradient(90deg, #B91C1C 0%, #E11D48 50%, #EA580C 100%);
+    color: #FFFFFF;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 0.45rem 0;
+    font-size: 0.88rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.day-thong-bao-chay-ngang {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    width: max-content;
+    animation: chayThongBaoNgang 40s linear infinite !important;
+    will-change: transform;
+}
+
+.muc-thong-bao-chay {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #FFFFFF;
+}
+
+.muc-thong-bao-chay strong {
+    color: #FDE047;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.muc-thong-bao-chay em {
+    font-style: normal;
+    color: #FFFFFF;
+}
+
+.muc-thong-bao-chay a {
+    color: #FDE047;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.muc-thong-bao-chay a:hover {
+    color: #FFE082;
+}
+
+.ngan-cach-thong-bao {
+    color: rgba(255, 255, 255, 0.65);
+    font-weight: 700;
+}
+
+@keyframes chayThongBaoNgang {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.admin-panel h1,
+.admin-panel h2,
+.admin-panel h3,
+.admin-panel h4,
+.admin-panel h5 {
+    color: var(--edu-text-strong);
+}
+
+.admin-panel .text-muted {
+    color: var(--edu-text-muted) !important;
+}
+
+
+/* =========================================================
+   DANH SÁCH CHỌN THÔNG TIN NGƯỜI NHẬN (PHONG CÁCH SHOPEE)
+   ========================================================= */
+.the-chon-nguoi-nhan {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.vien-phong-bi-shopee {
+    height: 3px;
+    width: 100%;
+    background-image: repeating-linear-gradient(
+        45deg,
+        #6fa6d6,
+        #6fa6d6 33px,
+        transparent 0,
+        transparent 41px,
+        #f18d9b 0,
+        #f18d9b 74px,
+        transparent 0,
+        transparent 82px
+    );
+}
+
+.danh-sach-nguoi-nhan {
+    display: flex;
+    flex-direction: column;
+}
+
+.muc-nguoi-nhan {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    margin-bottom: 0;
+}
+
+.muc-nguoi-nhan:last-child {
+    border-bottom: none;
+}
+
+.muc-nguoi-nhan.dang-chon {
+    background-color: #fffbf8;
+}
+
+.cot-nut-chon {
+    padding-top: 2px;
+    flex-shrink: 0;
+}
+
+.nut-chon-nguoi-nhan {
+    accent-color: #ee4d2d;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.cot-noi-dung-nguoi-nhan {
+    flex: 1;
+    min-width: 0;
+}
+
+.dong-ten-sdt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.ten-nguoi-nhan {
+    font-weight: 700;
+    color: #111827;
+}
+
+.dau-gach-dung {
+    color: #cbd5e1;
+}
+
+.sdt-nguoi-nhan {
+    color: #4b5563;
+    font-size: 0.9375rem;
+}
+
+.dia-chi-nguoi-nhan {
+    font-size: 0.875rem;
+    color: #6b7280;
+    word-break: break-word;
+    margin-bottom: 4px;
+}
+
+.email-nguoi-nhan {
+    font-size: 0.8125rem;
+    color: #9ca3af;
+    margin-bottom: 6px;
+}
+
+.nhan-mac-dinh {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #ee4d2d;
+    border: 1px solid #ee4d2d;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    padding: 1px 6px;
+    line-height: 1.4;
+}
+
+.cot-thao-tac-nguoi-nhan {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.nut-thao-tac-nguoi-nhan {
+    color: #05a;
+    font-size: 0.8125rem;
+    text-decoration: none;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.nut-thao-tac-nguoi-nhan:hover {
+    text-decoration: underline;
+}
+
+.nut-xoa-nguoi-nhan {
+    color: #dc2626;
+}
+
+@media (max-width: 576px) {
+    .muc-nguoi-nhan {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .cot-thao-tac-nguoi-nhan {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 4px;
+    }
 }

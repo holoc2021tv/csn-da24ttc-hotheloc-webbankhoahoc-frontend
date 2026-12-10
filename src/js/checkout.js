@@ -121,7 +121,7 @@ function khoiPhucHoacTaoDonVietQR() {
             return false;
         }
         var thongTinMa = taoMaThanhToanDuyNhat(email);
-        var maNgan = 'KH' + String(Math.floor(1000 + Math.random() * 9000));
+        var maNgan = 'EDU' + String(Math.floor(1000 + Math.random() * 9000));
         donCho = {
             orderCode: maNgan,
             paymentCode: thongTinMa.paymentCode,
@@ -131,7 +131,7 @@ function khoiPhucHoacTaoDonVietQR() {
             expiresAt: Date.now() + (15 * 60 * 1000),
             status: 'PENDING'
         };
-        if (!luuDonVietQRDangCho(donCho) || !datTrangThaiWebhookGiaLap(maNgan, false)) {
+        if (!luuDonVietQRDangCho(donCho)) {
             var khoiPhucThanhCong = khoiPhucSnapshotLocalStorage(snapshot);
             hienThiThongBao(khoiPhucThanhCong
                 ? 'Không thể lưu phiên VietQR. Dữ liệu trước đó đã được khôi phục.'
@@ -182,7 +182,7 @@ function capNhatGiaoDienVietQR(donCho) {
                 ghiChuMinhHoa = document.createElement('div');
                 ghiChuMinhHoa.id = 'ghi-chu-qr-minh-hoa';
                 ghiChuMinhHoa.className = 'small text-danger mt-2';
-                ghiChuMinhHoa.textContent = 'Mã QR minh họa (chế độ mô phỏng offline, không quét thanh toán thật)';
+                ghiChuMinhHoa.textContent = 'Không tải được mã QR trực tuyến, vui lòng kiểm tra kết nối mạng.';
                 oQR.parentNode.insertBefore(ghiChuMinhHoa, oQR.nextSibling);
             }
         };
@@ -236,7 +236,43 @@ function batDauDemNguoc15Phut(donCho) {
     boDemNguocVietQRId = setInterval(capNhatDongHo, 1000);
 }
 
-function batDauVongLapKiemTraVietQR(thongTinNguoiMua) {
+function kiemTraTrangThaiDonHangVietQR(maDon) {
+    if (!maDon) return 'pending';
+    var ketQuaDocDon = docDuLieuJSONCoTrangThai(KHOA_LUU_DON_HANG, true);
+    if (ketQuaDocDon.tonTai && ketQuaDocDon.hopLe) {
+        var danhSachDon = ketQuaDocDon.duLieu;
+        for (var i = 0; i < danhSachDon.length; i++) {
+            var don = danhSachDon[i];
+            if (don && String(don.transferContent) === String(maDon)) {
+                var tt = don.orderStatus ? String(don.orderStatus).toLowerCase() : '';
+                if (tt === 'paid' || tt === 'paid_simulated') {
+                    return 'paid';
+                }
+                return tt || 'pending';
+            }
+        }
+    }
+    // Hook mở rộng API thanh toán thật (SePay / Casso / PayOS):
+    // Khi có Backend, có thể gọi fetch('/api/orders/status?code=' + encodeURIComponent(maDon)) tại đây.
+    return 'pending';
+}
+
+function hoanTatDonVietQRTuDong(donHienTai) {
+    dungBoHenGioVietQR();
+    luuGioHang([]);
+    xoaDonVietQRDangCho();
+    if (donHienTai && donHienTai.discountCode && typeof tangLuotDungMaGiamGia === 'function') {
+        tangLuotDungMaGiamGia(donHienTai.discountCode);
+    }
+    hienThiThongBao('Thanh toán thành công! Khóa học đã được kích hoạt.', 'success');
+    setTimeout(function() {
+        window.location.href = layDuongDanTrang('my-courses.html');
+    }, 800);
+}
+
+var daGanLangNgheStorageVietQR = false;
+
+function batDauVongLapKiemTraVietQR() {
     if (boKiemTraTrangThaiId) {
         clearInterval(boKiemTraTrangThaiId);
         boKiemTraTrangThaiId = null;
@@ -248,45 +284,29 @@ function batDauVongLapKiemTraVietQR(thongTinNguoiMua) {
     }
 
     var oTrangThai = document.getElementById('trang-thai-cho-vietqr');
-    var nutWebhookTest = document.getElementById('nut-mo-phong-webhook-paid');
     if (oTrangThai) oTrangThai.classList.remove('d-none');
-    if (nutWebhookTest) {
-        nutWebhookTest.classList.remove('d-none');
-        if (nutWebhookTest.getAttribute('data-da-gan-webhook') !== '1') {
-            nutWebhookTest.setAttribute('data-da-gan-webhook', '1');
-            nutWebhookTest.addEventListener('click', function() {
-                var donDangCho = layDonVietQRDangCho();
-                if (!donDangCho || !donDangCho.orderCode) {
-                    hienThiThongBao('Không tìm thấy mã đơn VietQR đang chờ đối soát.', 'warning');
-                    return;
-                }
-                if (!datTrangThaiWebhookGiaLap(donDangCho.orderCode, true)) {
-                    hienThiThongBao('Không thể lưu tín hiệu PAID mô phỏng vào LocalStorage.', 'danger');
-                    return;
-                }
-                hienThiThongBao('Đã gửi tín hiệu Webhook PAID cho mã ' + donDangCho.orderCode + '. Hệ thống đang tự xác nhận...', 'info');
-            });
+
+    function kiemTraVaChuyenTrang() {
+        var donHienTai = layDonVietQRDangCho();
+        if (!donHienTai) {
+            dungBoHenGioVietQR();
+            return;
+        }
+        if (kiemTraTrangThaiDonHangVietQR(donHienTai.orderCode) === 'paid') {
+            hoanTatDonVietQRTuDong(donHienTai);
         }
     }
 
-    boKiemTraTrangThaiId = setInterval(function() {
-        var donHienTai = layDonVietQRDangCho();
-        if (!donHienTai) {
-            clearInterval(boKiemTraTrangThaiId);
-            boKiemTraTrangThaiId = null;
-            return;
-        }
-        if (kiemTraTrangThaiWebhookGiaLap(donHienTai.orderCode)) {
-            var ketQuaXacNhan = taoVaLuuDonHangMoPhong(thongTinNguoiMua, true);
-            if (ketQuaXacNhan && ketQuaXacNhan.success) {
-                clearInterval(boKiemTraTrangThaiId);
-                clearInterval(boDemNguocVietQRId);
-                boKiemTraTrangThaiId = null;
-                boDemNguocVietQRId = null;
-                window.location.href = layDuongDanTrang('my-courses.html');
+    if (!daGanLangNgheStorageVietQR) {
+        daGanLangNgheStorageVietQR = true;
+        window.addEventListener('storage', function(suKien) {
+            if (!suKien || suKien.key === KHOA_LUU_DON_HANG) {
+                kiemTraVaChuyenTrang();
             }
-        }
-    }, 3000);
+        });
+    }
+
+    boKiemTraTrangThaiId = setInterval(kiemTraVaChuyenTrang, 3000);
 }
 
 function taoDonHangChoVietQR(thongTinNguoiMua) {
@@ -337,10 +357,9 @@ function taoDonHangChoVietQR(thongTinNguoiMua) {
             customerPhone: thongTinNguoiMua.soDienThoai,
             paymentCode: donCho.orderCode,
             transferContent: donCho.orderCode,
-            paymentMethod: 'VietQR (mô phỏng)',
-            paymentSimulation: true,
+            paymentMethod: 'Chuyển khoản VietQR',
             orderStatus: 'pending',
-            status: 'Chờ xác nhận thanh toán VietQR',
+            status: 'Chờ xác nhận thanh toán',
             dateISO: layChuoiNgayHomNay(),
             createdAt: new Date().toLocaleString('vi-VN'),
             subtotalAmount: ketQuaTinh.tongTamTinh,
@@ -360,7 +379,7 @@ function taoDonHangChoVietQR(thongTinNguoiMua) {
     }
 
     batDauVongLapKiemTraVietQR(thongTinNguoiMua);
-    hienThiThongBao('Đơn hàng đang chờ xác nhận PAID mô phỏng. Khóa học chưa được kích hoạt.', 'info');
+    hienThiThongBao('Đơn hàng đang chờ xác nhận thanh toán. Khóa học chưa được kích hoạt.', 'info');
     return { success: true, pending: true };
 }
 
@@ -428,6 +447,9 @@ function dienSanThongTinNguoiDung() {
         oDiaChi.value = thongTinDayDu.address || 'Chưa có địa chỉ mặc định';
         oDiaChi.readOnly = true;
     }
+    if (typeof khoiTaoDanhSachNguoiNhanShopee === 'function') {
+        khoiTaoDanhSachNguoiNhanShopee(thongTinDayDu);
+    }
     if (nhanTrangThai) {
         nhanTrangThai.classList.remove('d-none');
     }
@@ -461,12 +483,14 @@ function ganSuKienChonThanhToan() {
                 clearInterval(boKiemTraTrangThaiId);
                 boKiemTraTrangThaiId = null;
             }
-            var oTTCho = document.getElementById('trang-thai-cho-vietqr');
-            var nutWH = document.getElementById('nut-mo-phong-webhook-paid');
-            if (oTTCho) oTTCho.classList.add('d-none');
-            if (nutWH) nutWH.classList.add('d-none');
             xoaDonVietQRDangCho();
             khoiPhucHoacTaoDonVietQR();
+            var oSoDienThoaiMoi = document.getElementById('so-dien-thoai-thanh-toan');
+            var thongTinNguoiMuaMoi = kiemTraDuLieuThanhToan(oSoDienThoaiMoi);
+            if (thongTinNguoiMuaMoi) {
+                taoDonHangChoVietQR(thongTinNguoiMuaMoi);
+            }
+            batDauVongLapKiemTraVietQR();
             hienThiThongBao('Đã sinh mã đơn VietQR mới (đếm ngược 15 phút)!', 'info');
         });
     }
@@ -678,12 +702,25 @@ function hienThiTomTatDonHang() {
     var nutHoanTat = document.querySelector('#bieu-mau-thanh-toan button[type="submit"]');
     if (tongSauGiam <= 0) {
         if (khungMaQR) khungMaQR.classList.add('d-none');
-        if (nutHoanTat) nutHoanTat.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>Kích hoạt khóa học miễn phí (0đ - Mô phỏng)';
+        if (nutHoanTat) {
+            nutHoanTat.classList.remove('d-none');
+            nutHoanTat.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>Kích hoạt khóa học miễn phí (0đ)';
+        }
     } else {
         if (khungMaQR && nutChonQR && nutChonQR.checked) {
             khungMaQR.classList.remove('d-none');
+            if (nutHoanTat) nutHoanTat.classList.add('d-none');
+            khoiPhucHoacTaoDonVietQR();
+            var oSdtTuDong = document.getElementById('so-dien-thoai-thanh-toan');
+            var nguoiMuaTuDong = kiemTraDuLieuThanhToan(oSdtTuDong);
+            if (nguoiMuaTuDong) {
+                taoDonHangChoVietQR(nguoiMuaTuDong);
+            }
+            batDauVongLapKiemTraVietQR();
+        } else if (nutHoanTat) {
+            nutHoanTat.classList.remove('d-none');
+            nutHoanTat.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>Hoàn Tất Thanh Toán';
         }
-        if (nutHoanTat) nutHoanTat.innerHTML = (nutChonQR && nutChonQR.checked) ? '<i class="bi bi-qr-code-scan me-2"></i>Xác Nhận Tạo Mã VietQR &amp; Tự Động Đối Soát' : '<i class="bi bi-check-circle-fill me-2"></i>Hoàn Tất Thanh Toán (Mô Phỏng)';
     }
 }
 
@@ -841,9 +878,8 @@ function taoDoiTuongDonHangMoi(thongTinNguoiMua, ketQuaTinh, nguoiNhan, phuongTh
         paymentCode: thongTinMaThanhToanHienTai.paymentCode,
         transferContent: thongTinMaThanhToanHienTai.transferContent,
         paymentMethod: phuongThucThanhToan,
-        paymentSimulation: true,
-        orderStatus: 'paid_simulated',
-        status: 'Thanh toán mô phỏng thành công - Đã kích hoạt khóa học',
+        orderStatus: 'paid',
+        status: 'Đã thanh toán - Đã kích hoạt khóa học',
         dateISO: layChuoiNgayHomNay(),
         createdAt: new Date().toLocaleString('vi-VN'),
         subtotalAmount: ketQuaTinh.tongTamTinh,
@@ -931,21 +967,21 @@ function taoVaLuuDonHangMoPhong(thongTinNguoiMua, boQuaXacNhan) {
     var phuongThucDangChon = document.querySelector('input[name="paymentMethod"]:checked');
     var laThanhToanQR = Boolean(phuongThucDangChon && phuongThucDangChon.value.toLowerCase().indexOf('qr') > -1 && ketQuaTinh.tongThanhToan > 0);
     var phuongThucThanhToan = ketQuaTinh.tongThanhToan === 0
-        ? 'Kích hoạt khóa học miễn phí (0đ - Mô phỏng)'
-        : (phuongThucDangChon ? phuongThucDangChon.value : 'Quét mã QR minh họa (Mô phỏng)');
+        ? 'Kích hoạt khóa học miễn phí (0đ)'
+        : (phuongThucDangChon ? phuongThucDangChon.value : 'Chuyển khoản VietQR');
 
     if (laThanhToanQR && boQuaXacNhan) {
         var donVietQR = layDonVietQRDangCho();
         var emailDonCho = donVietQR && donVietQR.userEmail ? String(donVietQR.userEmail).toLowerCase() : '';
-        if (!donVietQR || Number(donVietQR.amount) !== Number(ketQuaTinh.tongThanhToan) || emailDonCho !== String(thongTinNguoiMua.email).toLowerCase() || !kiemTraTrangThaiWebhookGiaLap(donVietQR.orderCode)) {
-            hienThiThongBao('Đơn VietQR vẫn đang chờ tín hiệu PAID mô phỏng.', 'warning');
+        if (!donVietQR || Number(donVietQR.amount) !== Number(ketQuaTinh.tongThanhToan) || emailDonCho !== String(thongTinNguoiMua.email).toLowerCase() || kiemTraTrangThaiDonHangVietQR(donVietQR.orderCode) !== 'paid') {
+            hienThiThongBao('Đơn VietQR vẫn đang chờ xác nhận thanh toán.', 'warning');
             return { success: false, pending: true };
         }
     }
 
     if (!boQuaXacNhan) {
         var canhBaoDoiGia = ketQuaTinh.coThayDoiGia ? 'Lưu ý: Giá khóa học vừa được cập nhật theo bảng giá mới nhất. ' : '';
-        var thongDiepXacNhan = canhBaoDoiGia + 'Xác nhận đặt hàng với tổng số tiền ' + dinhDangTienVND(ketQuaTinh.tongThanhToan) + ' (quy trình thanh toán mô phỏng trên trình duyệt).';
+        var thongDiepXacNhan = canhBaoDoiGia + 'Xác nhận đặt hàng với tổng số tiền ' + dinhDangTienVND(ketQuaTinh.tongThanhToan) + '.';
         xacNhanHanhDongBootstrap('Xác nhận đặt hàng', thongDiepXacNhan, function() {
             var ketQuaLuu = laThanhToanQR ? taoDonHangChoVietQR(thongTinNguoiMua) : taoVaLuuDonHangMoPhong(thongTinNguoiMua, true);
             if (ketQuaLuu && ketQuaLuu.success && !ketQuaLuu.pending) {
@@ -971,7 +1007,7 @@ function taoVaLuuDonHangMoPhong(thongTinNguoiMua, boQuaXacNhan) {
         khoaChongTrungDonCuoi = chuoiKhoaChongTrung;
         dangXuLyThanhToan = false;
         lamMoiMaThanhToanPhienHienTai();
-        luuThongBaoChoChuyenTrang('Thanh toán mô phỏng đơn hàng ' + donHangMoi.orderId + ' thành công! Khóa học đã được kích hoạt.', 'success');
+        luuThongBaoChoChuyenTrang('Thanh toán đơn hàng ' + donHangMoi.orderId + ' thành công! Khóa học đã được kích hoạt.', 'success');
         if (!boQuaXacNhan) window.location.href = layDuongDanTrang('my-courses.html');
         return { success: true, order: donHangMoi };
     } catch (loi) {
@@ -1031,4 +1067,230 @@ function ganSuKienVoucherThanhToan() {
         hienThiTomTatDonHang();
         khoiPhucHoacTaoDonVietQR();
     });
+}
+
+
+/* =========================================================
+   QUẢN LÝ DANH SÁCH CHỌN NGƯỜI NHẬN (PHONG CÁCH SHOPEE)
+   ========================================================= */
+function khoiTaoDanhSachNguoiNhanShopee(thongTinMacDinh) {
+    var khungDanhSach = document.getElementById('danh-sach-chon-nguoi-nhan');
+    if (!khungDanhSach) {
+        return;
+    }
+
+    var khoaLuuTru = 'EDU_RECIPIENTS_' + (thongTinMacDinh && thongTinMacDinh.id ? thongTinMacDinh.id : 'guest');
+    var maDangChon = 'default';
+
+    function layDanhSach() {
+        var dsPhu = [];
+        try {
+            var chuoi = localStorage.getItem(khoaLuuTru);
+            if (chuoi) {
+                dsPhu = JSON.parse(chuoi);
+            }
+        } catch (e) {
+            dsPhu = [];
+        }
+        var mucMacDinh = {
+            id: 'default',
+            fullName: (thongTinMacDinh && thongTinMacDinh.fullName) ? thongTinMacDinh.fullName : 'Học viên EduCourses',
+            phone: (thongTinMacDinh && thongTinMacDinh.phone) ? thongTinMacDinh.phone : '0372765126',
+            email: (thongTinMacDinh && thongTinMacDinh.email) ? thongTinMacDinh.email : 'hocvien@educourses.vn',
+            address: (thongTinMacDinh && thongTinMacDinh.address) ? thongTinMacDinh.address : 'Vĩnh Long, Việt Nam',
+            isDefault: true
+        };
+        var ketQua = [mucMacDinh];
+        for (var i = 0; i < dsPhu.length; i++) {
+            if (dsPhu[i] && dsPhu[i].id !== 'default') {
+                ketQua.push(dsPhu[i]);
+            }
+        }
+        return ketQua;
+    }
+
+    function luuDanhSachPhu(ds) {
+        var dsPhu = [];
+        for (var i = 0; i < ds.length; i++) {
+            if (!ds[i].isDefault) {
+                dsPhu.push(ds[i]);
+            }
+        }
+        localStorage.setItem(khoaLuuTru, JSON.stringify(dsPhu));
+    }
+
+    function dongBoVaoFormAn(muc) {
+        if (!muc) {
+            return;
+        }
+        var oHoTen = document.getElementById('ho-ten-thanh-toan');
+        var oEmail = document.getElementById('email-thanh-toan');
+        var oSDT = document.getElementById('so-dien-thoai-thanh-toan');
+        var oDiaChi = document.getElementById('dia-chi-thanh-toan');
+        if (oHoTen) oHoTen.value = muc.fullName;
+        if (oEmail) oEmail.value = muc.email;
+        if (oSDT) oSDT.value = muc.phone;
+        if (oDiaChi) oDiaChi.value = muc.address;
+    }
+
+    function veDanhSach() {
+        var ds = layDanhSach();
+        var maHTML = '';
+        var mucDuocChon = ds[0];
+        for (var i = 0; i < ds.length; i++) {
+            var item = ds[i];
+            var dangChon = (item.id === maDangChon);
+            if (dangChon) {
+                mucDuocChon = item;
+            }
+            maHTML += '<label class="muc-nguoi-nhan' + (dangChon ? ' dang-chon' : '') + '" data-id="' + maHoaHTML(item.id) + '">';
+            maHTML += '  <div class="cot-nut-chon">';
+            maHTML += '    <input type="radio" class="nut-chon-nguoi-nhan" name="chonNguoiNhanShopee" value="' + maHoaHTML(item.id) + '"' + (dangChon ? ' checked' : '') + '>';
+            maHTML += '  </div>';
+            maHTML += '  <div class="cot-noi-dung-nguoi-nhan">';
+            maHTML += '    <div class="dong-ten-sdt">';
+            maHTML += '      <strong class="ten-nguoi-nhan">' + maHoaHTML(item.fullName) + '</strong>';
+            maHTML += '      <div class="dau-gach-dung">|</div>';
+            maHTML += '      <div class="sdt-nguoi-nhan">' + maHoaHTML(item.phone) + '</div>';
+            maHTML += '    </div>';
+            maHTML += '    <div class="dia-chi-nguoi-nhan">' + maHoaHTML(item.address) + '</div>';
+            maHTML += '    <div class="email-nguoi-nhan">Email: ' + maHoaHTML(item.email) + '</div>';
+            if (item.isDefault) {
+                maHTML += '    <div class="nhan-mac-dinh">Mặc định</div>';
+            }
+            maHTML += '  </div>';
+            maHTML += '  <div class="cot-thao-tac-nguoi-nhan">';
+            maHTML += '    <button type="button" class="nut-thao-tac-nguoi-nhan nut-cap-nhat-nguoi-nhan" data-id="' + maHoaHTML(item.id) + '">Cập nhật</button>';
+            if (!item.isDefault) {
+                maHTML += '    <button type="button" class="nut-thao-tac-nguoi-nhan nut-xoa-nguoi-nhan" data-id="' + maHoaHTML(item.id) + '">Xóa</button>';
+            }
+            maHTML += '  </div>';
+            maHTML += '</label>';
+        }
+        khungDanhSach.innerHTML = maHTML;
+        dongBoVaoFormAn(mucDuocChon);
+    }
+
+    function moKhungSua(muc) {
+        var khungSua = document.getElementById('khung-chinh-sua-nguoi-nhan');
+        if (!khungSua) return;
+        document.getElementById('tieu-de-khung-nguoi-nhan').textContent = muc ? 'Cập nhật thông tin người nhận' : 'Thêm thông tin người nhận mới';
+        document.getElementById('ma-nguoi-nhan-dang-sua').value = muc ? muc.id : '';
+        document.getElementById('sua-ho-ten-nguoi-nhan').value = muc ? muc.fullName : '';
+        document.getElementById('sua-sdt-nguoi-nhan').value = muc ? muc.phone : '';
+        document.getElementById('sua-email-nguoi-nhan').value = muc ? muc.email : '';
+        document.getElementById('sua-dia-chi-nguoi-nhan').value = muc ? muc.address : '';
+        khungSua.classList.remove('d-none');
+    }
+
+    if (khungDanhSach.getAttribute('data-da-gan') !== '1') {
+        khungDanhSach.setAttribute('data-da-gan', '1');
+
+        khungDanhSach.addEventListener('change', function (e) {
+            if (e.target && e.target.name === 'chonNguoiNhanShopee') {
+                maDangChon = e.target.value;
+                veDanhSach();
+            }
+        });
+
+        khungDanhSach.addEventListener('click', function (e) {
+            var nutCapNhat = e.target.closest ? e.target.closest('.nut-cap-nhat-nguoi-nhan') : null;
+            if (nutCapNhat) {
+                e.preventDefault();
+                var idSua = nutCapNhat.getAttribute('data-id');
+                var ds = layDanhSach();
+                for (var i = 0; i < ds.length; i++) {
+                    if (ds[i].id === idSua) {
+                        moKhungSua(ds[i]);
+                        break;
+                    }
+                }
+                return;
+            }
+            var nutXoa = e.target.closest ? e.target.closest('.nut-xoa-nguoi-nhan') : null;
+            if (nutXoa) {
+                e.preventDefault();
+                var idXoa = nutXoa.getAttribute('data-id');
+                var dsCu = layDanhSach();
+                var dsMoi = [];
+                for (var j = 0; j < dsCu.length; j++) {
+                    if (dsCu[j].id !== idXoa) {
+                        dsMoi.push(dsCu[j]);
+                    }
+                }
+                luuDanhSachPhu(dsMoi);
+                if (maDangChon === idXoa) {
+                    maDangChon = 'default';
+                }
+                veDanhSach();
+            }
+        });
+
+        var nutThem = document.getElementById('nut-them-nguoi-nhan-moi');
+        if (nutThem) {
+            nutThem.addEventListener('click', function () {
+                moKhungSua(null);
+            });
+        }
+
+        var nutHuy = document.getElementById('nut-huy-sua-nguoi-nhan');
+        if (nutHuy) {
+            nutHuy.addEventListener('click', function () {
+                document.getElementById('khung-chinh-sua-nguoi-nhan').classList.add('d-none');
+            });
+        }
+
+        var nutLuu = document.getElementById('nut-luu-sua-nguoi-nhan');
+        if (nutLuu) {
+            nutLuu.addEventListener('click', function () {
+                var idSua = document.getElementById('ma-nguoi-nhan-dang-sua').value;
+                var hoTen = document.getElementById('sua-ho-ten-nguoi-nhan').value.trim();
+                var sdt = document.getElementById('sua-sdt-nguoi-nhan').value.trim();
+                var email = document.getElementById('sua-email-nguoi-nhan').value.trim();
+                var diaChi = document.getElementById('sua-dia-chi-nguoi-nhan').value.trim();
+
+                if (!hoTen || !sdt || !email || !diaChi) {
+                    if (typeof hienThiThongBao === 'function') {
+                        hienThiThongBao('Vui lòng điền đầy đủ thông tin người nhận!', 'warning');
+                    }
+                    return;
+                }
+
+                var ds = layDanhSach();
+                if (idSua === 'default') {
+                    thongTinMacDinh.fullName = hoTen;
+                    thongTinMacDinh.phone = sdt;
+                    thongTinMacDinh.email = email;
+                    thongTinMacDinh.address = diaChi;
+                } else if (idSua) {
+                    for (var i = 0; i < ds.length; i++) {
+                        if (ds[i].id === idSua) {
+                            ds[i].fullName = hoTen;
+                            ds[i].phone = sdt;
+                            ds[i].email = email;
+                            ds[i].address = diaChi;
+                            break;
+                        }
+                    }
+                    luuDanhSachPhu(ds);
+                } else {
+                    var maMoi = 'rec_' + Date.now();
+                    ds.push({
+                        id: maMoi,
+                        fullName: hoTen,
+                        phone: sdt,
+                        email: email,
+                        address: diaChi,
+                        isDefault: false
+                    });
+                    luuDanhSachPhu(ds);
+                    maDangChon = maMoi;
+                }
+                document.getElementById('khung-chinh-sua-nguoi-nhan').classList.add('d-none');
+                veDanhSach();
+            });
+        }
+    }
+
+    veDanhSach();
 }

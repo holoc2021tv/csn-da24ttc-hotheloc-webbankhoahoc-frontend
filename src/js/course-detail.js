@@ -459,10 +459,65 @@ function hienThiDanhSachBinhLuan(maKhoaHoc) {
         maHTML += '  </div>';
         maHTML += '  <div class="mb-2">' + maHTMLSao + '<strong class="ms-1 small text-dark">(' + Number(danhGia.stars || 0) + '/5 sao)</strong></div>';
         maHTML += '  <div class="text-secondary">' + maHoaHTML(danhGia.comment) + '</div>';
+        if (danhGia.adminReply) {
+            maHTML += '  <div class="mt-2 p-2 bg-white border-start border-3 border-primary rounded small">';
+            maHTML += '    <strong class="text-primary"><i class="bi bi-reply-fill me-1"></i>Phản hồi từ Quản trị viên:</strong> ' + maHoaHTML(danhGia.adminReply);
+            if (danhGia.repliedAt) {
+                maHTML += ' <small class="text-muted">(' + maHoaHTML(danhGia.repliedAt) + ')</small>';
+            }
+            maHTML += '  </div>';
+        }
+        if (typeof kiemTraLaQuanTriVien === 'function' && kiemTraLaQuanTriVien()) {
+            var giaTriSan = danhGia.adminReply ? maHoaHTML(danhGia.adminReply) : '';
+            var chuNut = danhGia.adminReply ? 'Cập nhật' : 'Trả lời';
+            maHTML += '  <form class="mt-2 d-flex gap-2 form-tra-loi-truc-tiep-admin" data-ma-danh-gia="' + maHoaHTML(danhGia.id) + '" data-ma-khoa-hoc="' + maHoaHTML(maKhoaHoc) + '">';
+            maHTML += '    <input type="text" class="form-control form-control-sm" placeholder="Nhập phản hồi của Quản trị viên..." value="' + giaTriSan + '" required>';
+            maHTML += '    <button type="submit" class="btn btn-primary btn-sm text-nowrap"><i class="bi bi-send me-1"></i>' + chuNut + '</button>';
+            maHTML += '  </form>';
+        }
         maHTML += '</article>';
     }
 
     khungDanhSach.innerHTML = maHTML;
+
+    if (khungDanhSach.getAttribute('data-da-gan-tra-loi') !== '1') {
+        khungDanhSach.setAttribute('data-da-gan-tra-loi', '1');
+        khungDanhSach.addEventListener('submit', function (suKien) {
+            var bieuMau = suKien.target;
+            if (!bieuMau || !bieuMau.classList || !bieuMau.classList.contains('form-tra-loi-truc-tiep-admin')) {
+                return;
+            }
+            suKien.preventDefault();
+            if (typeof kiemTraLaQuanTriVien !== 'function' || !kiemTraLaQuanTriVien()) {
+                return;
+            }
+            var oNhap = bieuMau.querySelector('input');
+            var noiDungTraLoi = oNhap ? oNhap.value.trim() : '';
+            if (!noiDungTraLoi) {
+                return;
+            }
+            var maDanhGia = bieuMau.getAttribute('data-ma-danh-gia');
+            var maKhoaHocHienTai = bieuMau.getAttribute('data-ma-khoa-hoc');
+            var danhSach = typeof layTatCaDanhGia === 'function' ? layTatCaDanhGia() : [];
+            var daCapNhat = false;
+            var thoiGianHienTai = new Date().toLocaleTimeString('vi-VN') + ' ' + new Date().toLocaleDateString('vi-VN');
+            for (var j = 0; j < danhSach.length; j++) {
+                if (danhSach[j].id === maDanhGia) {
+                    danhSach[j].adminReply = noiDungTraLoi;
+                    danhSach[j].repliedAt = thoiGianHienTai;
+                    daCapNhat = true;
+                    break;
+                }
+            }
+            if (daCapNhat && typeof luuTatCaDanhGia === 'function') {
+                luuTatCaDanhGia(danhSach);
+                hienThiDanhSachBinhLuan(maKhoaHocHienTai);
+                if (typeof hienThiThongBao === 'function') {
+                    hienThiThongBao('Đã lưu phản hồi của Quản trị viên!', 'success');
+                }
+            }
+        });
+    }
 }
 
 function hienThiTrangThaiLoi(thongBaoLoi) {

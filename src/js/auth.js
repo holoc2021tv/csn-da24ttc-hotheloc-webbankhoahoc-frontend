@@ -23,6 +23,62 @@ var EMAIL_QUAN_TRI_MAC_DINH = 'admin@gmail.com';
 var GOOGLE_CLIENT_ID = '889890946704-fl5tp8d3fbko61iu00ckskk66u6p0dfd.apps.googleusercontent.com';
 var MAT_KHAU_QUAN_TRI_MAC_DINH = '123123123';
 
+function khoiTaoThanhThongBaoChayNgang() {
+    if (document.getElementById('thanh-thong-bao-chay-ngang')) {
+        return;
+    }
+    var dauTrang = document.querySelector('header');
+    if (!dauTrang) {
+        return;
+    }
+
+    var dsTin = [
+        {
+            tuKhoa: 'FLASH SALE 24H',
+            moTa: 'Ưu đãi lộ trình CNTT đổi mới mỗi ngày',
+            nhanNut: 'Săn sale ngay →',
+            duongDan: layDuongDanTrang('courses.html?group=promo')
+        },
+        {
+            tuKhoa: 'TRI ÂN HỘI VIÊN VIP',
+            moTa: 'Tích lũy chạm mốc 3.000.000đ nhận ngay Voucher giảm 30% gửi về Hộp thư',
+            nhanNut: 'Khám phá ngay →',
+            duongDan: layDuongDanTrang('courses.html')
+        },
+        {
+            tuKhoa: 'ĐẶC QUYỀN SINH VIÊN',
+            moTa: 'Nhập mã TVU2026 hoặc EDU50K khi thanh toán VietQR tự động',
+            nhanNut: 'Nhận ưu đãi →',
+            duongDan: layDuongDanTrang('courses.html?group=promo')
+        },
+        {
+            tuKhoa: 'HỌC THỰC CHIẾN 24/7',
+            moTa: '55 khóa học đa chuyên ngành, kích hoạt tức thì sau đối soát',
+            nhanNut: 'Xem lộ trình →',
+            duongDan: layDuongDanTrang('courses.html')
+        }
+    ];
+
+    var motVongHTML = '';
+    for (var i = 0; i < dsTin.length; i++) {
+        var tin = dsTin[i];
+        motVongHTML += '<div class="muc-thong-bao-chay">' +
+            '<strong>' + maHoaHTML(tin.tuKhoa) + '</strong>' +
+            ' · <em>' + maHoaHTML(tin.moTa) + '</em> · ' +
+            '<a href="' + maHoaHTML(tin.duongDan) + '">' + maHoaHTML(tin.nhanNut) + '</a>' +
+            '</div>' +
+            '<div class="ngan-cach-thong-bao" aria-hidden="true">•</div>';
+    }
+
+    var thanh = document.createElement('div');
+    thanh.id = 'thanh-thong-bao-chay-ngang';
+    thanh.className = 'thanh-thong-bao-chay-ngang';
+    thanh.setAttribute('role', 'region');
+    thanh.setAttribute('aria-label', 'Thông báo ưu đãi EduCourses');
+    thanh.innerHTML = '<div class="day-thong-bao-chay-ngang">' + motVongHTML + motVongHTML + '</div>';
+    dauTrang.insertBefore(thanh, dauTrang.firstChild);
+}
+
 // [capNhatChiSoHeader] Cap nhat dong bo so luong gio hang va yeu thich tren thanh menu
 function capNhatChiSoHeader() {
     if (typeof capNhatHuyHieuGioHang === 'function') {
@@ -42,6 +98,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var laTrangQuanTri = (duongDan.indexOf('admin.html') > -1 || duongDan.indexOf('admin-login.html') > -1);
 
     if (!laTrangQuanTri) {
+        khoiTaoThanhThongBaoChayNgang();
         themThanhTimKiemVaNutYeuThichVaoMenu();
         capNhatThanhMenu();
         capNhatChiSoHeader();
@@ -578,7 +635,7 @@ function khoiTaoKhungChatHoTroDemo() {
     var maChat = '';
     maChat += '<div id="hop-chat-ho-tro" class="card shadow-lg border-0 hop-chat-mo-rong d-none">';
     maChat += '  <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center py-2 px-3">';
-    maChat += '    <div class="fw-bold small"><i class="bi bi-headset me-2"></i>Hỗ Trợ EduCourses (Demo)</div>';
+    maChat += '    <div class="fw-bold small"><i class="bi bi-headset me-2"></i>Hỗ Trợ EduCourses</div>';
     maChat += '    <button type="button" id="nut-dong-khung-chat" class="btn btn-sm btn-link text-white p-0 text-decoration-none" title="Thu gọn"><i class="bi bi-x-lg"></i></button>';
     maChat += '  </div>';
     maChat += '  <div id="danh-sach-tin-nhan-chat" class="card-body p-3 vung-tin-nhan-chat"></div>';
@@ -593,7 +650,7 @@ function khoiTaoKhungChatHoTroDemo() {
     maChat += '  </form>';
     maChat += '</div>';
     maChat += '<button type="button" id="nut-mo-khung-chat" class="btn btn-primary rounded-pill shadow-lg px-3 py-2 fw-semibold nut-chat-noi-goc">';
-    maChat += '  <i class="bi bi-chat-dots-fill me-2"></i>Hỗ trợ (Demo)';
+    maChat += '  <i class="bi bi-chat-dots-fill me-2"></i>Hỗ trợ';
     maChat += '</button>';
 
     bocChat.innerHTML = maChat;

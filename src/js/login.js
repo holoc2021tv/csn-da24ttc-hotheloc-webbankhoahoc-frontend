@@ -220,7 +220,7 @@ function ganSuKienQuenMatKhau() {
         if (hopThoai && typeof bootstrap !== 'undefined' && bootstrap.Modal) {
             bootstrap.Modal.getOrCreateInstance(hopThoai).hide();
         }
-        hienThiThongBao('Đặt lại mật khẩu thành công (mô phỏng cục bộ trên trình duyệt)! Bạn có thể đăng nhập ngay.', 'success');
+        hienThiThongBao('Đặt lại mật khẩu thành công! Bạn có thể đăng nhập ngay.', 'success');
     });
 }
 

@@ -92,7 +92,7 @@ function layDanhSachKhoaHocDaMuaTuDon(donHangCuaToi) {
                     instructor: mon.instructor || (kh ? kh.instructor : 'Giảng viên EduCourses'),
                     image: mon.image || (kh ? kh.image : ''),
                     orderId: donHang.orderId,
-                    itemStatus: mon.itemStatus || 'Đã kích hoạt (mô phỏng)'
+                    itemStatus: chuanHoaTrangThaiDonHang(mon.itemStatus || 'Đã kích hoạt')
                 });
             }
         }
@@ -107,10 +107,10 @@ function taoTheKhoaHocDaMua(khoaHoc) {
     var tienDo = layTienDoHocTap(khoaHoc.id);
     var lopThanh = tienDo >= 100 ? 'thanh-tien-trinh-100' : (tienDo >= 50 ? 'thanh-tien-trinh-50' : 'thanh-tien-trinh-0');
     var mauThanh = tienDo >= 100 ? 'bg-success' : 'bg-primary';
-    var nhanTienDo = tienDo >= 100 ? 'Hoàn thành 100% (mô phỏng)' : (tienDo >= 50 ? 'Đang học 50% (mô phỏng)' : 'Chưa bắt đầu (0%)');
+    var nhanTienDo = tienDo >= 100 ? 'Hoàn thành 100%' : (tienDo >= 50 ? 'Đang học 50%' : 'Chưa bắt đầu (0%)');
     var nutTienDo = tienDo < 100
         ? '<button type="button" class="btn btn-outline-success btn-sm fw-semibold nut-hoan-thanh-khoa-hoc" data-ma-khoa-hoc="' + maAnToan + '"><i class="bi bi-check2-circle me-1"></i> Đánh dấu hoàn thành</button>'
-        : '<button type="button" class="btn btn-warning btn-sm fw-semibold text-dark nut-xem-chung-nhan" data-ma-khoa-hoc="' + maAnToan + '"><i class="bi bi-award-fill me-1"></i> Xem chứng nhận (Mô phỏng)</button>';
+        : '<button type="button" class="btn btn-warning btn-sm fw-semibold text-dark nut-xem-chung-nhan" data-ma-khoa-hoc="' + maAnToan + '"><i class="bi bi-award-fill me-1"></i> Xem chứng nhận</button>';
 
     return '<article class="card border-0 shadow-sm the-khoa-hoc">' +
         '  <img src="' + anhAnToan + '" class="card-img-top" alt="' + maHoaHTML(khoaHoc.title) + '">' +
@@ -133,20 +133,28 @@ function taoTheKhoaHocDaMua(khoaHoc) {
 
 function taoHangLichSuDonHang(don) {
     var cacMon = don.items || [];
-    var danhSachTenMon = [];
+    var danhSachHTML = '<ul class="mb-0 ps-3 small">';
     for (var s = 0; s < cacMon.length; s++) {
-        danhSachTenMon.push((cacMon[s].title || '') + ' (x' + (cacMon[s].quantity || 1) + ')');
+        danhSachHTML += '<li>' + maHoaHTML((cacMon[s].title || '') + ' (x' + (cacMon[s].quantity || 1) + ')') + '</li>';
     }
+    danhSachHTML += '</ul>';
     var lopBadge = kiemTraTrangThaiDonHopLe(don) ? 'bg-success' : 'bg-secondary';
     var phuMaTT = don.paymentCode ? ('<div class="text-muted small fw-normal">CK: ' + maHoaHTML(don.paymentCode) + '</div>') : '';
+
+    var phuongThucHienThi = typeof chuanHoaPhuongThucThanhToan === 'function'
+        ? chuanHoaPhuongThucThanhToan(don.paymentMethod)
+        : String(don.paymentMethod || 'Quét mã QR');
+    var trangThaiHienThi = typeof chuanHoaTrangThaiDonHang === 'function'
+        ? chuanHoaTrangThaiDonHang(don.status)
+        : String(don.status || 'Không xác định');
 
     return '<tr>' +
         '  <td class="fw-bold text-primary">' + maHoaHTML(don.orderId) + phuMaTT + '</td>' +
         '  <td class="text-secondary small">' + maHoaHTML(don.createdAt) + '</td>' +
-        '  <td><div class="fw-semibold">' + maHoaHTML(danhSachTenMon.join(', ')) + '</div></td>' +
-        '  <td><div class="badge bg-info-subtle text-dark border">' + maHoaHTML(don.paymentMethod || 'Mô phỏng') + '</div></td>' +
+        '  <td><div class="fw-semibold">' + danhSachHTML + '</div></td>' +
+        '  <td><div class="badge bg-info-subtle text-dark border">' + maHoaHTML(phuongThucHienThi) + '</div></td>' +
         '  <td class="fw-bold text-danger">' + maHoaHTML(dinhDangTienVND(don.totalAmount)) + '</td>' +
-        '  <td><div class="badge ' + lopBadge + '">' + maHoaHTML(don.status || 'Không xác định') + '</div></td>' +
+        '  <td><div class="badge ' + lopBadge + '">' + maHoaHTML(trangThaiHienThi) + '</div></td>' +
         '</tr>';
 }
 

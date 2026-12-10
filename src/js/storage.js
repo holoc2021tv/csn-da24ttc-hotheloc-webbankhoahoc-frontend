@@ -562,7 +562,6 @@ function luuLichSuChatHoTro(mangTinNhan) {
 }
 
 var KHOA_DON_VIETQR_CHO = 'EDU_PENDING_VIETQR';
-var KHOA_WEBHOOK_GIA_LAP = 'EDU_VIETQR_SIMULATED_PAID';
 var KHOA_TAI_KHOAN_GOOGLE = 'EDU_GOOGLE_ACCOUNTS';
 var KHOA_GOOGLE_CLIENT_ID = 'EDU_GOOGLE_CLIENT_ID';
 
@@ -588,21 +587,7 @@ function luuDonVietQRDangCho(donCho) {
 }
 
 function xoaDonVietQRDangCho() {
-    var daXoaWebhook = xoaDuLieuKho(KHOA_WEBHOOK_GIA_LAP);
-    var daXoaDonCho = xoaDuLieuKho(KHOA_DON_VIETQR_CHO);
-    return daXoaWebhook && daXoaDonCho;
-}
-
-function datTrangThaiWebhookGiaLap(maDon, daThanhToan) {
-    if (!daThanhToan) {
-        return xoaDuLieuKho(KHOA_WEBHOOK_GIA_LAP);
-    }
-    return luuDuLieuJSON(KHOA_WEBHOOK_GIA_LAP, { orderCode: String(maDon || ''), status: 'PAID', paidAt: Date.now() });
-}
-
-function kiemTraTrangThaiWebhookGiaLap(maDon) {
-    var kq = docDuLieuJSON(KHOA_WEBHOOK_GIA_LAP, null);
-    return Boolean(kq && kq.status === 'PAID' && String(kq.orderCode) === String(maDon || ''));
+    return xoaDuLieuKho(KHOA_DON_VIETQR_CHO);
 }
 
 function layDanhSachTaiKhoanGoogle() {
@@ -1249,7 +1234,7 @@ function luuLienHeMoi(hoTen, email, tieuDe, noiDung) {
         email: email,
         subject: tieuDe,
         message: noiDung,
-        status: 'Đã lưu cục bộ (mô phỏng)',
+        status: 'Đã tiếp nhận',
         dateISO: chuoiNgay,
         createdAt: thoiDiemHienTai.toLocaleString('vi-VN')
     };
@@ -1694,7 +1679,7 @@ function capNhatTienDoHocTap(maKhoaHoc, phanTramMoi) {
     return {
         success: daLuu,
         percent: daLuu ? ketQuaCuoi : 0,
-        message: daLuu ? 'Đã cập nhật tiến độ học tập (mô phỏng).' : 'Không thể lưu tiến độ học tập vào LocalStorage.'
+        message: daLuu ? 'Đã cập nhật tiến độ học tập.' : 'Không thể lưu tiến độ học tập vào LocalStorage.'
     };
 }
 
@@ -1714,7 +1699,7 @@ function layHoacCapChungNhanKhoaHoc(maKhoaHoc) {
         return { hopLe: false, thongBao: 'Từ chối cấp chứng nhận: Tài khoản hiện tại chưa sở hữu khóa học này.' };
     }
     if (layTienDoHocTap(maKhoaHoc) < 100) {
-        return { hopLe: false, thongBao: 'Bạn cần hoàn thành 100% tiến độ khóa học trước khi xem chứng nhận (mô phỏng).' };
+        return { hopLe: false, thongBao: 'Bạn cần hoàn thành 100% tiến độ khóa học trước khi xem chứng nhận.' };
     }
 
     var danhSach = layTatCaChungNhan();
@@ -2205,4 +2190,20 @@ function layDuLieuBonMucTrangChu() {
         promo: promo,
         newReleases: newReleases
     };
+}
+
+
+// Chuẩn hóa tên phương thức thanh toán và trạng thái đơn hàng khi hiển thị (loại bỏ nhãn dư thừa ở dữ liệu cũ)
+function chuanHoaPhuongThucThanhToan(phuongThuc) {
+    return String(phuongThuc || 'Quét mã QR')
+        .replace(/\s*minh họa\s*\(Mô phỏng\)/gi, '')
+        .replace(/\s*\([^)]*mô phỏng[^)]*\)/gi, '')
+        .trim();
+}
+
+function chuanHoaTrangThaiDonHang(trangThai) {
+    return String(trangThai || 'Không xác định')
+        .replace(/Thanh toán mô phỏng thành công/gi, 'Đã thanh toán')
+        .replace(/\s*\([^)]*mô phỏng[^)]*\)/gi, '')
+        .trim();
 }
