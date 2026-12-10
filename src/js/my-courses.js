@@ -222,9 +222,27 @@ function moHopThoaiVideoBaiGiang(maKhoaHoc) {
     if (oTieuDe) oTieuDe.textContent = tieuDe;
     if (oGiangVien) oGiangVien.textContent = 'Giảng viên hướng dẫn: ' + giangVien;
 
-    var phanTuVideo = document.getElementById('khung-video-bai-giang');
-    if (phanTuVideo) {
-        phanTuVideo.src = duongDanVideo;
+    var khungChuaVideo = document.getElementById('khung-chua-video-bai-giang');
+    var nutMoYouTube = document.getElementById('nut-mo-youtube-bai-giang');
+    var ketQuaPhat = typeof taoTrinhPhatVideoHTML === 'function'
+        ? taoTrinhPhatVideoHTML(duongDanVideo, tieuDe)
+        : null;
+    if (khungChuaVideo && ketQuaPhat) {
+        khungChuaVideo.innerHTML = ketQuaPhat.htmlTrinhPhat;
+    } else {
+        var phanTuVideo = document.getElementById('khung-video-bai-giang');
+        if (phanTuVideo) {
+            phanTuVideo.src = duongDanVideo;
+        }
+    }
+    if (nutMoYouTube) {
+        if (ketQuaPhat && ketQuaPhat.linkYouTube) {
+            nutMoYouTube.href = ketQuaPhat.linkYouTube;
+            nutMoYouTube.classList.remove('d-none');
+        } else {
+            nutMoYouTube.href = '#';
+            nutMoYouTube.classList.add('d-none');
+        }
     }
 
     capNhatTienDoHocTap(maKhoaHoc, 50);

@@ -149,14 +149,6 @@ function capNhatTienDoChiTiet(khoaHoc) {
     if (bar) { bar.value = percent; bar.textContent = percent + '%'; }
 }
 
-function layMaVideoYouTube(url) {
-    if (!url || typeof url !== 'string') {
-        return '';
-    }
-    var khop = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-    return khop ? khop[1] : '';
-}
-
 function layThongTinLoTrinhDayDu(khoaHoc) {
     var tongBai = Math.max(4, Number(khoaHoc.lessonsCount || 20));
     var loTrinhCoSan = Array.isArray(khoaHoc.roadmap) ? khoaHoc.roadmap : [];
@@ -254,19 +246,18 @@ function chuyenTabMediaChiTiet(moVideo, khoaHoc, baiHoc) {
     if (khungVideo && khoaHoc) {
         var mucBai = baiHoc || layThongTinLoTrinhDayDu(khoaHoc).lessons[0];
         var urlVideo = (mucBai && mucBai.videoUrl) ? mucBai.videoUrl : (khoaHoc.videoUrl || '');
-        var maYT = layMaVideoYouTube(urlVideo);
-        if (maYT) {
-            khungVideo.innerHTML = '<iframe class="w-100 h-100 border-0" src="https://www.youtube.com/embed/' + maHoaHTML(maYT) + '?rel=0" title="' + maHoaHTML((mucBai && mucBai.title) ? mucBai.title : (khoaHoc.title || 'Video bài học')) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-        } else {
-            var urlAnToan = kiemTraDuongDanAnToan(urlVideo, '');
-            if (urlAnToan) {
-                khungVideo.innerHTML = '<video id="video-chi-tiet-khoa-hoc" controls class="w-100 h-100"><source src="' + maHoaHTML(urlAnToan) + '" type="video/mp4">Trình duyệt của bạn không hỗ trợ phát video HTML5.</video>';
-            } else {
-                khungVideo.innerHTML = '<div class="d-flex align-items-center justify-content-center text-white p-4 text-center">Video bài giảng đang được cập nhật cho khóa học này.</div>';
-            }
-        }
+        var tieuDeVideo = (mucBai && mucBai.title) ? mucBai.title : (khoaHoc.title || 'Video bài học');
+        var ketQuaPhat = taoTrinhPhatVideoHTML(urlVideo, tieuDeVideo);
+        khungVideo.innerHTML = ketQuaPhat.htmlTrinhPhat;
+
         if (ghiChuVideo && mucBai) {
-            ghiChuVideo.innerHTML = '<i class="bi bi-play-circle-fill text-primary me-1"></i>Đang phát: <strong>' + maHoaHTML(mucBai.title) + '</strong>';
+            var nutYouTube = ketQuaPhat.linkYouTube
+                ? ' <a href="' + maHoaHTML(ketQuaPhat.linkYouTube) + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline-danger btn-sm fw-semibold ms-2"><i class="bi bi-youtube me-1"></i>Mở trên YouTube</a>'
+                : '';
+            ghiChuVideo.innerHTML = '<div class="d-flex flex-wrap align-items-center justify-content-between gap-2">' +
+                '<div><i class="bi bi-play-circle-fill text-primary me-1"></i>Đang phát: <strong>' + maHoaHTML(mucBai.title) + '</strong></div>' +
+                nutYouTube +
+                '</div>';
         }
     }
 }

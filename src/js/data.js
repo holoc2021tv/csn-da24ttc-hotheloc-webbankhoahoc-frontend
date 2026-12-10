@@ -5,7 +5,7 @@
 
 var KHOA_LUU_KHOA_HOC = 'EDU_COURSES';
 var KHOA_LUU_PHIEN_BAN_DU_LIEU = 'EDU_DATA_SCHEMA_VERSION';
-var PHIEN_BAN_DU_LIEU_HIEN_TAI = 'REAL_DATA_V7';
+var PHIEN_BAN_DU_LIEU_HIEN_TAI = 'REAL_DATA_V9';
 
 // Danh sach 55 khoa hoc voi chi so ban dau bang 0 (chi tang theo tuong tac thuc te)
 var DANH_SACH_KHOA_HOC_GOC = [
@@ -28,7 +28,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "13 giờ học",
         "lessonsCount": 25,
         "description": "Làm chủ hệ thống Grid System và các Component của Bootstrap 5.3 để thiết kế giao diện đa thiết bị chuẩn doanh nghiệp.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/g5QjTqvXf4A?si=3NuxvTVLwqdN2HiJ"
     },
     {
         "id": "KH02",
@@ -49,7 +50,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "14 giờ học",
         "lessonsCount": 26,
         "description": "Xây dựng bố cục website phức tạp, linh hoạt bằng các kỹ thuật CSS3, CSS Variables và Animation mới nhất.",
-        "level": "Trung cấp"
+        "level": "Trung cấp",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH03",
@@ -70,7 +72,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "15 giờ học",
         "lessonsCount": 27,
         "description": "Sử dụng đúng cấu trúc thẻ ngữ nghĩa HTML5 giúp tăng điểm khả năng tiếp cận và thứ hạng tìm kiếm Google.",
-        "level": "Nâng cao"
+        "level": "Nâng cao",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH04",
@@ -149,7 +152,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "17 giờ học",
         "lessonsCount": 29,
         "description": "Thực hành thiết kế 5 mẫu Landing Page thương mại điện tử và khóa học trực tuyến tốc độ tải nhanh.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH06",
@@ -170,7 +174,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "18 giờ học",
         "lessonsCount": 30,
         "description": "Tổ chức hệ thống biến màu sắc, khoảng cách và chữ viết giúp đổi giao diện toàn trang chỉ với một dòng code.",
-        "level": "Nâng cao"
+        "level": "Nâng cao",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH07",
@@ -191,7 +196,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "19 giờ học",
         "lessonsCount": 31,
         "description": "Làm quen với tư duy Component, Props, State và Hooks để phát triển ứng dụng Single Page Application.",
-        "level": "Trung cấp"
+        "level": "Trung cấp",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH08",
@@ -212,7 +218,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "20 giờ học",
         "lessonsCount": 32,
         "description": "Xây dựng giao diện tương tác thời gian thực với Composition API và Vue Router.",
-        "level": "Trung cấp"
+        "level": "Trung cấp",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH09",
@@ -233,7 +240,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "21 giờ học",
         "lessonsCount": 33,
         "description": "Phân tích hiệu năng bằng Google Lighthouse, tối ưu hình ảnh, lazy loading và giảm thiểu điểm nghẽn render.",
-        "level": "Nâng cao"
+        "level": "Nâng cao",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH10",
@@ -254,7 +262,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "22 giờ học",
         "lessonsCount": 34,
         "description": "Áp dụng chiến lược Mobile-First và Media Queries để hiển thị mượt mà trên điện thoại, máy tính bảng và PC.",
-        "level": "Trung cấp"
+        "level": "Trung cấp",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH11",
@@ -275,7 +284,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "23 giờ học",
         "lessonsCount": 35,
         "description": "Xây dựng trọn bộ giao diện trang chủ, bộ lọc sản phẩm, giỏ hàng và thanh toán trực tuyến.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH12",
@@ -296,7 +306,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "24 giờ học",
         "lessonsCount": 36,
         "description": "Nắm vững cách thao tác DOM, xử lý sự kiện, Regex validation và quản lý dữ liệu trình duyệt với LocalStorage.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH13",
@@ -317,7 +328,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "25 giờ học",
         "lessonsCount": 37,
         "description": "Hiểu sâu về Arrow Function, Destructuring, Modules, Promise, Fetch API và cơ chế Event Loop.",
-        "level": "Trung cấp"
+        "level": "Trung cấp",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH14",
@@ -338,7 +350,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "26 giờ học",
         "lessonsCount": 38,
         "description": "Ứng dụng LocalStorage để xây dựng giỏ hàng, lịch sử đơn hàng và phiên đăng nhập.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH15",
@@ -359,7 +372,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "27 giờ học",
         "lessonsCount": 39,
         "description": "Rèn luyện tư duy thuật toán tìm kiếm, sắp xếp, đệ quy và xử lý mảng đối tượng lớn trên Front-end.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH16",
@@ -380,7 +394,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "28 giờ học",
         "lessonsCount": 40,
         "description": "Thiết lập các bộ lọc kiểm tra số điện thoại 10 số, email, mật khẩu mạnh và mã Captcha chống spam.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH17",
@@ -401,7 +416,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "29 giờ học",
         "lessonsCount": 41,
         "description": "Áp dụng Class, Prototype, Kế thừa và Đóng gói để tổ chức mã nguồn JavaScript rõ ràng, dễ mở rộng.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH18",
@@ -422,7 +438,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "12 giờ học",
         "lessonsCount": 42,
         "description": "Kiểm soát kiểu dữ liệu chặt chẽ, Interface và Generics giúp hạn chế tối đa lỗi runtime khi chạy ứng dụng.",
-        "level": "Nâng cao"
+        "level": "Nâng cao",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH19",
@@ -443,7 +460,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "13 giờ học",
         "lessonsCount": 43,
         "description": "Giao tiếp dữ liệu JSON với máy chủ, xử lý mã lỗi HTTP, phân trang và tìm kiếm trực tiếp.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH20",
@@ -464,7 +482,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "14 giờ học",
         "lessonsCount": 44,
         "description": "Sử dụng Event Delegation, Debounce, Throttle và DocumentFragment để tăng tốc độ phản hồi giao diện.",
-        "level": "Nâng cao"
+        "level": "Nâng cao",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH21",
@@ -485,7 +504,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "15 giờ học",
         "lessonsCount": 45,
         "description": "Tự tay lập trình ứng dụng Todo List, Giỏ hàng, Máy tính, Đồng hồ bấm giờ, Trình phát video và Quiz.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH22",
@@ -506,7 +526,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "16 giờ học",
         "lessonsCount": 46,
         "description": "Phân tích, chuẩn hóa cơ sở dữ liệu 3NF và tối ưu hóa các câu lệnh truy vấn SELECT, JOIN, GROUP BY.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH23",
@@ -527,7 +548,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "17 giờ học",
         "lessonsCount": 47,
         "description": "Thiết lập bảng, khóa ngoại, Index, View, Stored Procedure và Trigger cho website thương mại điện tử.",
-        "level": "Nâng cao"
+        "level": "Nâng cao",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH24",
@@ -548,7 +570,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "18 giờ học",
         "lessonsCount": 48,
         "description": "Quản lý giao dịch (Transaction), phân quyền bảo mật, sao lưu phục hồi và tối ưu hóa truy vấn SQL Server.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH25",
@@ -569,7 +592,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "19 giờ học",
         "lessonsCount": 49,
         "description": "Lưu trữ tài liệu dạng JSON/BSON, thiết kế Schema linh hoạt và thực hiện Aggregation Pipeline.",
-        "level": "Trung cấp"
+        "level": "Trung cấp",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH26",
@@ -590,7 +614,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "20 giờ học",
         "lessonsCount": 50,
         "description": "Khai thác sức mạnh của PostgreSQL cho các hệ thống dữ liệu lớn, phân tích Execution Plan.",
-        "level": "Nâng cao"
+        "level": "Nâng cao",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH27",
@@ -611,7 +636,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "21 giờ học",
         "lessonsCount": 51,
         "description": "Mô hình hóa các bảng Khóa học, Người dùng, Giỏ hàng và Đơn hàng ngay trên trình duyệt bằng JSON.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH28",
@@ -632,7 +658,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "22 giờ học",
         "lessonsCount": 52,
         "description": "Viết truy vấn thống kê doanh thu theo tháng, sản phẩm bán chạy và tỷ lệ giữ chân khách hàng.",
-        "level": "Trung cấp"
+        "level": "Trung cấp",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH29",
@@ -653,7 +680,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "23 giờ học",
         "lessonsCount": 53,
         "description": "Tích hợp cơ sở dữ liệu đám mây thời gian thực và xác thực người dùng cho ứng dụng Front-end.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH30",
@@ -674,7 +702,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "24 giờ học",
         "lessonsCount": 24,
         "description": "Nhận diện lỗ hổng bảo mật trong truy vấn dữ liệu và áp dụng Prepared Statements an toàn.",
-        "level": "Nâng cao"
+        "level": "Nâng cao",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH31",
@@ -695,7 +724,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "25 giờ học",
         "lessonsCount": 25,
         "description": "Tăng tốc độ đọc dữ liệu gấp 10 lần bằng cơ chế Caching Key-Value trên bộ nhớ RAM.",
-        "level": "Nâng cao"
+        "level": "Nâng cao",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH32",
@@ -716,7 +746,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "26 giờ học",
         "lessonsCount": 26,
         "description": "Thành thạo quy trình quản lý phiên bản, phân nhánh (Branching), Pull Request và làm việc nhóm trên GitHub.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH33",
@@ -737,7 +768,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "27 giờ học",
         "lessonsCount": 27,
         "description": "Cấu hình Extensions, Prettier, ESLint, Live Server và kỹ thuật Debug JavaScript trực tiếp trên VS Code.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH34",
@@ -758,7 +790,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "28 giờ học",
         "lessonsCount": 28,
         "description": "Đưa đồ án website Front-end lên môi trường Internet miễn phí kèm tên miền tùy chỉnh và chứng chỉ HTTPS.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH35",
@@ -779,7 +812,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "29 giờ học",
         "lessonsCount": 29,
         "description": "Sử dụng tab Elements, Console, Network và Application để kiểm tra LocalStorage và sửa lỗi CSS/JS.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH36",
@@ -800,7 +834,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "12 giờ học",
         "lessonsCount": 30,
         "description": "Viết Dockerfile và docker-compose để đóng gói môi trường chạy web đồng nhất trên mọi máy tính.",
-        "level": "Trung cấp"
+        "level": "Trung cấp",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH37",
@@ -821,7 +856,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "13 giờ học",
         "lessonsCount": 31,
         "description": "Xây dựng bộ Collection kiểm thử API, biến môi trường và viết kịch bản kiểm tra phản hồi JSON.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH38",
@@ -842,7 +878,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "14 giờ học",
         "lessonsCount": 32,
         "description": "Tối ưu hóa quy trình build, nén file CSS/JS và quản lý thư viện bên thứ ba trong dự án Front-end.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH39",
@@ -863,7 +900,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "15 giờ học",
         "lessonsCount": 33,
         "description": "Thiết lập đường ống CI/CD tự động kiểm tra lỗi cú pháp HTML/CSS/JS mỗi khi đẩy code lên GitHub.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH40",
@@ -884,7 +922,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "16 giờ học",
         "lessonsCount": 34,
         "description": "Thành thạo các câu lệnh dòng lệnh quản lý thư mục, phân quyền file và thao tác máy chủ từ xa.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH41",
@@ -905,7 +944,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "17 giờ học",
         "lessonsCount": 35,
         "description": "Chuẩn hóa file README.md chuyên nghiệp và trình bày quyển báo cáo đồ án cơ sở ngành chuẩn ISO.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH42",
@@ -926,7 +966,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "18 giờ học",
         "lessonsCount": 36,
         "description": "Phương pháp khảo sát nghiệp vụ, xây dựng mô hình dữ liệu và thiết kế kiến trúc hệ thống phần mềm.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH43",
@@ -947,7 +988,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "19 giờ học",
         "lessonsCount": 37,
         "description": "Kỹ năng thu thập yêu cầu khách hàng, phân loại yêu cầu chức năng - phi chức năng và viết tài liệu SRS.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH44",
@@ -968,7 +1010,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "20 giờ học",
         "lessonsCount": 38,
         "description": "Thực hành vẽ các lược đồ UML chuẩn xác bằng Draw.io và StarUML cho chương 3 báo cáo đồ án.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH45",
@@ -989,7 +1032,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "21 giờ học",
         "lessonsCount": 39,
         "description": "Tổ chức Product Backlog, lập kế hoạch Sprint hàng tuần và theo dõi tiến độ đồ án hiệu quả.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH46",
@@ -1010,7 +1054,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "8 giờ học",
         "lessonsCount": 16,
         "description": "Khóa học miễn phí giúp người mới bắt đầu nắm vững cấu trúc trang web HTML5, bố cục CSS3 và tự tay xây dựng trang giới thiệu cá nhân.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH47",
@@ -1031,7 +1076,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "10 giờ học",
         "lessonsCount": 20,
         "description": "Thực hành vẽ Use Case, Activity, Sequence và Class Diagram chuẩn quy trình phân tích thiết kế hệ thống thông tin.",
-        "level": "Trung cấp"
+        "level": "Trung cấp",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH48",
@@ -1052,7 +1098,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "12 giờ học",
         "lessonsCount": 22,
         "description": "Hướng dẫn viết CV chuẩn kỹ thuật, trình bày dự án GitHub nổi bật và trả lời câu hỏi phỏng vấn thực tập/fresher tự tin.",
-        "level": "Nâng cao"
+        "level": "Nâng cao",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH49",
@@ -1073,7 +1120,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "6 giờ học",
         "lessonsCount": 14,
         "description": "Khóa học miễn phí hướng dẫn phương pháp Pomodoro, ghi chú kiến thức lập trình và phân bổ thời gian làm đồ án hiệu quả.",
-        "level": "Cơ bản"
+        "level": "Cơ bản",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH50",
@@ -1094,7 +1142,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "9 giờ học",
         "lessonsCount": 18,
         "description": "Xây dựng slide báo cáo mạch lạc, demo sản phẩm trực tiếp tự tin và xử lý các câu hỏi phản biện từ hội đồng chấm đồ án.",
-        "level": "Trung cấp"
+        "level": "Trung cấp",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH51",
@@ -1115,7 +1164,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "11 giờ học",
         "lessonsCount": 20,
         "description": "Thực hành quy trình Sprint Planning, Daily Meeting, Review & Retrospective cùng kỹ năng xử lý xung đột trong nhóm phát triển phần mềm.",
-        "level": "Nâng cao"
+        "level": "Nâng cao",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH52",
@@ -1136,7 +1186,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "14 giờ học",
         "lessonsCount": 26,
         "level": "Cơ bản",
-        "description": "Làm chủ Auto Layout, Component, Design System và tạo Prototype tương tác hoàn chỉnh trên Figma cho Website & Mobile App."
+        "description": "Làm chủ Auto Layout, Component, Design System và tạo Prototype tương tác hoàn chỉnh trên Figma cho Website & Mobile App.",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH53",
@@ -1157,7 +1208,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "16 giờ học",
         "lessonsCount": 30,
         "level": "Trung cấp",
-        "description": "Xây dựng RESTful API chuẩn cấu trúc MVC, xử lý Middleware, xác thực JWT và kết nối cơ sở dữ liệu với Node.js & Express.js."
+        "description": "Xây dựng RESTful API chuẩn cấu trúc MVC, xử lý Middleware, xác thực JWT và kết nối cơ sở dữ liệu với Node.js & Express.js.",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH54",
@@ -1178,7 +1230,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "10 giờ học",
         "lessonsCount": 18,
         "level": "Trung cấp",
-        "description": "Cải thiện Core Web Vitals, tối ưu hình ảnh, lazy loading, cấu trúc thẻ ngữ nghĩa HTML5 và tăng điểm Lighthouse toàn diện."
+        "description": "Cải thiện Core Web Vitals, tối ưu hình ảnh, lazy loading, cấu trúc thẻ ngữ nghĩa HTML5 và tăng điểm Lighthouse toàn diện.",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     },
     {
         "id": "KH55",
@@ -1199,7 +1252,8 @@ var DANH_SACH_KHOA_HOC_GOC = [
         "duration": "15 giờ học",
         "lessonsCount": 28,
         "level": "Nâng cao",
-        "description": "Nhận diện và phòng chống XSS, CSRF, SQL Injection, rò rỉ dữ liệu người dùng và kiểm thử an toàn ứng dụng web hiện đại."
+        "description": "Nhận diện và phòng chống XSS, CSRF, SQL Injection, rò rỉ dữ liệu người dùng và kiểm thử an toàn ứng dụng web hiện đại.",
+        "videoUrl": "https://youtu.be/xD8KCogqtds"
     }
 ];
 

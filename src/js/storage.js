@@ -2214,3 +2214,48 @@ function chuanHoaTrangThaiDonHang(trangThai) {
         .replace(/\s*\([^)]*mô phỏng[^)]*\)/gi, '')
         .trim();
 }
+
+
+// Tách mã video YouTube từ link watch, embed, shorts hoặc youtu.be
+function layMaVideoYouTube(url) {
+    if (!url || typeof url !== 'string') {
+        return '';
+    }
+    var khop = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    return khop ? khop[1] : '';
+}
+
+// Tạo HTML trình phát video dùng chung (YouTube iframe hoặc MP4) và nút mở thẳng YouTube khi cần
+function taoTrinhPhatVideoHTML(urlVideo, tieuDe) {
+    var maYT = layMaVideoYouTube(urlVideo);
+    var tieuDeAnToan = maHoaHTML(tieuDe || 'Video bài học');
+    if (maYT) {
+        var linkYouTube = 'https://www.youtube.com/watch?v=' + encodeURIComponent(maYT);
+        var htmlPhat = (typeof window !== 'undefined' && window.location && window.location.protocol === 'file:')
+            ? '<div class="d-flex flex-column align-items-center justify-content-center text-white p-4 text-center h-100">' +
+                '<i class="bi bi-youtube text-danger fs-1 mb-2"></i>' +
+                '<div class="fw-bold mb-1">Video học thử miễn phí</div>' +
+                '<div class="small text-light opacity-75 mb-3">Trình phát trực tiếp tạm khóa. Mời bạn bấm vào nút bên dưới để xem bài giảng trên YouTube.</div>' +
+                '<a href="' + maHoaHTML(linkYouTube) + '" target="_blank" rel="noopener noreferrer" class="btn btn-danger btn-sm fw-semibold"><i class="bi bi-play-fill me-1"></i>Xem video trên YouTube</a>' +
+                '</div>'
+            : '<iframe class="w-100 h-100 border-0" src="https://www.youtube.com/embed/' + maHoaHTML(maYT) + '?rel=0" title="' + tieuDeAnToan + '" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+        return {
+            maYouTube: maYT,
+            linkYouTube: linkYouTube,
+            htmlTrinhPhat: htmlPhat
+        };
+    }
+    var urlAnToan = kiemTraDuongDanAnToan(urlVideo, '');
+    if (urlAnToan) {
+        return {
+            maYouTube: '',
+            linkYouTube: '',
+            htmlTrinhPhat: '<video controls class="w-100 h-100"><source src="' + maHoaHTML(urlAnToan) + '" type="video/mp4">Trình duyệt của bạn không hỗ trợ phát video HTML5.</video>'
+        };
+    }
+    return {
+        maYouTube: '',
+        linkYouTube: '',
+        htmlTrinhPhat: '<div class="d-flex align-items-center justify-content-center text-white p-4 text-center h-100">Video bài giảng đang được cập nhật cho khóa học này.</div>'
+    };
+}
