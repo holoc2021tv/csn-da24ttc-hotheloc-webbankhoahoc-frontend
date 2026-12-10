@@ -1226,6 +1226,10 @@ function luuTatCaLienHe(mangLienHe) {
 }
 
 function luuLienHeMoi(hoTen, email, tieuDe, noiDung) {
+    if (String(noiDung || '').trim().length < 20) {
+        return { success: false, message: 'Nội dung tin nhắn phải có ít nhất 20 ký tự!' };
+    }
+
     var kiemTra = docDuLieuJSONCoTrangThai(KHOA_LUU_LIEN_HE, true);
     if (kiemTra.tonTai && !kiemTra.hopLe) {
         return { success: false, message: 'Dữ liệu liên hệ hiện không hợp lệ trong LocalStorage, chưa thể lưu mới.' };
@@ -1723,7 +1727,7 @@ function layHoacCapChungNhanKhoaHoc(maKhoaHoc) {
         userEmail: emailChuan,
         userName: nguoiDung.fullName || 'Học viên EduCourses',
         courseId: maKhoaHoc,
-        certCode: 'CERT-DEMO-' + maKhoaHoc + '-' + namHienTai + '-' + String(danhSach.length + 1),
+        certCode: 'CERT-EDU-' + maKhoaHoc + '-' + namHienTai + '-' + String(danhSach.length + 1),
         issuedAt: new Date().toLocaleDateString('vi-VN'),
         issuedAtISO: new Date().toISOString()
     };

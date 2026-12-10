@@ -280,7 +280,7 @@ function moHopThoaiChungNhan(maKhoaHoc) {
     if (oTenKH) oTenKH.textContent = khoaHoc.title || '';
     if (oGV) oGV.textContent = khoaHoc.instructor || 'Đội ngũ EduCourses';
     if (oNgay) oNgay.textContent = chungNhan.issuedAt || new Date().toLocaleDateString('vi-VN');
-    if (oMa) oMa.textContent = chungNhan.certCode || ('CERT-DEMO-' + (khoaHoc.id || 'EDU'));
+    if (oMa) oMa.textContent = chungNhan.certCode || ('CERT-EDU-' + (khoaHoc.id || 'EDU'));
 
     if (hopThoai && typeof bootstrap !== 'undefined' && bootstrap.Modal) {
         var modal = bootstrap.Modal.getOrCreateInstance(hopThoai);

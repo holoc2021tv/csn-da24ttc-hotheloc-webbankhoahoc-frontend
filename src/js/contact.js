@@ -56,6 +56,12 @@ function xuLyGuiLienHe(bieuMauLienHe) {
         return;
     }
 
+    if (noiDung.length < 20) {
+        hienThiThongBao('Nội dung tin nhắn phải có ít nhất 20 ký tự!', 'danger');
+        if (oNoiDung) oNoiDung.focus();
+        return;
+    }
+
     var ketQua = luuLienHeMoi(hoTen, email, tieuDe, noiDung);
     if (ketQua.success) {
         hienThiThongBao(ketQua.message, 'success');
