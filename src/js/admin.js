@@ -756,7 +756,7 @@ function hienThiDonHangGanDay(danhSachDonHang) {
             : ((tt === 'cancelled' || tt === 'refunded') ? '<div class="badge bg-danger-subtle text-danger">Đã hủy</div>' : '<div class="badge bg-success-subtle text-success">Hoàn thành</div>');
         html += '<tr>' +
             '<td class="fw-bold text-primary">' + maHoaHTML(don.orderId) + '</td>' +
-            '<td>' + maHoaHTML(don.customerName || don.customerEmail || '') + '</td>' +
+            '<td class="fw-semibold text-dark">' + maHoaHTML(don.customerName || don.customerEmail || '') + '</td>' +
             '<td class="small text-muted">' + maHoaHTML(don.createdAt || don.dateISO || '') + '</td>' +
             '<td class="fw-bold">' + dinhDangTienVND(don.totalAmount || 0) + '</td>' +
             '<td>' + badge + ' <button type="button" class="btn btn-outline-primary btn-sm ms-1 nut-xem-chi-tiet-don-gan-day" data-ma-don-hang="' + maHoaHTML(don.orderId) + '">Xem</button></td>' +

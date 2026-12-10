@@ -76,6 +76,13 @@ function kiemTraDuongDanAnToan(duongDan, duongDanDuPhong) {
         chuoiThuong.indexOf('vbscript:') === -1 &&
         chuoiSach.indexOf('//') !== 0 &&
         chuoiSach.indexOf(':') === -1) {
+        if (chuoiSach.indexOf('src/assets/') === 0 &&
+            typeof window !== 'undefined' &&
+            window.location &&
+            window.location.pathname &&
+            window.location.pathname.replace(/\\/g, '/').indexOf('/src/html/') !== -1) {
+            return '../' + chuoiSach.substring(4);
+        }
         return chuoiSach;
     }
 

@@ -37,8 +37,8 @@
     --bs-danger-bg-subtle: #FDECEC;
     --bs-danger-border-subtle: #F7B4B6;
     --bs-danger-text-emphasis: #B51B1F;
-    --font-family-base: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    --font-display: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-family-base: 'Plus Jakarta Sans', 'Be Vietnam Pro', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Be Vietnam Pro', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     --card-radius: 12px;
     --btn-radius: 8px;
@@ -364,12 +364,17 @@ img, svg, video, iframe {
 }
 
 .hop-ma-xac-thuc {
-    letter-spacing: 6px;
+    letter-spacing: 3px;
+    white-space: nowrap;
     font-family: 'Courier New', Courier, monospace;
     background-color: var(--primary-light);
     color: var(--primary-color);
     user-select: none;
     border-radius: var(--btn-radius);
+}
+
+.bang-gio-hang {
+    min-width: 640px;
 }
 
 .khung-thong-bao-noi {
@@ -1238,7 +1243,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
    11. BIEN GIAO DIEN & HIEU UNG QUAN TRI
    ========================================================================= */
 :root {
-    --edu-admin-font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --edu-admin-font: var(--bs-body-font-family);
     --edu-admin-canvas: #F8FAFC;
     --edu-admin-surface: #ffffff;
     --edu-admin-ink: #0f172a;
@@ -1251,6 +1256,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .admin-body {
     font-family: var(--edu-admin-font);
+    font-size: 0.9375rem;
     background-color: var(--edu-admin-canvas);
     color: var(--edu-admin-ink);
     -webkit-font-smoothing: antialiased;
@@ -1414,7 +1420,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .admin-panel .table thead th {
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 600;
     color: #475569;
     background-color: #f8fafc;
@@ -1424,9 +1430,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .admin-panel .table tbody td {
+    font-size: 0.875rem;
     padding: 12px;
     border-bottom-color: rgba(15, 23, 42, 0.06);
     font-variant-numeric: tabular-nums;
+}
+
+.admin-panel .table tbody td .small,
+.admin-panel .table tbody td small {
+    font-size: 0.8125rem;
 }
 
 .admin-panel .table tbody tr {
@@ -2758,7 +2770,7 @@ main .sticky-top,
     }
 
     .thanh-dieu-huong .input-group {
-        max-width: 215px;
+        max-width: 185px;
     }
 
     .thanh-dieu-huong .input-group .form-control,
@@ -2775,6 +2787,13 @@ main .sticky-top,
 
     .nhom-nut-menu-phai {
         gap: 0.35rem;
+    }
+
+    .nhom-nut-menu-phai .dropdown-toggle {
+        max-width: 175px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 }
 
