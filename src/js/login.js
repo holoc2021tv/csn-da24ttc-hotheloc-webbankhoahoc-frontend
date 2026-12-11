@@ -1,7 +1,7 @@
 /**
- * FILE: src/js/login.js
- * NHIEM VU: Xu ly dang nhap danh rieng cho Hoc vien (chan tai khoan Admin), ho tro dang nhap
- * nhieu tai khoan cung luc (?mode=add), Captcha va quen mat khau mo phong.
+ * TỆP: src/js/login.js
+ * NHIỆM VỤ: Xử lý đăng nhập dành riêng cho Học viên (chặn tài khoản Quản trị),
+ * hỗ trợ đăng nhập song song nhiều tài khoản, Captcha và khôi phục mật khẩu qua Email OTP (EmailJS).
  */
 
 var maXacThucDangNhapHienTai = '';
@@ -142,86 +142,410 @@ function ganSuKienBieuMauDangNhap() {
     });
 }
 
-var maCaptchaQuenMatKhau = '';
+// Cấu hình EmailJS miễn phí để gửi mã OTP thật qua Email (điền 3 mã từ trang quản trị EmailJS của bạn)
+var CAU_HINH_EMAILJS_OTP = {
+    serviceId: '',
+    templateId: '',
+    publicKey: ''
+};
 
-function taoMaCaptchaQuenMatKhau() {
-    maCaptchaQuenMatKhau = taoMaCaptcha(5);
-    var khung = document.getElementById('hien-thi-captcha-quen-mat-khau');
-    if (khung) khung.textContent = maCaptchaQuenMatKhau;
+var phienOtpQuenMatKhau = {
+    email: '',
+    fullName: '',
+    code: '',
+    expiresAt: 0,
+    attempts: 0,
+    verified: false,
+    timerId: null
+};
+
+function sinhMaOtp6So() {
+    var ma = '';
+    for (var i = 0; i < 6; i++) {
+        ma += String(Math.floor(Math.random() * 10));
+    }
+    return ma;
+}
+
+function guiEmailOtpQuaEmailJS(emailNhan, tenNhan, maOtp) {
+    if (!CAU_HINH_EMAILJS_OTP.serviceId || !CAU_HINH_EMAILJS_OTP.templateId || !CAU_HINH_EMAILJS_OTP.publicKey) {
+        return Promise.reject(new Error('Chưa cấu hình khóa EmailJS (serviceId, templateId, publicKey) trong tệp src/js/login.js.'));
+    }
+    return fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            service_id: CAU_HINH_EMAILJS_OTP.serviceId,
+            template_id: CAU_HINH_EMAILJS_OTP.templateId,
+            user_id: CAU_HINH_EMAILJS_OTP.publicKey,
+            template_params: {
+                to_email: emailNhan,
+                to_name: tenNhan || 'Học viên',
+                otp_code: maOtp,
+                expire_minutes: '2',
+                app_name: 'EduCourses'
+            }
+        })
+    }).then(function(res) {
+        if (!res.ok) {
+            return res.text().then(function(txt) {
+                throw new Error(txt || ('Lỗi máy chủ EmailJS (' + res.status + ')'));
+            });
+        }
+        return true;
+    });
+}
+
+function chuyenBuocQuenMatKhau(buoc) {
+    var b1 = document.getElementById('bieu-mau-qmk-buoc-1');
+    var b2 = document.getElementById('bieu-mau-qmk-buoc-2');
+    var b3 = document.getElementById('bieu-mau-qmk-buoc-3');
+    if (b1) b1.classList.toggle('d-none', buoc !== 1);
+    if (b2) b2.classList.toggle('d-none', buoc !== 2);
+    if (b3) b3.classList.toggle('d-none', buoc !== 3);
+
+    var cacBuoc = document.querySelectorAll('.buoc-qmk-item');
+    for (var i = 0; i < cacBuoc.length; i++) {
+        var so = Number(cacBuoc[i].getAttribute('data-buoc-qmk'));
+        cacBuoc[i].classList.toggle('active', so === buoc);
+        cacBuoc[i].classList.toggle('completed', so < buoc);
+    }
+}
+
+function dungDemNguocOtp() {
+    if (phienOtpQuenMatKhau.timerId) {
+        clearInterval(phienOtpQuenMatKhau.timerId);
+        phienOtpQuenMatKhau.timerId = null;
+    }
+}
+
+function batDauDemNguocOtp(giay) {
+    dungDemNguocOtp();
+    var oDem = document.getElementById('dem-nguoc-otp-qmk');
+    var nutGuiLai = document.getElementById('nut-gui-lai-otp-qmk');
+    var conLai = giay;
+    if (oDem) oDem.textContent = conLai + 's';
+    if (nutGuiLai) nutGuiLai.disabled = true;
+
+    phienOtpQuenMatKhau.timerId = setInterval(function() {
+        conLai -= 1;
+        if (conLai <= 0) {
+            dungDemNguocOtp();
+            if (oDem) oDem.textContent = 'Hết hạn';
+            if (nutGuiLai) nutGuiLai.disabled = false;
+        } else {
+            if (oDem) oDem.textContent = conLai + 's';
+        }
+    }, 1000);
+}
+
+function xoaTrangCacOOtp() {
+    var cacO = document.querySelectorAll('.o-nhap-otp-qmk');
+    for (var i = 0; i < cacO.length; i++) {
+        cacO[i].value = '';
+    }
+    if (cacO.length > 0) cacO[0].focus();
+}
+
+function layChuoiOtpDaNhap() {
+    var cacO = document.querySelectorAll('.o-nhap-otp-qmk');
+    var kq = '';
+    for (var i = 0; i < cacO.length; i++) {
+        kq += (cacO[i].value || '').trim();
+    }
+    return kq;
+}
+
+function datLaiPhienQuenMatKhau() {
+    dungDemNguocOtp();
+    phienOtpQuenMatKhau.email = '';
+    phienOtpQuenMatKhau.fullName = '';
+    phienOtpQuenMatKhau.code = '';
+    phienOtpQuenMatKhau.expiresAt = 0;
+    phienOtpQuenMatKhau.attempts = 0;
+    phienOtpQuenMatKhau.verified = false;
+    var b1 = document.getElementById('bieu-mau-qmk-buoc-1');
+    var b3 = document.getElementById('bieu-mau-qmk-buoc-3');
+    if (b1) b1.reset();
+    if (b3) b3.reset();
+    xoaTrangCacOOtp();
+    capNhatThanhDoManhMatKhau('');
+    chuyenBuocQuenMatKhau(1);
+}
+
+function capNhatThanhDoManhMatKhau(mk) {
+    var thanh = document.getElementById('thanh-do-manh-mk-qmk');
+    var nhan = document.getElementById('nhan-do-manh-mk-qmk');
+    if (!thanh || !nhan) return;
+    if (!mk) {
+        thanh.style.width = '0%';
+        thanh.className = 'progress-bar bg-danger';
+        nhan.textContent = '';
+        return;
+    }
+    var diem = 0;
+    if (mk.length >= 6) diem += 1;
+    if (mk.length >= 8) diem += 1;
+    if (/[A-Z]/.test(mk) && /[a-z]/.test(mk)) diem += 1;
+    if (/[0-9]/.test(mk)) diem += 1;
+    if (/[^A-Za-z0-9]/.test(mk)) diem += 1;
+
+    if (diem <= 2) {
+        thanh.style.width = '35%';
+        thanh.className = 'progress-bar bg-danger';
+        nhan.textContent = 'Độ mạnh mật khẩu: Yếu';
+    } else if (diem <= 3) {
+        thanh.style.width = '70%';
+        thanh.className = 'progress-bar bg-warning';
+        nhan.textContent = 'Độ mạnh mật khẩu: Trung bình';
+    } else {
+        thanh.style.width = '100%';
+        thanh.className = 'progress-bar bg-success';
+        nhan.textContent = 'Độ mạnh mật khẩu: Mạnh';
+    }
 }
 
 function ganSuKienQuenMatKhau() {
     var nutMo = document.getElementById('nut-mo-quen-mat-khau');
     var hopThoai = document.getElementById('hop-thoai-quen-mat-khau');
-    var bieuMau = document.getElementById('bieu-mau-quen-mat-khau');
-    var nutDoi = document.getElementById('nut-doi-captcha-quen-mat-khau');
-
-    if (nutDoi) {
-        nutDoi.addEventListener('click', taoMaCaptchaQuenMatKhau);
-    }
+    var formB1 = document.getElementById('bieu-mau-qmk-buoc-1');
+    var formB2 = document.getElementById('bieu-mau-qmk-buoc-2');
+    var formB3 = document.getElementById('bieu-mau-qmk-buoc-3');
+    var nutQuayLaiB1 = document.getElementById('nut-quay-lai-buoc-1-qmk');
+    var nutGuiLaiOtp = document.getElementById('nut-gui-lai-otp-qmk');
+    var oMkMoi = document.getElementById('mat-khau-moi-khoi-phuc');
 
     if (nutMo && hopThoai) {
         nutMo.addEventListener('click', function() {
-            taoMaCaptchaQuenMatKhau();
+            datLaiPhienQuenMatKhau();
             if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
                 bootstrap.Modal.getOrCreateInstance(hopThoai).show();
             }
         });
+        hopThoai.addEventListener('hidden.bs.modal', function() {
+            dungDemNguocOtp();
+        });
     }
 
-    if (!bieuMau) {
-        return;
+    if (oMkMoi) {
+        oMkMoi.addEventListener('input', function() {
+            capNhatThanhDoManhMatKhau(this.value);
+        });
     }
 
-    bieuMau.addEventListener('submit', function(e) {
-        e.preventDefault();
-        var email = document.getElementById('email-quen-mat-khau').value.trim().toLowerCase();
-        var matKhauMoi = document.getElementById('mat-khau-moi-khoi-phuc').value;
-        var maNhap = document.getElementById('o-nhap-captcha-quen-mat-khau').value.trim().toUpperCase();
+    // Tự động chuyển ô, lùi ô và hỗ trợ dán 6 số cho các ô OTP
+    var cacOOtp = document.querySelectorAll('.o-nhap-otp-qmk');
+    for (var idx = 0; idx < cacOOtp.length; idx++) {
+        (function(i) {
+            cacOOtp[i].addEventListener('input', function() {
+                this.value = this.value.replace(/\D/g, '').slice(0, 1);
+                if (this.value && i < cacOOtp.length - 1) {
+                    cacOOtp[i + 1].focus();
+                }
+            });
+            cacOOtp[i].addEventListener('keydown', function(ev) {
+                if (ev.key === 'Backspace' && !this.value && i > 0) {
+                    cacOOtp[i - 1].focus();
+                }
+            });
+            cacOOtp[i].addEventListener('paste', function(ev) {
+                ev.preventDefault();
+                var text = (ev.clipboardData || window.clipboardData).getData('text') || '';
+                var digits = text.replace(/\D/g, '').slice(0, 6);
+                for (var k = 0; k < cacOOtp.length; k++) {
+                    cacOOtp[k].value = digits[k] || '';
+                }
+                var viTri = Math.min(digits.length, cacOOtp.length - 1);
+                cacOOtp[viTri].focus();
+            });
+        })(idx);
+    }
 
-        if (maNhap !== maCaptchaQuenMatKhau) {
-            hienThiThongBao('Mã xác thực Captcha không khớp!', 'danger');
-            taoMaCaptchaQuenMatKhau();
-            return;
+    function thucHienGuiOtp(email, ten, nutBam) {
+        var maMoi = sinhMaOtp6So();
+        var nhanCu = nutBam ? nutBam.innerHTML : '';
+        if (nutBam) {
+            nutBam.disabled = true;
+            nutBam.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Đang gửi...';
         }
-        if (matKhauMoi.length < 6) {
-            hienThiThongBao('Mật khẩu mới phải có tối thiểu 6 ký tự.', 'warning');
-            return;
-        }
+        guiEmailOtpQuaEmailJS(email, ten, maMoi).then(function() {
+            phienOtpQuenMatKhau.email = email;
+            phienOtpQuenMatKhau.fullName = ten;
+            phienOtpQuenMatKhau.code = maMoi;
+            phienOtpQuenMatKhau.expiresAt = Date.now() + 120000;
+            phienOtpQuenMatKhau.attempts = 0;
+            phienOtpQuenMatKhau.verified = false;
 
-        damBaoTaiKhoanQuanTri();
-        var ketQuaDoc = docDuLieuJSONCoTrangThai('EDU_USERS', true);
-        if (ketQuaDoc.tonTai && !ketQuaDoc.hopLe) {
-            hienThiThongBao('Dữ liệu EDU_USERS đang bị lỗi định dạng JSON.', 'danger');
-            return;
-        }
-
-        var danhSach = ketQuaDoc.duLieu.slice();
-        var daTimThay = false;
-        for (var i = 0; i < danhSach.length; i++) {
-            if (danhSach[i] && typeof danhSach[i].email === 'string' && danhSach[i].email.toLowerCase() === email && danhSach[i].role !== 'admin') {
-                danhSach[i].password = matKhauMoi;
-                daTimThay = true;
-                break;
+            var hienEmail = document.getElementById('hien-thi-email-nhan-otp');
+            if (hienEmail) hienEmail.textContent = email;
+            chuyenBuocQuenMatKhau(2);
+            xoaTrangCacOOtp();
+            batDauDemNguocOtp(120);
+            hienThiThongBao('Đã gửi mã OTP 6 chữ số tới email ' + email + '. Vui lòng kiểm tra hộp thư.', 'success');
+        }).catch(function(err) {
+            hienThiThongBao('Không thể gửi mã OTP qua Email: ' + (err && err.message ? err.message : 'Lỗi kết nối EmailJS.'), 'danger');
+        }).finally(function() {
+            if (nutBam) {
+                nutBam.disabled = false;
+                nutBam.innerHTML = nhanCu;
             }
-        }
+        });
+    }
 
-        if (!daTimThay) {
-            hienThiThongBao('Không tìm thấy tài khoản học viên với email này!', 'danger');
-            taoMaCaptchaQuenMatKhau();
-            return;
-        }
+    // Bước 1: Kiểm tra email học viên hợp lệ (chặn tuyệt đối tài khoản Admin)
+    if (formB1) {
+        formB1.addEventListener('submit', function(e) {
+            e.preventDefault();
+            var email = document.getElementById('email-quen-mat-khau').value.trim().toLowerCase();
+            if (!email) {
+                hienThiThongBao('Vui lòng nhập địa chỉ email tài khoản.', 'warning');
+                return;
+            }
 
-        if (!luuDuLieuJSON('EDU_USERS', danhSach)) {
-            hienThiThongBao('Không thể lưu mật khẩu mới vào LocalStorage.', 'danger');
-            return;
-        }
-        bieuMau.reset();
-        if (hopThoai && typeof bootstrap !== 'undefined' && bootstrap.Modal) {
-            bootstrap.Modal.getOrCreateInstance(hopThoai).hide();
-        }
-        hienThiThongBao('Đặt lại mật khẩu thành công! Bạn có thể đăng nhập ngay.', 'success');
-    });
+            damBaoTaiKhoanQuanTri();
+            var ketQuaDoc = docDuLieuJSONCoTrangThai('EDU_USERS', true);
+            if (ketQuaDoc.tonTai && !ketQuaDoc.hopLe) {
+                hienThiThongBao('Dữ liệu tài khoản trong LocalStorage đang bị lỗi định dạng JSON.', 'danger');
+                return;
+            }
+
+            var taiKhoan = null;
+            for (var i = 0; i < ketQuaDoc.duLieu.length; i++) {
+                var u = ketQuaDoc.duLieu[i];
+                if (u && typeof u.email === 'string' && u.email.toLowerCase() === email) {
+                    taiKhoan = u;
+                    break;
+                }
+            }
+
+            if (!taiKhoan) {
+                hienThiThongBao('Email này chưa được đăng ký trong hệ thống!', 'danger');
+                return;
+            }
+            if (taiKhoan.role === 'admin' || email === EMAIL_QUAN_TRI_MAC_DINH) {
+                hienThiThongBao('Tài khoản Quản trị viên không hỗ trợ đặt lại mật khẩu tại cổng học viên. Vui lòng đổi mật khẩu bên trong Trang quản trị sau khi đăng nhập.', 'warning');
+                return;
+            }
+            if (taiKhoan.status === 'locked') {
+                hienThiThongBao('Tài khoản này đang bị tạm khóa. Không thể khôi phục mật khẩu.', 'danger');
+                return;
+            }
+
+            thucHienGuiOtp(email, taiKhoan.fullName || 'Học viên', document.getElementById('nut-gui-otp-qmk'));
+        });
+    }
+
+    if (nutQuayLaiB1) {
+        nutQuayLaiB1.addEventListener('click', function() {
+            dungDemNguocOtp();
+            chuyenBuocQuenMatKhau(1);
+        });
+    }
+
+    if (nutGuiLaiOtp) {
+        nutGuiLaiOtp.addEventListener('click', function() {
+            if (!phienOtpQuenMatKhau.email) return;
+            thucHienGuiOtp(phienOtpQuenMatKhau.email, phienOtpQuenMatKhau.fullName, nutGuiLaiOtp);
+        });
+    }
+
+    // Bước 2: Xác nhận mã OTP 6 chữ số
+    if (formB2) {
+        formB2.addEventListener('submit', function(e) {
+            e.preventDefault();
+            var maNhap = layChuoiOtpDaNhap();
+            if (maNhap.length !== 6) {
+                hienThiThongBao('Vui lòng nhập đầy đủ 6 chữ số mã OTP.', 'warning');
+                return;
+            }
+            if (!phienOtpQuenMatKhau.code || Date.now() > phienOtpQuenMatKhau.expiresAt) {
+                hienThiThongBao('Mã OTP đã hết hiệu lực. Vui lòng bấm Gửi lại mã.', 'danger');
+                return;
+            }
+            if (maNhap !== phienOtpQuenMatKhau.code) {
+                phienOtpQuenMatKhau.attempts += 1;
+                if (phienOtpQuenMatKhau.attempts >= 5) {
+                    phienOtpQuenMatKhau.code = '';
+                    dungDemNguocOtp();
+                    var nutGuiLai = document.getElementById('nut-gui-lai-otp-qmk');
+                    if (nutGuiLai) nutGuiLai.disabled = false;
+                    hienThiThongBao('Bạn đã nhập sai OTP quá 5 lần. Mã đã bị hủy, vui lòng gửi lại mã mới.', 'danger');
+                } else {
+                    hienThiThongBao('Mã OTP không chính xác! Còn ' + (5 - phienOtpQuenMatKhau.attempts) + ' lần thử.', 'danger');
+                }
+                xoaTrangCacOOtp();
+                return;
+            }
+
+            phienOtpQuenMatKhau.verified = true;
+            phienOtpQuenMatKhau.code = '';
+            dungDemNguocOtp();
+            chuyenBuocQuenMatKhau(3);
+            var oMk = document.getElementById('mat-khau-moi-khoi-phuc');
+            if (oMk) oMk.focus();
+            hienThiThongBao('Xác thực mã OTP thành công! Hãy đặt mật khẩu mới.', 'success');
+        });
+    }
+
+    // Bước 3: Lưu mật khẩu mới vào LocalStorage
+    if (formB3) {
+        formB3.addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!phienOtpQuenMatKhau.verified || !phienOtpQuenMatKhau.email) {
+                hienThiThongBao('Phiên xác thực OTP không hợp lệ. Vui lòng thực hiện lại từ đầu.', 'danger');
+                datLaiPhienQuenMatKhau();
+                return;
+            }
+
+            var matKhauMoi = document.getElementById('mat-khau-moi-khoi-phuc').value;
+            var xacNhanMk = document.getElementById('xac-nhan-mat-khau-moi-khoi-phuc').value;
+
+            if (matKhauMoi.length < 6) {
+                hienThiThongBao('Mật khẩu mới phải có tối thiểu 6 ký tự.', 'warning');
+                return;
+            }
+            if (matKhauMoi !== xacNhanMk) {
+                hienThiThongBao('Xác nhận mật khẩu mới chưa khớp!', 'danger');
+                return;
+            }
+
+            damBaoTaiKhoanQuanTri();
+            var ketQuaDoc = docDuLieuJSONCoTrangThai('EDU_USERS', true);
+            if (ketQuaDoc.tonTai && !ketQuaDoc.hopLe) {
+                hienThiThongBao('Dữ liệu tài khoản trong LocalStorage đang bị lỗi định dạng JSON.', 'danger');
+                return;
+            }
+
+            var danhSach = ketQuaDoc.duLieu.slice();
+            var daTimThay = false;
+            for (var i = 0; i < danhSach.length; i++) {
+                if (danhSach[i] && typeof danhSach[i].email === 'string' && danhSach[i].email.toLowerCase() === phienOtpQuenMatKhau.email && danhSach[i].role !== 'admin') {
+                    danhSach[i].password = matKhauMoi;
+                    daTimThay = true;
+                    break;
+                }
+            }
+
+            if (!daTimThay) {
+                hienThiThongBao('Không tìm thấy tài khoản học viên để cập nhật mật khẩu!', 'danger');
+                return;
+            }
+
+            if (!luuDuLieuJSON('EDU_USERS', danhSach)) {
+                hienThiThongBao('Không thể lưu mật khẩu mới vào LocalStorage.', 'danger');
+                return;
+            }
+
+            var emailDaKhoiPhuc = phienOtpQuenMatKhau.email;
+            datLaiPhienQuenMatKhau();
+            if (hopThoai && typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+                bootstrap.Modal.getOrCreateInstance(hopThoai).hide();
+            }
+            var oEmailDangNhap = document.getElementById('email-dang-nhap');
+            if (oEmailDangNhap) oEmailDangNhap.value = emailDaKhoiPhuc;
+            hienThiThongBao('Đặt lại mật khẩu thành công! Bạn có thể đăng nhập bằng mật khẩu mới ngay bây giờ.', 'success');
+        });
+    }
 }
 
 document.addEventListener('keydown', function(e) {

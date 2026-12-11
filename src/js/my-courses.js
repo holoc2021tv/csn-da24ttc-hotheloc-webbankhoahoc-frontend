@@ -273,14 +273,44 @@ function moHopThoaiChungNhan(maKhoaHoc) {
     var oTenHV = document.getElementById('chung-nhan-ten-hoc-vien');
     var oTenKH = document.getElementById('chung-nhan-ten-khoa-hoc');
     var oGV = document.getElementById('chung-nhan-giang-vien');
+    var oBatDau = document.getElementById('chung-nhan-ngay-bat-dau');
     var oNgay = document.getElementById('chung-nhan-ngay-cap');
     var oMa = document.getElementById('chung-nhan-ma-so');
+    var oThoiLuong = document.getElementById('chung-nhan-thoi-luong');
 
-    if (oTenHV) oTenHV.textContent = chungNhan.userName || 'Học viên EduCourses';
+    var ngayBatDau = chungNhan.startedAt || '';
+    if (!ngayBatDau && typeof layTatCaDonHang === 'function') {
+        var nguoiDungHT = typeof layNguoiDungHienTai === 'function' ? layNguoiDungHienTai() : null;
+        var emailHT = nguoiDungHT && nguoiDungHT.email ? String(nguoiDungHT.email).trim().toLowerCase() : '';
+        var dsDon = layTatCaDonHang();
+        for (var idxDon = dsDon.length - 1; idxDon >= 0; idxDon--) {
+            var donItem = dsDon[idxDon];
+            if (!donItem || (emailHT && String(donItem.customerEmail || '').trim().toLowerCase() !== emailHT)) continue;
+            if (typeof kiemTraTrangThaiDonHopLe === 'function' && !kiemTraTrangThaiDonHopLe(donItem)) continue;
+            var itemsDon = Array.isArray(donItem.items) ? donItem.items : [];
+            var coKhoa = false;
+            for (var jIt = 0; jIt < itemsDon.length; jIt++) {
+                var monIt = itemsDon[jIt];
+                if (monIt === maKhoaHoc || (monIt && typeof monIt === 'object' && monIt.id === maKhoaHoc)) {
+                    coKhoa = true;
+                    break;
+                }
+            }
+            if (coKhoa) {
+                ngayBatDau = donItem.createdAt || donItem.dateISO || '';
+                break;
+            }
+        }
+    }
+    if (!ngayBatDau) ngayBatDau = chungNhan.issuedAt || new Date().toLocaleDateString('vi-VN');
+
+    if (oTenHV) oTenHV.textContent = (chungNhan.userName || 'Học viên EduCourses').toUpperCase();
     if (oTenKH) oTenKH.textContent = khoaHoc.title || '';
     if (oGV) oGV.textContent = khoaHoc.instructor || 'Đội ngũ EduCourses';
+    if (oBatDau) oBatDau.textContent = ngayBatDau;
     if (oNgay) oNgay.textContent = chungNhan.issuedAt || new Date().toLocaleDateString('vi-VN');
     if (oMa) oMa.textContent = chungNhan.certCode || ('CERT-EDU-' + (khoaHoc.id || 'EDU'));
+    if (oThoiLuong) oThoiLuong.textContent = khoaHoc.duration || '12 giờ học';
 
     if (hopThoai && typeof bootstrap !== 'undefined' && bootstrap.Modal) {
         var modal = bootstrap.Modal.getOrCreateInstance(hopThoai);

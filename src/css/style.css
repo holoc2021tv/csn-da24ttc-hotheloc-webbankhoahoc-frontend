@@ -109,9 +109,10 @@ img, svg, video, iframe {
 .nhom-nut-menu-phai {
     display: flex;
     align-items: center;
-    gap: var(--gap-sm);
+    gap: 16px;
     flex-wrap: nowrap;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .thanh-dieu-huong .nav-link {
@@ -692,6 +693,28 @@ img, svg, video, iframe {
     padding: 14px 12px;
     flex-grow: 1;
     overflow-y: auto;
+    overflow-x: hidden !important;
+}
+
+.admin-layout.admin-sidebar-collapsed .admin-sidebar-nav {
+    padding: 14px 8px;
+    overflow-x: hidden !important;
+}
+
+.admin-layout.admin-sidebar-collapsed .admin-nav-btn {
+    justify-content: center;
+    padding: 11px 0;
+    gap: 0;
+    position: relative;
+}
+
+.admin-layout.admin-sidebar-collapsed .admin-nav-btn .badge {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    font-size: 0.65rem;
+    padding: 2px 5px;
+    margin-left: 0 !important;
 }
 
 .admin-nav-btn {
@@ -850,9 +873,38 @@ img, svg, video, iframe {
 }
 
 .khung-tim-kiem-menu {
-    min-width: 240px;
-    max-width: 340px;
-    flex: 1 1 240px;
+    min-width: 0;
+    max-width: none;
+    flex: 1 1 0%;
+}
+
+.khung-tim-kiem-menu .input-group {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex-wrap: nowrap;
+}
+
+.khung-tim-kiem-menu .form-control {
+    min-width: 0 !important;
+    width: 0 !important;
+    max-width: calc(100% - 70px) !important;
+    flex: 1 1 0% !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    padding-top: 0.2rem !important;
+    padding-bottom: 0.2rem !important;
+    font-size: 0.84rem !important;
+}
+
+.khung-tim-kiem-menu .btn {
+    height: 32px !important;
+    min-height: 32px !important;
+    padding-top: 0.2rem !important;
+    padding-bottom: 0.2rem !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .dang-ghi-am-giong-noi {
@@ -1002,8 +1054,9 @@ header .navbar, .navbar.sticky-top {
     top: calc(100% + 4px);
     left: 0;
     right: 0;
-    min-width: 290px;
-    max-height: 360px;
+    width: 100%;
+    min-width: 0;
+    max-height: 240px;
     overflow-y: auto;
     z-index: 1075;
 }
@@ -1041,26 +1094,6 @@ h2, .h2 {
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
     outline: 3px solid rgba(13, 110, 253, 0.45);
     outline-offset: 2px;
-}
-
-@media (min-width: 992px) and (max-width: 1199.98px) {
-    .navbar .nav-link {
-        padding-left: 0.45rem;
-        padding-right: 0.45rem;
-        font-size: 0.88rem;
-        white-space: nowrap;
-    }
-    .navbar .btn {
-        font-size: 0.82rem;
-        padding: 0.35rem 0.6rem;
-        white-space: nowrap;
-    }
-    .khung-tim-kiem-menu {
-        min-width: 155px;
-        max-width: 205px;
-        margin-left: 0.5rem !important;
-        margin-right: 0.5rem !important;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1267,37 +1300,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     overflow-x: clip;
 }
 
-.admin-sidebar {
-    background: linear-gradient(180deg, var(--edu-admin-navy) 0%, var(--edu-admin-navy-soft) 100%);
-    border-right: 1px solid rgba(255, 255, 255, 0.06);
-}
-
 .admin-sidebar-brand {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     padding-bottom: 16px;
-}
-
-.admin-nav-btn {
-    border-radius: 12px;
-    font-weight: 500;
-    letter-spacing: -0.005em;
-    transition: background-color 180ms var(--edu-admin-ease), color 180ms var(--edu-admin-ease), transform 180ms var(--edu-admin-ease), box-shadow 180ms var(--edu-admin-ease);
-}
-
-.admin-nav-btn:hover {
-    background-color: rgba(255, 255, 255, 0.09);
-    transform: translateX(2px);
-}
-
-.admin-nav-btn.active {
-    background: linear-gradient(135deg, #329DD2 0%, #247FAD 100%);
-    color: #ffffff;
-    font-weight: 600;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 16px rgba(37, 99, 235, 0.34);
-}
-
-.admin-nav-btn.active:hover {
-    transform: none;
 }
 
 .admin-header {
@@ -1712,7 +1716,7 @@ html { scroll-behavior: smooth; }
     max-width: 250px;
     flex: 1 1 auto;
 }
-.admin-course-name, .admin-course-instructor, .admin-table-name, .admin-table-secondary {
+.admin-course-name, .admin-course-instructor, .admin-table-secondary {
     display: block;
     max-width: 100%;
     overflow: hidden;
@@ -1720,7 +1724,10 @@ html { scroll-behavior: smooth; }
     white-space: nowrap;
 }
 .admin-table-name {
-    max-width: 170px;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 .admin-panel .table-responsive {
     max-width: 100%;
@@ -2740,13 +2747,12 @@ main .sticky-top,
     }
 
     .nhom-nut-menu-phai {
-        gap: 0.6rem;
+        gap: 14px;
+        flex-shrink: 0;
     }
 
     .nhom-nut-menu-phai .dropdown-toggle {
-        max-width: 185px;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 }
 
@@ -2994,10 +3000,10 @@ html {
 }
 
 .admin-sidebar {
-    background: #FFFFFF !important;
     background-color: #FFFFFF !important;
     border-right: 1px solid #E2E8F0 !important;
     color: var(--edu-text-strong) !important;
+    overflow-x: hidden !important;
 }
 
 .admin-sidebar .admin-nav-btn,
@@ -3014,7 +3020,6 @@ html {
 }
 
 .admin-sidebar .admin-nav-btn.active {
-    background: #EFF6FF !important;
     background-color: #EFF6FF !important;
     color: var(--edu-color-revenue) !important;
     font-weight: 700;
@@ -3275,4 +3280,261 @@ html {
         align-items: flex-end;
         gap: 4px;
     }
+}
+
+
+/* ==========================================================================
+   14. CHUNG NHAN HOAN THANH KHOA HOC (CHUAN COURSERA 4:3 + WATERMARK LOGO-CHINH.SVG)
+   ========================================================================== */
+.chung-nhan-coursera {
+    position: relative;
+    background: #fffdf7;
+    border: 2px solid #94a3b8;
+    padding: 8px;
+    aspect-ratio: 4 / 3;
+    max-width: 920px;
+    margin: 0 auto;
+    overflow: hidden;
+    font-family: 'Times New Roman', Times, serif;
+    color: #1e293b;
+}
+
+.chung-nhan-vien-trong {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: 1px solid #cbd5e1;
+    padding: 28px 36px;
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    background-color: #fffdf6;
+    background-image:
+        radial-gradient(circle at 12% 85%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.09) 0%, transparent 48%),
+        repeating-radial-gradient(circle at 75% 55%, rgba(217, 119, 6, 0.055) 0 2px, transparent 2px 14px),
+        repeating-radial-gradient(circle at 22% 72%, rgba(217, 119, 6, 0.045) 0 2px, transparent 2px 16px);
+}
+
+.chung-nhan-goc {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid #64748b;
+    background: #ffffff;
+    z-index: 3;
+}
+.chung-nhan-goc.goc-tl { top: -5px; left: -5px; }
+.chung-nhan-goc.goc-tr { top: -5px; right: -5px; }
+.chung-nhan-goc.goc-bl { bottom: -5px; left: -5px; }
+.chung-nhan-goc.goc-br { bottom: -5px; right: -5px; }
+
+.chung-nhan-watermark {
+    position: absolute;
+    top: 50%;
+    left: 44%;
+    transform: translate(-50%, -50%);
+    width: 310px;
+    height: 310px;
+    opacity: 0.16;
+    pointer-events: none;
+    z-index: 1;
+    object-fit: contain;
+}
+
+.chung-nhan-trai {
+    position: relative;
+    z-index: 2;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    padding-right: 12px;
+}
+
+.chung-nhan-meta {
+    font-family: var(--font-family-base);
+    font-size: 0.78rem;
+    color: #475569;
+    line-height: 1.45;
+}
+
+.chung-nhan-ten-hv {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #0f172a;
+    text-transform: uppercase;
+    margin: 8px 0 4px;
+}
+
+.chung-nhan-ten-khoa {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 6px 0;
+    line-height: 1.3;
+}
+
+.chung-nhan-chu-ky-tay {
+    font-family: 'Brush Script MT', 'Segoe Script', cursive;
+    font-size: 1.75rem;
+    color: #0f172a;
+    line-height: 1.1;
+    margin-bottom: 2px;
+}
+
+.chung-nhan-duong-ky {
+    width: 210px;
+    border-top: 1px dotted #64748b;
+    padding-top: 4px;
+    font-family: var(--font-family-base);
+    font-size: 0.76rem;
+    color: #475569;
+}
+
+.chung-nhan-phai {
+    position: relative;
+    z-index: 2;
+    width: 230px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.chung-nhan-ruy-bang {
+    width: 165px;
+    height: 300px;
+    background: repeating-linear-gradient(
+        90deg,
+        #f1f5f9,
+        #f1f5f9 6px,
+        #e2e8f0 6px,
+        #e2e8f0 7px
+    );
+    border-left: 1px solid #cbd5e1;
+    border-right: 1px solid #cbd5e1;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 10px 36px;
+    text-align: center;
+    margin-top: -28px;
+}
+
+.chung-nhan-con-dau {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    border: 2px dotted #475569;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: auto;
+    padding: 6px;
+    font-family: var(--font-family-base);
+    box-shadow: inset 0 0 0 3px #f8fafc;
+}
+
+.chung-nhan-xac-minh {
+    font-family: var(--font-family-base);
+    font-size: 0.72rem;
+    color: #475569;
+    text-align: right;
+    line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+    .chung-nhan-coursera { aspect-ratio: auto; }
+    .chung-nhan-vien-trong { flex-direction: column; padding: 18px; }
+    .chung-nhan-phai { width: 100%; align-items: flex-start; }
+    .chung-nhan-ruy-bang { display: none; }
+    .chung-nhan-xac-minh { text-align: left; }
+}
+
+/* ==========================================================================
+   15. CĂN CHỈNH BẢNG QUẢN TRỊ VÀ RÚT GỌN CHỮ DÀI
+   ========================================================================== */
+.admin-table-accounts td,
+.admin-table-accounts th {
+    vertical-align: middle;
+}
+
+.admin-col-xem {
+    width: 84px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   16. KHÔI PHỤC MẬT KHẨU QUA EMAIL OTP (3 BƯỚC)
+   ========================================================================== */
+.buoc-qmk-thanh {
+    gap: 8px;
+}
+
+.buoc-qmk-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.buoc-qmk-so {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.78rem;
+}
+
+.buoc-qmk-item.active {
+    color: #0d6efd;
+    font-weight: 700;
+}
+
+.buoc-qmk-item.active .buoc-qmk-so {
+    background: #0d6efd;
+    color: #ffffff;
+}
+
+.buoc-qmk-item.completed {
+    color: #198754;
+    font-weight: 600;
+}
+
+.buoc-qmk-item.completed .buoc-qmk-so {
+    background: #198754;
+    color: #ffffff;
+}
+
+.buoc-qmk-duong {
+    flex: 1;
+    height: 2px;
+    background: #e2e8f0;
+}
+
+.o-nhap-otp-qmk {
+    height: 48px;
+    padding: 0;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+}
+
+.o-nhap-otp-qmk:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.16);
 }

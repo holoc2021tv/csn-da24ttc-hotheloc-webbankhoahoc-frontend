@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang Quản Trị Hệ Thống (Admin Dashboard) - EduCourses</title>
+    <title>Trang Quản Trị Hệ Thống - EduCourses</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -130,7 +130,7 @@
                         </a>
                     </div>
 
-                    <!-- THANH THAO TAC NHANH (CHUAN SHOPIFY / SHOPEE SELLER) -->
+                    <!-- Thanh thao tác nhanh -->
                     <div class="d-flex flex-wrap gap-2 mb-3">
                         <button type="button" class="btn btn-primary btn-sm fw-semibold nut-chuyen-phan-he" data-phan-he="khoa-hoc">
                             <i class="bi bi-book-half me-1"></i>Quản lý &amp; Thêm khóa học
@@ -146,7 +146,7 @@
                         </button>
                     </div>
 
-                    <!-- HANG 1 KPI: DOANH THU & DON HANG (2 COT CAN DOI) -->
+                    <!-- Hàng 1 KPI: Doanh thu và Đơn hàng -->
                     <div class="luoi-the-thong-ke-admin mb-3">
                         <article class="admin-card admin-kpi-feature p-4">
                             <div class="d-flex justify-content-between align-items-start gap-3">
@@ -179,7 +179,7 @@
                         </article>
                     </div>
 
-                    <!-- HANG 2 KPI: KHOA HOC & NGUOI DUNG (DONG NHAT BO CUC VOI HANG 1) -->
+                    <!-- Hàng 2 KPI: Khóa học và Người dùng -->
                     <div class="luoi-the-thong-ke-admin mb-4">
                         <article class="admin-card p-4 admin-kpi-clickable nut-chuyen-phan-he" data-phan-he="khoa-hoc" role="button" tabindex="0" title="Mở quản lý Khóa học">
                             <div class="d-flex align-items-center gap-2 mb-2">
@@ -200,7 +200,7 @@
                         </article>
                     </div>
 
-                    <!-- BIEU DO DOANH THU THEO KY (NGAY / TUAN / QUY / NAM) -->
+                    <!-- Biểu đồ doanh thu theo kỳ -->
                     <article class="admin-card p-4 mb-4">
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                             <div>
@@ -244,13 +244,13 @@
                         <div id="khung-bang-doanh-thu" class="table-responsive mt-2 d-none"></div>
                     </article>
 
-                    <!-- HANG 2 COT: KHOA HOC TAM AN & KHOA HOC CHUA CO LUOT MUA -->
+                    <!-- Trạng thái khóa học và Khóa học cần kích cầu -->
                     <div class="admin-chart-grid-2x2 mb-4">
                         <article class="admin-card p-4">
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <div>
-                                    <h5 class="fw-bold mb-0"><i class="bi bi-eye-slash-fill text-danger me-2"></i>Khóa học đang tạm ẩn</h5>
-                                    <small class="text-muted">Các khóa học chưa mở bán công khai</small>
+                                    <h5 class="fw-bold mb-0"><i class="bi bi-eye-slash-fill text-danger me-2"></i>Trạng thái khóa học</h5>
+                                    <small class="text-muted">Bấm vào từng khóa học để xem hoặc chỉnh trạng thái</small>
                                 </div>
                                 <strong id="badge-khoa-hoc-tam-an" class="badge bg-danger-subtle text-danger">0 ẩn</strong>
                             </div>
@@ -309,6 +309,7 @@
                                         <th>Ngày đặt</th>
                                         <th>Tổng tiền</th>
                                         <th>Trạng thái</th>
+                                        <th class="admin-col-xem">Thao tác</th>
                                     </tr>
                                 </thead>
                                 <tbody id="bang-don-hang-gan-day"></tbody>
@@ -316,7 +317,7 @@
                         </div>
                     </article>
 
-                    <!-- DANH GIA MOI NHAT (CHUAN UDEMY / COURSERA) -->
+                    <!-- Đánh giá mới nhất -->
                     <article class="admin-card p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <div>
@@ -327,6 +328,22 @@
                         </div>
                         <div id="danh-sach-danh-gia-gan-day"></div>
                     </article>
+                    <!-- QUAN LY THANH THONG BAO CHAY NGANG TRANG CHU -->
+                    <article class="admin-card p-4 mt-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-0"><i class="bi bi-megaphone-fill text-primary me-2"></i>Cài đặt thanh thông báo chạy ngang trang chủ</h5>
+                                <small class="text-muted">Chỉnh sửa trực tiếp nội dung chữ chạy trên trang chủ mà không cần sửa mã nguồn</small>
+                            </div>
+                            <button type="button" id="nut-khoi-phuc-thong-bao-chay" class="btn btn-outline-secondary btn-sm">Khôi phục mặc định</button>
+                        </div>
+                        <form id="bieu-mau-thong-bao-chay-admin" class="row g-2">
+                            <div id="danh-sach-o-nhap-thong-bao-chay" class="col-12"></div>
+                            <div class="col-12 text-end mt-2">
+                                <button type="submit" class="btn btn-primary btn-sm fw-semibold"><i class="bi bi-check2-circle me-1"></i>Lưu thanh thông báo</button>
+                            </div>
+                        </form>
+                    </article>
                 </section>
 
                 <!-- PHAN HE 2: QUAN LY KHOA HOC -->
@@ -334,7 +351,7 @@
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                         <div>
                             <h3 class="fw-bold mb-1">Quản lý Khóa học</h3>
-                            <p class="text-muted small mb-0">Thêm, sửa, ẩn/mở bán khóa học (tự động đồng bộ sang trang người dùng)</p>
+                            <p class="text-muted small mb-0">Thêm, sửa, ẩn hoặc mở bán khóa học</p>
                         </div>
                         <button type="button" class="btn btn-primary fw-bold" id="nut-mo-them-khoa-hoc">
                             <i class="bi bi-plus-lg me-1"></i>Thêm khóa học mới
@@ -368,9 +385,9 @@
                             <div class="col-md-3">
                                 <select id="loc-trang-thai-khoa-hoc-admin" class="form-select form-select-sm">
                                     <option value="ALL">Tất cả trạng thái</option>
-                                    <option value="published">Đang công khai (Published)</option>
-                                    <option value="draft">Bản nháp (Draft)</option>
-                                    <option value="hidden">Đã ẩn (Hidden)</option>
+                                    <option value="published">Đang công khai</option>
+                                    <option value="draft">Bản nháp</option>
+                                    <option value="hidden">Đã ẩn</option>
                                 </select>
                             </div>
                         </div>
@@ -401,7 +418,7 @@
                     </div>
                 </section>
 
-                <!-- PHAN HE 3: QUAN LY DON HANG -->
+                <!-- Phân hệ 3: Quản lý Đơn hàng -->
                 <section id="panel-don-hang" class="admin-panel d-none">
                     <div class="mb-3">
                         <h3 class="fw-bold mb-1">Quản lý Đơn hàng &amp; Quyền học</h3>
@@ -419,7 +436,6 @@
                                     <option value="pending">Chờ xác nhận thanh toán</option>
                                     <option value="paid">Đã thanh toán – Đã kích hoạt</option>
                                     <option value="cancelled">Đã hủy</option>
-                                    <option value="refunded">Đã hoàn tiền</option>
                                 </select>
                             </div>
                         </div>
@@ -444,11 +460,11 @@
                     </div>
                 </section>
 
-                <!-- PHAN HE 4: QUAN LY HOC VIEN -->
+                <!-- Phân hệ 4: Quản lý Học viên -->
                 <section id="panel-hoc-vien" class="admin-panel d-none">
                     <div class="mb-3">
                         <h3 class="fw-bold mb-1">Quản lý Tài khoản</h3>
-                        <p class="text-muted small mb-0">Xem hồ sơ, khóa học đã sở hữu và khóa/mở khóa tài khoản (không hiển thị mật khẩu)</p>
+                        <p class="text-muted small mb-0">Xem hồ sơ, khóa học đã sở hữu và khóa hoặc mở khóa tài khoản</p>
                     </div>
 
                     <div class="admin-card p-4">
@@ -459,7 +475,7 @@
                             <div class="col-md-3">
                                 <select id="loc-vai-tro-nguoi-dung-admin" class="form-select form-select-sm">
                                     <option value="ALL">Tất cả vai trò</option>
-                                    <option value="user">Học viên (User)</option>
+                                    <option value="user">Học viên</option>
                                     <option value="admin">Quản trị viên</option>
                                 </select>
                             </div>
@@ -490,7 +506,7 @@
                     </div>
                 </section>
 
-                <!-- PHAN HE 5: QUAN LY DANH MUC -->
+                <!-- Phân hệ 5: Quản lý Danh mục -->
                 <section id="panel-danh-muc" class="admin-panel d-none">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                         <div>
@@ -526,11 +542,11 @@
                     </div>
                 </section>
 
-                <!-- PHAN HE 6: QUAN LY MA GIAM GIA -->
+                <!-- Phân hệ 6: Quản lý Mã giảm giá -->
                 <section id="panel-ma-giam-gia" class="admin-panel d-none">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                         <div>
-                            <h3 class="fw-bold mb-1">Quản lý Mã giảm giá (Voucher)</h3>
+                            <h3 class="fw-bold mb-1">Quản lý Mã giảm giá</h3>
                             <p class="text-muted small mb-0">Quản lý mã ưu đãi dùng chung với trang Thanh toán (EDU_COUPONS)</p>
                         </div>
                         <button type="button" class="btn btn-primary fw-bold" id="nut-mo-them-ma-giam-gia">
@@ -573,7 +589,7 @@
                     </div>
                 </section>
 
-                <!-- PHAN HE 7: QUAN LY DANH GIA -->
+                <!-- Phân hệ 7: Quản lý Đánh giá -->
                 <section id="panel-danh-gia" class="admin-panel d-none">
                     <div class="mb-3">
                         <h3 class="fw-bold mb-1">Quản lý Đánh giá sao</h3>
@@ -604,7 +620,7 @@
                     </div>
                 </section>
 
-                <!-- PHAN HE 8: QUAN LY LIEN HE -->
+                <!-- Phân hệ 8: Quản lý Liên hệ -->
                 <section id="panel-lien-he" class="admin-panel d-none">
                     <div class="mb-3">
                         <h3 class="fw-bold mb-1">Quản lý Liên hệ khách hàng</h3>
@@ -629,7 +645,7 @@
                     </div>
                 </section>
 
-                            </main>
+            </main>
         </div>
     </div>
 
@@ -650,7 +666,7 @@
                                 <input type="text" class="form-control" id="nhap-ma-khoa-hoc" placeholder="VD: KH56" required>
                             </div>
                             <div class="col-md-8">
-                                <label for="nhap-ten-khoa-hoc" class="form-label fw-semibold">Tên khóa học (5–150 ký tự) *</label>
+                                <label for="nhap-ten-khoa-hoc" class="form-label fw-semibold">Tên khóa học *</label>
                                 <input type="text" class="form-control" id="nhap-ten-khoa-hoc" placeholder="Nhập tên khóa học" required>
                             </div>
                         </div>
@@ -671,9 +687,9 @@
                             <div class="col-md-4">
                                 <label for="nhap-trang-thai-khoa-hoc" class="form-label fw-semibold">Trạng thái bán</label>
                                 <select id="nhap-trang-thai-khoa-hoc" class="form-select">
-                                    <option value="published">Đang công khai (Published)</option>
-                                    <option value="draft">Bản nháp (Draft)</option>
-                                    <option value="hidden">Đã ẩn (Hidden)</option>
+                                    <option value="published">Đang công khai</option>
+                                    <option value="draft">Bản nháp</option>
+                                    <option value="hidden">Đã ẩn</option>
                                 </select>
                             </div>
                         </div>
@@ -695,17 +711,17 @@
 
                         <div class="row g-3 mb-3">
                             <div class="col-md-6">
-                                <label for="nhap-gia-goc-khoa-hoc" class="form-label fw-semibold">Giá gốc (VNĐ)</label>
+                                <label for="nhap-gia-goc-khoa-hoc" class="form-label fw-semibold">Giá gốc</label>
                                 <input type="number" class="form-control" id="nhap-gia-goc-khoa-hoc" min="0" value="600000" required>
                             </div>
                             <div class="col-md-6">
-                                <label for="nhap-gia-ban-khoa-hoc" class="form-label fw-semibold">Giá bán (VNĐ) *</label>
+                                <label for="nhap-gia-ban-khoa-hoc" class="form-label fw-semibold">Giá bán *</label>
                                 <input type="number" class="form-control" id="nhap-gia-ban-khoa-hoc" min="0" value="299000" required>
                             </div>
                         </div>
 
                         <div class="mb-3">
-                            <label for="nhap-anh-khoa-hoc" class="form-label fw-semibold">Đường dẫn ảnh bìa (URL) *</label>
+                            <label for="nhap-anh-khoa-hoc" class="form-label fw-semibold">Đường dẫn ảnh bìa *</label>
                             <input type="text" class="form-control" id="nhap-anh-khoa-hoc" placeholder="https://images.unsplash.com/..." required>
                         </div>
 
@@ -817,7 +833,7 @@
                                 <label for="nhap-loai-giam-voucher" class="form-label fw-semibold">Loại giảm</label>
                                 <select id="nhap-loai-giam-voucher" class="form-select">
                                     <option value="percent">Theo phần trăm (%)</option>
-                                    <option value="fixed">Số tiền cố định (VNĐ)</option>
+                                    <option value="fixed">Số tiền cố định</option>
                                 </select>
                             </div>
                         </div>
@@ -827,7 +843,7 @@
                                 <input type="number" class="form-control" id="nhap-gia-tri-voucher" min="1" value="10" required>
                             </div>
                             <div class="col-md-6">
-                                <label for="nhap-don-toi-thieu-voucher" class="form-label fw-semibold">Đơn tối thiểu (VNĐ)</label>
+                                <label for="nhap-don-toi-thieu-voucher" class="form-label fw-semibold">Đơn tối thiểu</label>
                                 <input type="number" class="form-control" id="nhap-don-toi-thieu-voucher" min="0" value="0">
                             </div>
                         </div>
@@ -876,11 +892,27 @@
                             <label for="admin-sdt-ca-nhan" class="form-label fw-semibold">Số điện thoại</label>
                             <input type="tel" class="form-control" id="admin-sdt-ca-nhan" minlength="10" maxlength="10">
                         </div>
-                        <div class="mb-0">
-                            <label for="admin-mat-khau-moi" class="form-label fw-semibold">Mật khẩu mới (bỏ trống nếu giữ nguyên)</label>
+                        <hr class="my-3">
+                        <div class="small text-muted mb-2"><i class="bi bi-shield-lock me-1"></i>Đổi mật khẩu Quản trị viên — bỏ trống nếu giữ nguyên</div>
+                        <div class="mb-3">
+                            <label for="admin-mat-khau-hien-tai" class="form-label fw-semibold">Mật khẩu hiện tại</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="admin-mat-khau-hien-tai" placeholder="Nhập mật khẩu hiện tại để xác nhận">
+                                <button type="button" class="btn btn-outline-secondary nut-hien-mat-khau" data-o-nhap-muc-tieu="admin-mat-khau-hien-tai" aria-label="Hiện mật khẩu" aria-pressed="false" title="Hiện mật khẩu"><i class="bi bi-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="admin-mat-khau-moi" class="form-label fw-semibold">Mật khẩu mới</label>
                             <div class="input-group">
                                 <input type="password" class="form-control" id="admin-mat-khau-moi" minlength="6" placeholder="Tối thiểu 6 ký tự">
                                 <button type="button" class="btn btn-outline-secondary nut-hien-mat-khau" data-o-nhap-muc-tieu="admin-mat-khau-moi" aria-label="Hiện mật khẩu" aria-pressed="false" title="Hiện mật khẩu"><i class="bi bi-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="mb-0">
+                            <label for="admin-xac-nhan-mat-khau-moi" class="form-label fw-semibold">Xác nhận mật khẩu mới</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="admin-xac-nhan-mat-khau-moi" minlength="6" placeholder="Nhập lại mật khẩu mới">
+                                <button type="button" class="btn btn-outline-secondary nut-hien-mat-khau" data-o-nhap-muc-tieu="admin-xac-nhan-mat-khau-moi" aria-label="Hiện mật khẩu" aria-pressed="false" title="Hiện mật khẩu"><i class="bi bi-eye"></i></button>
                             </div>
                         </div>
                     </div>
@@ -894,6 +926,21 @@
     </div>
 
     <div id="tooltip-bieu-do-admin" class="admin-svg-tooltip" aria-hidden="true"></div>
+    <!-- MODAL XEM KHOA HOC TRONG DANH MUC -->
+    <div class="modal fade" id="hop-thoai-khoa-hoc-theo-danh-muc" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title fw-bold" id="tieu-de-khoa-hoc-theo-danh-muc">Danh sách khóa học thuộc danh mục</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body p-3" id="noi-dung-khoa-hoc-theo-danh-muc"></div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/storage.js"></script>
     <script src="../js/data.js"></script>

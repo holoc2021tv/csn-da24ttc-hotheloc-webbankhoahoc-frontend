@@ -2190,10 +2190,10 @@ function layDuLieuBonMucTrangChu() {
     }
 
     var idDaDung = {};
+    var newReleases = locKhongTrungLapCoBu(locNhomMoiRaMatTrangChu(dsChiSo), idDaDung, 4);
     var featured = locKhongTrungLapCoBu(locNhomNoiBatTrangChu(dsChiSo), idDaDung, 4);
     var trending = locKhongTrungLapCoBu(locNhomQuanTamTrangChu(dsChiSo), idDaDung, 4);
     var promo = locKhongTrungLapCoBu(locNhomKhuyenMaiTrangChu(dsChiSo), idDaDung, 4);
-    var newReleases = locKhongTrungLapCoBu(locNhomMoiRaMatTrangChu(dsChiSo), idDaDung, 4);
 
     return {
         featured: featured,

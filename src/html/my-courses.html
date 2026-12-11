@@ -129,52 +129,58 @@
                         <h5 class="modal-title fw-bold"><i class="bi bi-award-fill me-2"></i>Chứng Nhận Hoàn Thành Khóa Học</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
                     </div>
-                    <div class="modal-body p-4">
-                        <div class="khung-chung-chi-in certificate-frame">
-                            <header class="certificate-header">
-                                <div class="certificate-brandmark" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></div>
-                                <div class="certificate-brand">EduCourses</div>
-                                <p class="certificate-organization">Hệ thống đào tạo trực tuyến</p>
-                                <div class="certificate-header-rule" aria-hidden="true"></div>
-                            </header>
-                            <section class="certificate-award">
-                                <p class="certificate-eyebrow">CHỨNG NHẬN</p>
-                                <h3 class="certificate-title">HOÀN THÀNH KHÓA HỌC</h3>
-                                <p class="certificate-intro">Trân trọng chứng nhận học viên</p>
-                                <h4 id="chung-nhan-ten-hoc-vien" class="certificate-student-name">Học viên</h4>
-                                <p class="certificate-completion">Đã hoàn thành đầy đủ nội dung và bài giảng của khóa học</p>
-                                <h5 id="chung-nhan-ten-khoa-hoc" class="certificate-course-name">Tên khóa học</h5>
-                            </section>
-                            <section class="certificate-facts" aria-label="Thông tin chứng nhận">
-                                <div class="certificate-fact">
-                                    <div class="certificate-fact-label">GIẢNG VIÊN</div>
-                                    <strong id="chung-nhan-giang-vien" class="certificate-fact-value"></strong>
+                    <div class="modal-body p-3 p-md-4 bg-light">
+                        <div class="khung-chung-chi-in chung-nhan-coursera">
+                            <div class="chung-nhan-vien-trong">
+                                <div class="chung-nhan-goc goc-tl" aria-hidden="true"></div>
+                                <div class="chung-nhan-goc goc-tr" aria-hidden="true"></div>
+                                <div class="chung-nhan-goc goc-bl" aria-hidden="true"></div>
+                                <div class="chung-nhan-goc goc-br" aria-hidden="true"></div>
+
+                                <img src="../assets/images/logo-chinh.svg" alt="" class="chung-nhan-watermark" aria-hidden="true">
+
+                                <div class="chung-nhan-trai">
+                                    <div>
+                                        <div class="d-flex align-items-center gap-2 mb-3">
+                                            <img src="../assets/images/logo-chinh.svg" alt="EduCourses" style="height:34px;width:auto;">
+                                            <strong class="fs-5 text-primary" style="font-family:var(--font-family-base);">EduCourses</strong>
+                                        </div>
+                                        <div class="chung-nhan-meta mb-3">
+                                            <div>Thời gian bắt đầu học: <strong id="chung-nhan-ngay-bat-dau"></strong></div>
+                                            <div>Ngày hoàn thành: <strong id="chung-nhan-ngay-cap"></strong></div>
+                                            <div>Thời lượng: <strong id="chung-nhan-thoi-luong">0 giờ học</strong></div>
+                                            <div>Giảng viên: <strong id="chung-nhan-giang-vien"></strong></div>
+                                        </div>
+                                        <h4 id="chung-nhan-ten-hoc-vien" class="chung-nhan-ten-hv">HỌC VIÊN</h4>
+                                        <p class="small text-secondary mb-1">đã hoàn thành xuất sắc khóa học</p>
+                                        <h5 id="chung-nhan-ten-khoa-hoc" class="chung-nhan-ten-khoa">Tên khóa học</h5>
+                                        <p class="small text-secondary mb-0">khóa học trực tuyến cung cấp bởi EduCourses • Đã hoàn thành toàn bộ bài giảng và đánh giá cuối khóa</p>
+                                    </div>
+                                    <div>
+                                        <div class="chung-nhan-chu-ky-tay">Hồ Thế Lộc</div>
+                                        <div class="chung-nhan-duong-ky">
+                                            <strong>Đại diện EduCourses</strong><br>
+                                            Hệ thống Đào tạo Lập trình Trực tuyến
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="certificate-fact">
-                                    <div class="certificate-fact-label">NGÀY CẤP</div>
-                                    <strong id="chung-nhan-ngay-cap" class="certificate-fact-value"></strong>
+
+                                <div class="chung-nhan-phai">
+                                    <div class="chung-nhan-ruy-bang">
+                                        <div class="fw-bold text-uppercase small" style="letter-spacing:0.08em;color:#334155;">CHỨNG CHỈ<br>KHÓA HỌC</div>
+                                        <div class="chung-nhan-con-dau" aria-label="Dấu chứng nhận EduCourses">
+                                            <div class="text-uppercase fw-bold" style="font-size:0.46rem;letter-spacing:0.06em;color:#475569;">EDUCATION FOR EVERYONE</div>
+                                            <div class="fw-bold text-primary my-1" style="font-size:0.82rem;">educourses</div>
+                                            <div class="text-uppercase" style="font-size:0.46rem;color:#64748b;">COURSE CERTIFICATE</div>
+                                        </div>
+                                    </div>
+                                    <div class="chung-nhan-xac-minh">
+                                        <div>Xác minh trực tuyến tại hệ thống EduCourses</div>
+                                        <div>Mã chứng chỉ: <strong id="chung-nhan-ma-so" class="text-primary text-decoration-underline"></strong></div>
+                                        <div>EduCourses đã xác nhận danh tính học viên và quá trình hoàn thành khóa học.</div>
+                                    </div>
                                 </div>
-                                <div class="certificate-fact">
-                                    <div class="certificate-fact-label">MÃ CHỨNG NHẬN</div>
-                                    <strong id="chung-nhan-ma-so" class="certificate-fact-value certificate-code"></strong>
-                                </div>
-                            </section>
-                            <footer class="certificate-signature">
-                                <div class="certificate-issuer">
-                                    <div class="certificate-signature-name">EduCourses</div>
-                                    <div class="certificate-signature-line"></div>
-                                    <div class="certificate-signature-label">Đơn vị đào tạo</div>
-                                </div>
-                                <div class="certificate-seal" aria-label="Dấu chứng nhận EduCourses">
-                                    <i class="bi bi-award-fill" aria-hidden="true"></i>
-                                    <div class="certificate-seal-brand">EDUCOURSES</div>
-                                    <small>HOÀN THÀNH</small>
-                                </div>
-                                <div class="certificate-issuer-note">
-                                    <strong>HỌC TẬP TRỌN ĐỜI</strong>
-                                    <div class="certificate-issuer-slogan">Kiến thức tạo nên tương lai</div>
-                                </div>
-                            </footer>
+                            </div>
                         </div>
                     </div>
                     <div class="modal-footer">

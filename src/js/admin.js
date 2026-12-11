@@ -45,6 +45,7 @@ document.addEventListener('DOMContentLoaded', function() {
     khoiTaoMaGiamGiaMacDinh();
     hienThiThongTinAdminHeader();
     ganSuKienTrangQuanTri();
+    khoiTaoTrinhChinhSuaThongBaoChay();
     lamMoiBangDieuKhienQuanTri();
 });
 
@@ -667,39 +668,86 @@ function hienThiKhoaHocBanChayNhat(danhSachKhoaHoc, danhSachDonHang) {
     khung.innerHTML = html;
 }
 
+var boLocTrangThaiDashboard = 'ALL';
+
+function layNhanVaLopTrangThaiKhoaHoc(kh) {
+    var st = String((kh && kh.status) || 'published').toLowerCase();
+    if (st === 'hidden' || (kh && kh.isVisible === false)) {
+        return { key: 'hidden', label: 'Đã ẩn', cls: 'bg-secondary-subtle text-secondary' };
+    }
+    if (st === 'draft') {
+        return { key: 'draft', label: 'Bản nháp', cls: 'bg-warning-subtle text-warning-emphasis' };
+    }
+    return { key: 'published', label: 'Đang công khai', cls: 'bg-success-subtle text-success' };
+}
+
 function hienThiKhoaHocTamAn(danhSachKhoaHoc) {
-    var danhSachAn = [];
-    for (var i = 0; i < danhSachKhoaHoc.length; i++) {
-        if (!kiemTraKhoaHocDangMo(danhSachKhoaHoc[i])) {
-            danhSachAn.push(danhSachKhoaHoc[i]);
-        }
+    var ds = Array.isArray(danhSachKhoaHoc) ? danhSachKhoaHoc : [];
+    var dsCongKhai = [], dsNhap = [], dsAn = [];
+    for (var i = 0; i < ds.length; i++) {
+        var info = layNhanVaLopTrangThaiKhoaHoc(ds[i]);
+        if (info.key === 'hidden') dsAn.push(ds[i]);
+        else if (info.key === 'draft') dsNhap.push(ds[i]);
+        else dsCongKhai.push(ds[i]);
     }
     var badge = document.getElementById('badge-khoa-hoc-tam-an');
-    if (badge) badge.textContent = danhSachAn.length + ' ẩn';
+    if (badge) badge.textContent = dsCongKhai.length + ' mở · ' + dsNhap.length + ' nháp · ' + dsAn.length + ' ẩn';
 
     var khung = document.getElementById('danh-sach-khoa-hoc-tam-an');
     if (!khung) return;
-    if (danhSachAn.length === 0) {
-        khung.innerHTML = '<div class="text-success small fw-semibold py-2"><i class="bi bi-check-circle-fill me-1"></i>Tất cả ' + danhSachKhoaHoc.length + ' khóa học hiện đang mở bán công khai.</div>';
-        return;
+
+    function veDanhSachTheoLoc(loc) {
+        boLocTrangThaiDashboard = loc || 'ALL';
+        var dsHien = [];
+        if (boLocTrangThaiDashboard === 'hidden') dsHien = dsAn;
+        else if (boLocTrangThaiDashboard === 'draft') dsHien = dsNhap;
+        else if (boLocTrangThaiDashboard === 'published') dsHien = dsCongKhai;
+        else dsHien = dsAn.concat(dsNhap).concat(dsCongKhai);
+
+        var html = '<div class="d-flex flex-wrap gap-1 mb-2">';
+        var tabs = [
+            { k: 'ALL', t: 'Tất cả · ' + ds.length },
+            { k: 'hidden', t: 'Đã ẩn · ' + dsAn.length },
+            { k: 'draft', t: 'Bản nháp · ' + dsNhap.length },
+            { k: 'published', t: 'Đang công khai · ' + dsCongKhai.length }
+        ];
+        for (var t = 0; t < tabs.length; t++) {
+            var activeCls = boLocTrangThaiDashboard === tabs[t].k ? 'btn-primary' : 'btn-outline-secondary';
+            html += '<button type="button" class="btn btn-sm py-0 px-2 nut-loc-trang-thai-dashboard ' + activeCls + '" data-loc-tt="' + tabs[t].k + '">' + tabs[t].t + '</button>';
+        }
+        html += '</div>';
+
+        if (dsHien.length === 0) {
+            html += '<div class="text-muted small py-2">Không có khóa học nào thuộc trạng thái này.</div>';
+        } else {
+            var top = dsHien.slice(0, 6);
+            html += '<div class="admin-course-rank-list">';
+            for (var j = 0; j < top.length; j++) {
+                var kh = top[j];
+                var stInfo = layNhanVaLopTrangThaiKhoaHoc(kh);
+                var anh = maHoaHTML(kiemTraDuongDanAnToan(kh.image, ''));
+                html += '<div class="admin-course-rank-item nut-mo-khoa-hoc-tu-dashboard" role="button" tabindex="0" data-ma-khoa-hoc="' + maHoaHTML(kh.id) + '" title="Bấm để mở chỉnh sửa trạng thái khóa học này">' +
+                    '<img src="' + anh + '" alt="' + maHoaHTML(kh.title) + '" class="admin-course-rank-thumb">' +
+                    '<div class="flex-grow-1 min-w-0">' +
+                    '  <div class="fw-semibold small text-truncate">' + maHoaHTML(kh.title) + '</div>' +
+                    '  <small class="text-muted text-truncate d-block">' + maHoaHTML(kh.id || '') + ' · ' + maHoaHTML(kh.category || '') + ' · ' + dinhDangTienVND(kh.salePrice || 0) + '</small>' +
+                    '</div>' +
+                    '<strong class="badge text-nowrap ' + stInfo.cls + '">' + stInfo.label + '</strong>' +
+                    '</div>';
+            }
+            html += '</div>';
+        }
+        khung.innerHTML = html;
+
+        var cacNutLoc = khung.querySelectorAll('.nut-loc-trang-thai-dashboard');
+        for (var n = 0; n < cacNutLoc.length; n++) {
+            cacNutLoc[n].addEventListener('click', function() {
+                veDanhSachTheoLoc(this.getAttribute('data-loc-tt'));
+            });
+        }
     }
 
-    var top5 = danhSachAn.slice(0, 5);
-    var html = '<div class="admin-course-rank-list">';
-    for (var j = 0; j < top5.length; j++) {
-        var kh = top5[j];
-        var anh = maHoaHTML(kiemTraDuongDanAnToan(kh.image, ''));
-        html += '<div class="admin-course-rank-item">' +
-            '<img src="' + anh + '" alt="' + maHoaHTML(kh.title) + '" class="admin-course-rank-thumb">' +
-            '<div class="flex-grow-1 min-w-0">' +
-            '  <div class="fw-semibold small text-truncate">' + maHoaHTML(kh.title) + '</div>' +
-            '  <small class="text-muted">' + maHoaHTML(kh.category || '') + ' · ' + dinhDangTienVND(kh.salePrice || 0) + '</small>' +
-            '</div>' +
-            '<strong class="badge bg-secondary-subtle text-secondary">Đang ẩn</strong>' +
-            '</div>';
-    }
-    html += '</div>';
-    khung.innerHTML = html;
+    veDanhSachTheoLoc(boLocTrangThaiDashboard);
 }
 
 function hienThiKhoaHocCanKichCau(danhSachKhoaHoc) {
@@ -742,7 +790,7 @@ function hienThiDonHangGanDay(danhSachDonHang) {
     if (!tbody) return;
 
     if (!Array.isArray(danhSachDonHang) || danhSachDonHang.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">Chưa có đơn hàng nào trong hệ thống.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-3">Chưa có đơn hàng nào trong hệ thống.</td></tr>';
         return;
     }
 
@@ -755,11 +803,12 @@ function hienThiDonHangGanDay(danhSachDonHang) {
             ? '<div class="badge bg-warning-subtle text-warning-emphasis">Chờ xác nhận</div>'
             : ((tt === 'cancelled' || tt === 'refunded') ? '<div class="badge bg-danger-subtle text-danger">Đã hủy</div>' : '<div class="badge bg-success-subtle text-success">Hoàn thành</div>');
         html += '<tr>' +
-            '<td class="fw-bold text-primary">' + maHoaHTML(don.orderId) + '</td>' +
-            '<td class="fw-semibold text-dark">' + maHoaHTML(don.customerName || don.customerEmail || '') + '</td>' +
-            '<td class="small text-muted">' + maHoaHTML(don.createdAt || don.dateISO || '') + '</td>' +
-            '<td class="fw-bold">' + dinhDangTienVND(don.totalAmount || 0) + '</td>' +
-            '<td>' + badge + ' <button type="button" class="btn btn-outline-primary btn-sm ms-1 nut-xem-chi-tiet-don-gan-day" data-ma-don-hang="' + maHoaHTML(don.orderId) + '">Xem</button></td>' +
+            '<td class="fw-bold text-primary text-truncate" style="max-width:190px;">' + maHoaHTML(don.orderId) + '</td>' +
+            '<td class="fw-semibold text-dark text-truncate" style="max-width:150px;">' + maHoaHTML(don.customerName || don.customerEmail || '') + '</td>' +
+            '<td class="small text-muted text-nowrap">' + maHoaHTML(don.createdAt || don.dateISO || '') + '</td>' +
+            '<td class="fw-bold text-nowrap">' + dinhDangTienVND(don.totalAmount || 0) + '</td>' +
+            '<td>' + badge + '</td>' +
+            '<td class="admin-col-xem"><button type="button" class="btn btn-outline-primary btn-sm nut-xem-chi-tiet-don-gan-day" data-ma-don-hang="' + maHoaHTML(don.orderId) + '">Xem</button></td>' +
             '</tr>';
     }
     tbody.innerHTML = html;
@@ -1044,7 +1093,6 @@ function taoHangDonHangQuanTri(don) {
     var badge = '';
     if (hopLe) { badge = '<div class="badge bg-success-subtle text-success">Đã thanh toán</div>'; }
     else if (trangThaiDon === 'pending') { badge = '<div class="badge bg-warning-subtle text-warning border border-warning-subtle">Chờ xác nhận</div>'; }
-    else if (trangThaiDon === 'refunded') { badge = '<div class="badge bg-secondary-subtle text-secondary">Đã hoàn tiền</div>'; }
     else { badge = '<div class="badge bg-danger-subtle text-danger">Đã hủy</div>'; }
     var nutTrangThaiHTML = hopLe ? '' : '<button type="button" class="btn btn-outline-success btn-sm nut-doi-trang-thai-don-hang" data-ma-don-hang="' + ma + '">Kích hoạt lại</button>';
     var nutXacNhanNhanh = (trangThaiDon === 'pending')
@@ -1087,7 +1135,7 @@ function taoHangDanhMucQuanTri(danhMuc, soKhoaHoc) {
     var ma = maHoaHTML(danhMuc.id);
     var html = '<tr><td class="small fw-bold text-secondary">' + ma + '</td>';
     html += '<td><div class="fw-bold small">' + maHoaHTML(danhMuc.name || '') + '</div><small class="text-muted">' + maHoaHTML(danhMuc.description || '') + '</small></td>';
-    html += '<td class="small text-muted">' + maHoaHTML(danhMuc.slug || '') + '</td><td class="text-center"><div class="badge bg-primary-subtle text-primary">' + Number(soKhoaHoc || 0) + ' khóa</div></td><td class="text-center">' + badge + '</td>';
+    html += '<td class="small text-muted">' + maHoaHTML(danhMuc.slug || '') + '</td><td class="text-center"><button type="button" class="badge bg-primary-subtle text-primary border-0 nut-xem-khoa-hoc-danh-muc" data-ten-danh-muc="' + maHoaHTML(danhMuc.name || '') + '" title="Bấm để xem các khóa học thuộc danh mục này">' + Number(soKhoaHoc || 0) + ' khóa</button></td><td class="text-center">' + badge + '</td>';
     html += '<td class="text-end text-nowrap"><button type="button" class="btn btn-outline-primary btn-sm me-1 nut-sua-danh-muc" data-ma-danh-muc="' + ma + '">Sửa</button><button type="button" class="btn btn-outline-danger btn-sm nut-xoa-danh-muc" data-ma-danh-muc="' + ma + '">Xóa</button></td></tr>';
     return html;
 }
@@ -1497,8 +1545,7 @@ function hienThiBangQuanLyDonHang() {
         var khopTT = (locTT === 'ALL') ||
             (locTT === 'pending' && ttDon === 'pending') ||
             ((locTT === 'paid' || locTT === 'paid_simulated') && hopLe) ||
-            (locTT === 'cancelled' && ttDon === 'cancelled') ||
-            (locTT === 'refunded' && ttDon === 'refunded');
+            (locTT === 'cancelled' && (ttDon === 'cancelled' || ttDon === 'refunded'));
         if (khopTK && khopTT) danhSach.push(don);
     }
 
@@ -1563,10 +1610,9 @@ function moChiTietDonHang(maDonHang) {
     html += '  <div class="d-flex align-items-center gap-2">';
     html += '    <label for="chon-trang-thai-don-chi-tiet" class="small fw-bold mb-0">Cập nhật trạng thái:</label>';
     html += '    <select id="chon-trang-thai-don-chi-tiet" class="form-select form-select-sm w-auto">';
-    html += '      <option value="pending"' + (ttHienTai === 'pending' ? ' selected' : '') + '>Chờ xác nhận thanh toán (Pending)</option>';
-    html += '      <option value="paid"' + (ttHienTai === 'paid' ? ' selected' : '') + '>Đã thanh toán (Paid)</option>';
-    html += '      <option value="cancelled"' + (ttHienTai === 'cancelled' ? ' selected' : '') + '>Đã hủy (Cancelled)</option>';
-    html += '      <option value="refunded"' + (ttHienTai === 'refunded' ? ' selected' : '') + '>Đã hoàn tiền (Refunded)</option>';
+    html += '      <option value="pending"' + (ttHienTai === 'pending' ? ' selected' : '') + '>Chờ xác nhận thanh toán</option>';
+    html += '      <option value="paid"' + (ttHienTai === 'paid' ? ' selected' : '') + '>Đã thanh toán</option>';
+    html += '      <option value="cancelled"' + (ttHienTai === 'cancelled' ? ' selected' : '') + '>Đã hủy</option>';
     html += '    </select>';
     html += '  </div>';
     html += '  <button type="button" id="nut-luu-trang-thai-don-chi-tiet" class="btn btn-primary btn-sm fw-semibold">Lưu trạng thái</button>';
@@ -1595,8 +1641,7 @@ function capNhatTrangThaiDonHangCuThe(maDonHang, trangThaiMoi) {
     var nhanTrangThai = {
         pending: 'Chờ xác nhận thanh toán',
         paid: 'Đã thanh toán - Đã kích hoạt khóa học',
-        cancelled: 'Đã hủy (thu hồi quyền học)',
-        refunded: 'Đã hoàn tiền (thu hồi quyền học)'
+        cancelled: 'Đã hủy'
     };
     if (!nhanTrangThai[trangThaiMoi]) return false;
 
@@ -1791,7 +1836,7 @@ function moChiTietHocVien(maNguoiDung) {
     html += '    <div class="col-md-6"><label class="form-label small fw-semibold mb-1">Họ tên</label><input type="text" id="sua-ho-ten-user-admin" class="form-control form-control-sm" value="' + maHoaHTML(tk.fullName || '') + '" required></div>';
     html += '    <div class="col-md-6"><label class="form-label small fw-semibold mb-1">Số điện thoại</label><input type="tel" id="sua-sdt-user-admin" class="form-control form-control-sm" value="' + maHoaHTML(tk.phone || '') + '" minlength="10" maxlength="10"></div>';
     html += '    <div class="col-md-7"><label class="form-label small fw-semibold mb-1">Địa chỉ</label><input type="text" id="sua-dia-chi-user-admin" class="form-control form-control-sm" value="' + maHoaHTML(tk.address || '') + '"></div>';
-    html += '    <div class="col-md-5"><label class="form-label small fw-semibold mb-1">Vai trò (RBAC)</label><select id="sua-vai-tro-user-admin" class="form-select form-select-sm"><option value="user"' + (vaiTroHienTai === 'user' ? ' selected' : '') + '>Học viên (User)</option><option value="admin"' + (vaiTroHienTai === 'admin' ? ' selected' : '') + '>Quản trị viên (Admin)</option></select></div>';
+    html += '    <div class="col-md-5"><label class="form-label small fw-semibold mb-1">Vai trò</label><select id="sua-vai-tro-user-admin" class="form-select form-select-sm"><option value="user"' + (vaiTroHienTai === 'user' ? ' selected' : '') + '>Học viên</option><option value="admin"' + (vaiTroHienTai === 'admin' ? ' selected' : '') + '>Quản trị viên</option></select></div>';
     html += '  </div>';
     html += '  <div class="text-end"><button type="submit" class="btn btn-primary btn-sm fw-semibold">Lưu thay đổi tài khoản</button></div>';
     html += '</form>';
@@ -2311,9 +2356,37 @@ function ganSuKienTrangQuanTri() {
     document.addEventListener('click', function(e) {
         var nutChuyen = e.target.closest('.nut-chuyen-phan-he');
         if (nutChuyen && nutChuyen.getAttribute('data-phan-he')) {
-            chuyenPhanHeQuanTri(nutChuyen.getAttribute('data-phan-he'));
+            var targetTab = nutChuyen.getAttribute('data-phan-he');
+            chuyenPhanHeQuanTri(targetTab);
+            if (targetTab === 'ma-giam-gia' && nutChuyen.closest('#panel-tong-quan')) {
+                setTimeout(function() { moHopThoaiThemVoucher(); }, 60);
+            }
+            return;
+        }
+
+        var nutMoKH = e.target.closest('.nut-mo-khoa-hoc-tu-dashboard');
+        if (nutMoKH && nutMoKH.getAttribute('data-ma-khoa-hoc')) {
+            var maKH = nutMoKH.getAttribute('data-ma-khoa-hoc');
+            chuyenPhanHeQuanTri('khoa-hoc');
+            setTimeout(function() { moHopThoaiSuaKhoaHoc(maKH); }, 60);
+            return;
+        }
+
+        var nutMoLH = e.target.closest('.nut-mo-lien-he-tu-chuong');
+        if (nutMoLH && nutMoLH.getAttribute('data-ma-lien-he')) {
+            var maLH = nutMoLH.getAttribute('data-ma-lien-he');
+            chuyenPhanHeQuanTri('lien-he');
+            setTimeout(function() { moHopThoaiTraLoiAdmin('lien-he', maLH); }, 60);
+            return;
+        }
+
+        var nutXemKHDM = e.target.closest('.nut-xem-khoa-hoc-danh-muc');
+        if (nutXemKHDM && nutXemKHDM.getAttribute('data-ten-danh-muc')) {
+            moHopThoaiKhoaHocTheoDanhMuc(nutXemKHDM.getAttribute('data-ten-danh-muc'));
         }
     });
+
+    khoiTaoTrinhChinhSuaThongBaoChay();
 
     var nutThuGon = document.getElementById('nut-thu-gon-sidebar');
     if (nutThuGon) {
@@ -2363,7 +2436,11 @@ function ganSuKienTrangQuanTri() {
             document.getElementById('admin-ho-ten-ca-nhan').value = ad.fullName || '';
             document.getElementById('admin-email-ca-nhan').value = ad.email || '';
             document.getElementById('admin-sdt-ca-nhan').value = ad.phone || '';
+            var oMkHienTai = document.getElementById('admin-mat-khau-hien-tai');
+            var oMkXacNhan = document.getElementById('admin-xac-nhan-mat-khau-moi');
+            if (oMkHienTai) oMkHienTai.value = '';
             document.getElementById('admin-mat-khau-moi').value = '';
+            if (oMkXacNhan) oMkXacNhan.value = '';
             moModalBootstrap('hop-thoai-tai-khoan-admin');
         });
     }
@@ -2374,7 +2451,11 @@ function ganSuKienTrangQuanTri() {
             if (!ad) return;
             var hoTen = document.getElementById('admin-ho-ten-ca-nhan').value.trim();
             var sdt = document.getElementById('admin-sdt-ca-nhan').value.trim();
+            var oMkCu = document.getElementById('admin-mat-khau-hien-tai');
+            var oMkXN = document.getElementById('admin-xac-nhan-mat-khau-moi');
+            var mkHienTai = oMkCu ? oMkCu.value : '';
             var mkMoi = document.getElementById('admin-mat-khau-moi').value;
+            var mkXacNhan = oMkXN ? oMkXN.value : '';
             if (hoTen === '') {
                 hienThiThongBao('Họ tên Quản trị viên không được để trống!', 'danger');
                 return;
@@ -2383,16 +2464,34 @@ function ganSuKienTrangQuanTri() {
                 hienThiThongBao('Mật khẩu mới phải có tối thiểu 6 ký tự!', 'warning');
                 return;
             }
+            if (mkMoi !== '' && mkHienTai === '') {
+                hienThiThongBao('Vui lòng nhập mật khẩu hiện tại để xác nhận đổi mật khẩu Quản trị viên!', 'warning');
+                return;
+            }
+            if (mkMoi !== '' && mkMoi !== mkXacNhan) {
+                hienThiThongBao('Xác nhận mật khẩu mới chưa khớp!', 'danger');
+                return;
+            }
             var ketQuaDoc = docDuLieuJSONCoTrangThai('EDU_USERS', true);
             var danhSach = ketQuaDoc.duLieu.slice();
+            var daKhopAdmin = false;
             for (var i = 0; i < danhSach.length; i++) {
                 if (danhSach[i] && typeof danhSach[i].email === 'string' && typeof ad.email === 'string' && danhSach[i].email.toLowerCase() === ad.email.toLowerCase()) {
+                    if (mkMoi !== '' && danhSach[i].password !== mkHienTai) {
+                        hienThiThongBao('Mật khẩu hiện tại không chính xác! Không thể đổi mật khẩu Quản trị viên.', 'danger');
+                        return;
+                    }
                     danhSach[i].fullName = hoTen;
                     danhSach[i].phone = sdt;
                     if (mkMoi !== '') danhSach[i].password = mkMoi;
                     danhSach[i].role = 'admin';
+                    daKhopAdmin = true;
                     break;
                 }
+            }
+            if (!daKhopAdmin) {
+                hienThiThongBao('Không tìm thấy tài khoản Quản trị viên trong dữ liệu hệ thống.', 'danger');
+                return;
             }
             if (!luuDuLieuJSON('EDU_USERS', danhSach)) {
                 hienThiThongBao('Không thể lưu thông tin tài khoản Quản trị viên vào LocalStorage.', 'danger');
@@ -2708,7 +2807,7 @@ function capNhatThongBaoVaHuyHieuAdmin(tatCaLienHe) {
                 var lh = lienHeChuaDuyet[k];
                 var tieuDe = String(lh.subject || lh.message || 'Liên hệ mới');
                 if (tieuDe.length > 36) tieuDe = tieuDe.substring(0, 35) + '…';
-                htmlTB += '<li><button type="button" class="dropdown-item py-2 small nut-chuyen-phan-he" data-phan-he="lien-he">';
+                htmlTB += '<li><button type="button" class="dropdown-item py-2 small nut-mo-lien-he-tu-chuong" data-ma-lien-he="' + maHoaHTML(lh.id) + '">';
                 htmlTB += '<div class="fw-semibold text-dark"><i class="bi bi-envelope-exclamation-fill text-danger me-1"></i>' + maHoaHTML(lh.fullName || lh.name || lh.email || 'Khách hàng') + '</div>';
                 htmlTB += '<div class="text-muted small">' + maHoaHTML(tieuDe) + '</div>';
                 htmlTB += '</button></li>';
@@ -2927,3 +3026,114 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 });
+
+
+function khoiTaoTrinhChinhSuaThongBaoChay() {
+    var khung = document.getElementById('danh-sach-o-nhap-thong-bao-chay');
+    var form = document.getElementById('bieu-mau-thong-bao-chay-admin');
+    var nutKhoiPhuc = document.getElementById('nut-khoi-phuc-thong-bao-chay');
+    if (!khung || !form) return;
+
+    var macDinh = [
+        { tuKhoa: 'FLASH SALE 24H', moTa: 'Ưu đãi lộ trình CNTT đổi mới mỗi ngày', nhanNut: 'Săn sale ngay →', duongDan: 'courses.html?group=promo' },
+        { tuKhoa: 'TRI ÂN HỘI VIÊN VIP', moTa: 'Tích lũy chạm mốc 3.000.000đ nhận ngay Voucher giảm 30% gửi về Hộp thư', nhanNut: 'Khám phá ngay →', duongDan: 'courses.html' },
+        { tuKhoa: 'ĐẶC QUYỀN SINH VIÊN', moTa: 'Nhập mã TVU2026 hoặc EDU50K khi thanh toán VietQR tự động', nhanNut: 'Nhận ưu đãi →', duongDan: 'courses.html?group=promo' },
+        { tuKhoa: 'HỌC THỰC CHIẾN 24/7', moTa: '55 khóa học đa chuyên ngành, kích hoạt tức thì sau đối soát', nhanNut: 'Xem lộ trình →', duongDan: 'courses.html' }
+    ];
+
+    function layDanhSachHienTai() {
+        try {
+            var tho = localStorage.getItem('EDU_ANNOUNCEMENTS');
+            if (tho) {
+                var arr = JSON.parse(tho);
+                if (Array.isArray(arr) && arr.length > 0) return arr;
+            }
+        } catch (e) {}
+        return macDinh;
+    }
+
+    function veONhap() {
+        var ds = layDanhSachHienTai();
+        var html = '';
+        for (var i = 0; i < 4; i++) {
+            var it = ds[i] || macDinh[i];
+            html += '<div class="row g-2 mb-2 align-items-center">' +
+                '<div class="col-md-3"><input type="text" class="form-control form-control-sm tb-tu-khoa" placeholder="Từ khóa nổi bật" value="' + maHoaHTML(it.tuKhoa || '') + '" required></div>' +
+                '<div class="col-md-6"><input type="text" class="form-control form-control-sm tb-mo-ta" placeholder="Nội dung mô tả" value="' + maHoaHTML(it.moTa || '') + '" required></div>' +
+                '<div class="col-md-3"><input type="text" class="form-control form-control-sm tb-nhan-nut" placeholder="Nhãn liên kết" value="' + maHoaHTML(it.nhanNut || 'Xem ngay →') + '" required></div>' +
+                '</div>';
+        }
+        khung.innerHTML = html;
+    }
+
+    veONhap();
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var dsCu = layDanhSachHienTai();
+        var tk = khung.querySelectorAll('.tb-tu-khoa');
+        var mt = khung.querySelectorAll('.tb-mo-ta');
+        var nn = khung.querySelectorAll('.tb-nhan-nut');
+        var ketQua = [];
+        for (var i = 0; i < tk.length; i++) {
+            ketQua.push({
+                tuKhoa: tk[i].value.trim(),
+                moTa: mt[i].value.trim(),
+                nhanNut: nn[i].value.trim(),
+                duongDan: (dsCu[i] && dsCu[i].duongDan) ? dsCu[i].duongDan : macDinh[i].duongDan
+            });
+        }
+        try {
+            localStorage.setItem('EDU_ANNOUNCEMENTS', JSON.stringify(ketQua));
+        } catch (err) {}
+        if (typeof hienThiThongBao === 'function') {
+            hienThiThongBao('Đã lưu nội dung thanh thông báo chạy ngang trang chủ!', 'success');
+        }
+    });
+
+    if (nutKhoiPhuc) {
+        nutKhoiPhuc.addEventListener('click', function() {
+            try { localStorage.removeItem('EDU_ANNOUNCEMENTS'); } catch (err) {}
+            veONhap();
+            if (typeof hienThiThongBao === 'function') {
+                hienThiThongBao('Đã khôi phục nội dung thanh thông báo mặc định.', 'info');
+            }
+        });
+    }
+}
+
+
+function moHopThoaiKhoaHocTheoDanhMuc(tenDanhMuc) {
+    var tieuDe = document.getElementById('tieu-de-khoa-hoc-theo-danh-muc');
+    var noiDung = document.getElementById('noi-dung-khoa-hoc-theo-danh-muc');
+    if (tieuDe) tieuDe.textContent = 'Các khóa học thuộc danh mục: ' + tenDanhMuc;
+    if (!noiDung) return;
+
+    var tatCa = layTatCaKhoaHoc();
+    var ds = [];
+    for (var i = 0; i < tatCa.length; i++) {
+        if (tatCa[i] && tatCa[i].category === tenDanhMuc) ds.push(tatCa[i]);
+    }
+
+    if (ds.length === 0) {
+        noiDung.innerHTML = '<div class="text-muted text-center py-4 small">Chưa có khóa học nào thuộc danh mục này.</div>';
+    } else {
+        var html = '<div class="table-responsive"><table class="table table-hover align-middle mb-0 small">' +
+            '<thead class="table-light"><tr><th>Mã KH</th><th>Khóa học</th><th>Giảng viên</th><th>Học phí</th><th>Trạng thái</th></tr></thead><tbody>';
+        for (var j = 0; j < ds.length; j++) {
+            var kh = ds[j];
+            var dangMo = kiemTraKhoaHocDangMo(kh);
+            var badge = dangMo ? '<span class="badge bg-success-subtle text-success">Đang mở bán</span>' : '<span class="badge bg-secondary-subtle text-secondary">Đang ẩn</span>';
+            html += '<tr>' +
+                '<td class="fw-bold text-primary">' + maHoaHTML(kh.id) + '</td>' +
+                '<td class="fw-semibold">' + maHoaHTML(kh.title) + '</td>' +
+                '<td class="text-muted">' + maHoaHTML(kh.instructor || '') + '</td>' +
+                '<td class="fw-bold text-danger">' + dinhDangTienVND(kh.salePrice || 0) + '</td>' +
+                '<td>' + badge + '</td>' +
+                '</tr>';
+        }
+        html += '</tbody></table></div>';
+        noiDung.innerHTML = html;
+    }
+    moModalBootstrap('hop-thoai-khoa-hoc-theo-danh-muc');
+}

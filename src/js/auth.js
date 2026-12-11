@@ -32,7 +32,7 @@ function khoiTaoThanhThongBaoChayNgang() {
         return;
     }
 
-    var dsTin = [
+    var dsTinMacDinh = [
         {
             tuKhoa: 'FLASH SALE 24H',
             moTa: 'Ưu đãi lộ trình CNTT đổi mới mỗi ngày',
@@ -58,6 +58,28 @@ function khoiTaoThanhThongBaoChayNgang() {
             duongDan: layDuongDanTrang('courses.html')
         }
     ];
+    var dsTin = dsTinMacDinh;
+    try {
+        var tho = localStorage.getItem('EDU_ANNOUNCEMENTS');
+        if (tho) {
+            var daParse = JSON.parse(tho);
+            if (Array.isArray(daParse) && daParse.length > 0) {
+                dsTin = [];
+                for (var k = 0; k < daParse.length; k++) {
+                    var item = daParse[k];
+                    if (item && item.tuKhoa && item.moTa) {
+                        dsTin.push({
+                            tuKhoa: String(item.tuKhoa),
+                            moTa: String(item.moTa),
+                            nhanNut: String(item.nhanNut || 'Xem ngay →'),
+                            duongDan: layDuongDanTrang(item.duongDan || 'courses.html')
+                        });
+                    }
+                }
+                if (dsTin.length === 0) dsTin = dsTinMacDinh;
+            }
+        }
+    } catch (err) {}
 
     var motVongHTML = '';
     for (var i = 0; i < dsTin.length; i++) {
@@ -236,7 +258,7 @@ function themThanhTimKiemVaNutYeuThichVaoMenu() {
 
         var maTim = '';
         maTim += '<div class="input-group input-group-sm">';
-        maTim += '  <input type="text" id="o-tim-kiem-toan-cuc" class="form-control" placeholder="Tìm khóa học (gõ không dấu)...">';
+        maTim += '  <input type="text" id="o-tim-kiem-toan-cuc" class="form-control" placeholder="Tìm khóa học...">';
         maTim += '  <button type="button" id="nut-tim-kiem-giong-noi-menu" class="btn btn-outline-secondary" title="Tìm kiếm bằng giọng nói">';
         maTim += '    <i class="bi bi-mic-fill"></i>';
         maTim += '  </button>';
