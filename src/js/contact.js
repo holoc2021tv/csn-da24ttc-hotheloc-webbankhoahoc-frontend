@@ -1,6 +1,6 @@
 /**
- * FILE: src/js/contact.js
- * NHIEM VU: Kiem tra hop le bieu mau Lien he va luu mo phong vao EDU_CONTACTS.
+ * TỆP: src/js/contact.js
+ * NHIỆM VỤ: Kiểm tra hợp lệ biểu mẫu Liên hệ (tối thiểu 20 ký tự nội dung) và lưu vào EDU_CONTACTS.
  */
 
 document.addEventListener('DOMContentLoaded', function() {

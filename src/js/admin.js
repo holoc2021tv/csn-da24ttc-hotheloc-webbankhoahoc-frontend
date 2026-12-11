@@ -1,9 +1,6 @@
 /**
- * FILE: src/js/admin.js
- * NHIEM VU: Dieu khien Admin Dashboard (Sidebar + Header + 8 phan he):
- * Tong quan (KPI, bo loc Ngay/Thang/Nam, bieu do SVG dong tu LocalStorage),
- * Khoa hoc, Don hang (modal chi tiet, huy/kich hoat), Hoc vien (modal chi tiet, khoa/mo khoa),
- * Danh muc (EDU_CATEGORIES), Ma giam gia (EDU_COUPONS), Danh gia va Lien he (dong bo chuong thong bao).
+ * TỆP: src/js/admin.js
+ * NHIỆM VỤ: Điều khiển Trang Quản trị (8 phân hệ: Tổng quan, Khóa học, Đơn hàng, Tài khoản, Danh mục, Mã giảm giá, Đánh giá, Liên hệ).
  */
 
 /* ==========================================================================
@@ -3058,9 +3055,9 @@ function khoiTaoTrinhChinhSuaThongBaoChay() {
         for (var i = 0; i < 4; i++) {
             var it = ds[i] || macDinh[i];
             html += '<div class="row g-2 mb-2 align-items-center">' +
-                '<div class="col-md-3"><input type="text" class="form-control form-control-sm tb-tu-khoa" placeholder="Từ khóa nổi bật" value="' + maHoaHTML(it.tuKhoa || '') + '" required></div>' +
-                '<div class="col-md-6"><input type="text" class="form-control form-control-sm tb-mo-ta" placeholder="Nội dung mô tả" value="' + maHoaHTML(it.moTa || '') + '" required></div>' +
-                '<div class="col-md-3"><input type="text" class="form-control form-control-sm tb-nhan-nut" placeholder="Nhãn liên kết" value="' + maHoaHTML(it.nhanNut || 'Xem ngay →') + '" required></div>' +
+                '<div class="col-md-3"><input type="text" class="form-control form-control-sm tb-tu-khoa" placeholder="Từ khóa nổi bật" aria-label="Từ khóa nổi bật thông báo ' + (i + 1) + '" value="' + maHoaHTML(it.tuKhoa || '') + '" required></div>' +
+                '<div class="col-md-6"><input type="text" class="form-control form-control-sm tb-mo-ta" placeholder="Nội dung mô tả" aria-label="Nội dung mô tả thông báo ' + (i + 1) + '" value="' + maHoaHTML(it.moTa || '') + '" required></div>' +
+                '<div class="col-md-3"><input type="text" class="form-control form-control-sm tb-nhan-nut" placeholder="Nhãn liên kết" aria-label="Nhãn liên kết thông báo ' + (i + 1) + '" value="' + maHoaHTML(it.nhanNut || 'Xem ngay →') + '" required></div>' +
                 '</div>';
         }
         khung.innerHTML = html;
@@ -3137,3 +3134,12 @@ function moHopThoaiKhoaHocTheoDanhMuc(tenDanhMuc) {
     }
     moModalBootstrap('hop-thoai-khoa-hoc-theo-danh-muc');
 }
+
+document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var muc = e.target && e.target.closest ? e.target.closest('.nut-mo-khoa-hoc-tu-dashboard') : null;
+    if (muc) {
+        e.preventDefault();
+        muc.click();
+    }
+});

@@ -1,6 +1,6 @@
 /**
- * FILE: src/js/about.js
- * NHIEM VU: Dong bo so lieu thong ke thuc te len trang Gioi thieu (about.html).
+ * TỆP: src/js/about.js
+ * NHIỆM VỤ: Đồng bộ số liệu thống kê thực tế lên trang Giới thiệu (about.html).
  */
 
 document.addEventListener('DOMContentLoaded', function() {

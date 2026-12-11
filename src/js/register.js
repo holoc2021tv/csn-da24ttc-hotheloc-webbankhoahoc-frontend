@@ -1,6 +1,6 @@
 /**
- * FILE: src/js/register.js
- * NHIEM VU: Xu ly form dang ky tai khoan hoc vien (bat buoc dia chi mac dinh), kiem tra Captcha va luu vao EDU_USERS.
+ * TỆP: src/js/register.js
+ * NHIỆM VỤ: Xử lý đăng ký tài khoản học viên mới, kiểm tra trùng email và định dạng hợp lệ.
  */
 
 var maXacThucDangKyHienTai = '';

@@ -1,8 +1,6 @@
 /**
- * FILE: src/js/my-courses.js
- * NHIEM VU: Doc du lieu an toan tu EDU_PURCHASES theo dung tai khoan dang dang nhap
- * va chi cap quyen hoc cho cac don hang co trang thai hop le,
- * theo doi tien do mo phong va xac minh dieu kien cap chung nhan ngay trong ham.
+ * TỆP: src/js/my-courses.js
+ * NHIỆM VỤ: Hiển thị khóa học đã kích hoạt, tiến độ học tập, chứng nhận hoàn thành và lịch sử đơn hàng của học viên.
  */
 
 var daGanSuKienInChungNhan = false;

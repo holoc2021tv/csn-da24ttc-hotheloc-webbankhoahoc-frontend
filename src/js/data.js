@@ -1,6 +1,6 @@
 /**
- * FILE: src/js/data.js
- * NHIEM VU: Quan ly danh sach 55 khoa hoc (EDU_COURSES) va ghi nhan luot xem, luot click, danh gia thuc te.
+ * TỆP: src/js/data.js
+ * NHIỆM VỤ: Lưu dữ liệu khởi tạo 55 khóa học (EDU_COURSES) và ghi nhận lượt xem, lượt bấm, lượt mua.
  */
 
 var KHOA_LUU_KHOA_HOC = 'EDU_COURSES';

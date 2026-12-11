@@ -1,7 +1,6 @@
 /**
- * FILE: src/js/course-detail.js
- * NHIEM VU: Doc ID khoa hoc tu URL, tang luot xem/click, hien thi chi tiet khoa hoc an toan
- * (chong XSS, kiem tra URL) va xu ly chuc nang Danh gia 1 den 5 sao.
+ * TỆP: src/js/course-detail.js
+ * NHIỆM VỤ: Hiển thị chi tiết khóa học theo mã URL, video học thử, lộ trình bài học và phần đánh giá học viên.
  */
 
 var maKhoaHocDangXem = '';
@@ -462,7 +461,7 @@ function hienThiDanhSachBinhLuan(maKhoaHoc) {
             var giaTriSan = danhGia.adminReply ? maHoaHTML(danhGia.adminReply) : '';
             var chuNut = danhGia.adminReply ? 'Cập nhật' : 'Trả lời';
             maHTML += '  <form class="mt-2 d-flex gap-2 form-tra-loi-truc-tiep-admin" data-ma-danh-gia="' + maHoaHTML(danhGia.id) + '" data-ma-khoa-hoc="' + maHoaHTML(maKhoaHoc) + '">';
-            maHTML += '    <input type="text" class="form-control form-control-sm" placeholder="Nhập phản hồi của Quản trị viên..." value="' + giaTriSan + '" required>';
+            maHTML += '    <input type="text" class="form-control form-control-sm" placeholder="Nhập phản hồi của Quản trị viên..." aria-label="Nhập phản hồi của Quản trị viên" value="' + giaTriSan + '" required>';
             maHTML += '    <button type="submit" class="btn btn-primary btn-sm text-nowrap"><i class="bi bi-send me-1"></i>' + chuNut + '</button>';
             maHTML += '  </form>';
         }

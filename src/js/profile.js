@@ -1,7 +1,6 @@
 /**
- * FILE: src/js/profile.js
- * NHIEM VU: Doc va hien thi Ho so ca nhan o che do chi doc (khong cho chinh sua thong tin ca nhan),
- * dong thoi hien thi thong ke va danh sach khoa hoc yeu thich.
+ * TỆP: src/js/profile.js
+ * NHIỆM VỤ: Hiển thị thông tin hồ sơ cá nhân, khóa học yêu thích và thống kê học tập của học viên.
  */
 
 document.addEventListener('DOMContentLoaded', function() {
