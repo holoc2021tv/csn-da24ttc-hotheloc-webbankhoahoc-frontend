@@ -1,6 +1,6 @@
 /**
- * FILE: src/js/cart.js
- * NHIEM VU: Doc gio hang an toan tu LocalStorage (EDU_CART_ITEMS), dong bo gia moi nhat tu catalog va hien thi len bang.
+ * TỆP: src/js/cart.js
+ * NHIỆM VỤ: Quản lý giỏ hàng trong LocalStorage (EDU_CART_ITEMS), đồng bộ giá mới nhất và chuyển sang trang thanh toán.
  */
 
 document.addEventListener('DOMContentLoaded', function() {

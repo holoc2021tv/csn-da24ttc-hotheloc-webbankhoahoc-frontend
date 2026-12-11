@@ -1,12 +1,6 @@
 /**
- * FILE: src/js/home.js
- * NHIEM VU: Hien thi Danh muc chuyen nganh (7 + 1), 4 phan khu khoa hoc dong bo
- * (Noi bat, Duoc quan tam nhat, Khuyen mai, Moi ra mat) va khu vuc ca nhan hoa.
- * MUC LUC HAM:
- * - hienThiDanhMucTrangChu, hienThiDanhMucNoiBat, taoHTMLTheChuyenNganh
- * - hienThiBonMucKhoaHocTrangChu, hienThiKhuVucKhoaHoc
- * - xuLyThemGioHangTrangChu, taoTheNhoCaNhanHoa, hienThiKhuVucCaNhanHoa
- * - ganSuKienTrangChu, capNhatGiaoDienKhiDongBoTab
+ * TỆP: src/js/home.js
+ * NHIỆM VỤ: Hiển thị Danh mục chuyên ngành và 4 khu vực khóa học đồng bộ trên Trang chủ (index.html).
  */
 
 document.addEventListener('DOMContentLoaded', function() {

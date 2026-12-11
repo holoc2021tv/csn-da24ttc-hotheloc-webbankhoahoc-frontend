@@ -1,8 +1,6 @@
 /**
- * FILE: src/js/auth.js
- * NHIEM VU: Quan ly tai khoan Admin doc lap (EDU_CURRENT_ADMIN), ho tro dang nhap nhieu tai khoan
- * hoc vien cung luc (EDU_ACTIVE_SESSIONS), thanh tim kiem khong dau + giong noi,
- * nut & hop thoai Yeu thich, khung chat ho tro demo va dong bo nhieu tab.
+ * TỆP: src/js/auth.js
+ * NHIỆM VỤ: Quản lý thanh điều hướng dùng chung, thanh thông báo chạy ngang, tìm kiếm toàn cục, đăng nhập đa phiên và hộp thoại yêu thích.
  */
 
 /* ==========================================================================
@@ -258,7 +256,7 @@ function themThanhTimKiemVaNutYeuThichVaoMenu() {
 
         var maTim = '';
         maTim += '<div class="input-group input-group-sm">';
-        maTim += '  <input type="text" id="o-tim-kiem-toan-cuc" class="form-control" placeholder="Tìm khóa học...">';
+        maTim += '  <input type="text" id="o-tim-kiem-toan-cuc" class="form-control" placeholder="Tìm khóa học..." aria-label="Tìm kiếm khóa học">';
         maTim += '  <button type="button" id="nut-tim-kiem-giong-noi-menu" class="btn btn-outline-secondary" title="Tìm kiếm bằng giọng nói">';
         maTim += '    <i class="bi bi-mic-fill"></i>';
         maTim += '  </button>';
@@ -667,7 +665,7 @@ function khoiTaoKhungChatHoTroDemo() {
     maChat += '    <button type="button" class="btn btn-outline-primary btn-sm nut-goi-y-chat" data-cau-hoi="Thông tin liên hệ hỗ trợ?">Liên hệ hỗ trợ?</button>';
     maChat += '  </div>';
     maChat += '  <form id="bieu-mau-gui-chat-ho-tro" class="card-footer bg-white p-2 d-flex gap-2">';
-    maChat += '    <input type="text" id="o-nhap-tin-nhan-chat" class="form-control form-control-sm" placeholder="Nhập câu hỏi cần hỗ trợ..." required>';
+    maChat += '    <input type="text" id="o-nhap-tin-nhan-chat" class="form-control form-control-sm" placeholder="Nhập câu hỏi cần hỗ trợ..." aria-label="Nhập câu hỏi cần hỗ trợ" required>';
     maChat += '    <button type="submit" class="btn btn-primary btn-sm px-3" title="Gửi tin nhắn"><i class="bi bi-send-fill"></i></button>';
     maChat += '  </form>';
     maChat += '</div>';

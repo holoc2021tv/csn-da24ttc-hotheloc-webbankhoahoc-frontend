@@ -1,8 +1,6 @@
 /**
- * FILE: src/js/storage.js
- * NHIEM VU: Lop luu tru dung chung an toan cho LocalStorage, chong XSS,
- * sinh ma duy nhat, kiem tra quyen so huu theo trang thai don hang, quan ly Gio hang,
- * Don hang, Danh gia (chi nguoi da mua hop le), Yeu thich, Da xem, Lien he, Voucher va Tien do hoc.
+ * TỆP: src/js/storage.js
+ * NHIỆM VỤ: Lớp lưu trữ dùng chung an toàn cho LocalStorage, chống XSS, đồng bộ phiên đăng nhập và dữ liệu hệ thống.
  */
 
 /* ==========================================================================

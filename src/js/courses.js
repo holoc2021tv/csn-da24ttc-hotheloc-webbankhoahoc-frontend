@@ -1,7 +1,6 @@
 /**
- * FILE: src/js/courses.js
- * NHIEM VU: Hien thi danh sach 55 khoa hoc co phan trang (9 khoa/trang),
- * tim kiem, loc va sap xep bang ham dung chung taoMaHTMLTheKhoaHoc().
+ * TỆP: src/js/courses.js
+ * NHIỆM VỤ: Hiển thị danh sách 55 khóa học có phân trang, tìm kiếm không dấu, lọc theo danh mục/trình độ/giá và sắp xếp.
  */
 
 var SO_KHOA_HOC_MOI_TRANG = 9;

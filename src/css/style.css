@@ -1135,7 +1135,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .kpi-sac-indigo {
-    background: linear-gradient(135deg, #4338ca 0%, #6366f1 100%);
+    background: linear-gradient(135deg, #247fad 0%, #329dd2 100%);
     color: #ffffff;
 }
 
@@ -1145,7 +1145,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .kpi-sac-rose {
-    background: linear-gradient(135deg, #db2777 0%, #ec4899 100%);
+    background: linear-gradient(135deg, #1b6b93 0%, #329dd2 100%);
     color: #ffffff;
 }
 
@@ -1395,7 +1395,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .kpi-sac-rose {
-    background: linear-gradient(135deg, #9d174d 0%, #ec4899 100%);
+    background: linear-gradient(135deg, #1b6b93 0%, #329dd2 100%);
 }
 
 .kpi-sac-amber {
@@ -3537,4 +3537,47 @@ html {
 .o-nhap-otp-qmk:focus {
     border-color: #0d6efd;
     box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.16);
+}
+
+/* ==========================================================================
+   17. TỐI ƯU HIỂN THỊ MÀN HÌNH 1024x600 VÀ CHIỀU CAO THẤP
+   ========================================================================== */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .thanh-dieu-huong .navbar-brand strong {
+        font-size: 1.05rem !important;
+    }
+    .thanh-dieu-huong .nav-link {
+        padding-left: 0.42rem !important;
+        padding-right: 0.42rem !important;
+        font-size: 0.88rem;
+    }
+    .nhom-nut-menu-phai {
+        gap: 10px;
+    }
+    .nhom-nut-menu-phai .btn {
+        padding: 0.35rem 0.55rem;
+        font-size: 0.84rem;
+    }
+    .khung-tim-kiem-menu {
+        min-width: 165px;
+        margin-left: 0.5rem !important;
+        margin-right: 0.5rem !important;
+    }
+}
+
+@media (max-height: 680px) {
+    .admin-sidebar-brand {
+        padding: 12px 16px;
+    }
+    .admin-sidebar-nav {
+        padding: 8px 10px;
+        gap: 2px;
+    }
+    .admin-nav-btn {
+        padding: 7px 12px;
+        font-size: 0.88rem;
+    }
+    .admin-sidebar-footer {
+        padding: 8px 12px;
+    }
 }

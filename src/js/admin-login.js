@@ -1,7 +1,6 @@
 /**
- * FILE: src/js/admin-login.js
- * NHIEM VU: Xu ly dang nhap rieng biet cho Quan tri vien (EDU_CURRENT_ADMIN),
- * chan tai khoan hoc vien va khong anh huong den phien dang nhap nguoi dung.
+ * TỆP: src/js/admin-login.js
+ * NHIỆM VỤ: Xử lý đăng nhập riêng biệt cho Quản trị viên (EDU_CURRENT_ADMIN) kèm mã xác thực Captcha.
  */
 
 var maXacThucQuanTriHienTai = '';

@@ -1,7 +1,6 @@
 /**
- * FILE: src/js/checkout.js
- * NHIEM VU: Tinh toan gia tri don hang tu danh muc khoa hoc moi nhat, rang buoc tai khoan dang nhap,
- * xu ly thanh toan mo phong an toan (chong don hang do dang / trung lap khi thu lai) va hien thi ma QR minh hoa.
+ * TỆP: src/js/checkout.js
+ * NHIỆM VỤ: Tính toán tổng tiền đơn hàng, áp dụng mã giảm giá, tạo mã VietQR và ghi nhận lịch sử mua khóa học.
  */
 
 /*
