@@ -42,7 +42,7 @@
 
 ## 5. Cấu trúc thư mục
 
-Cây thư mục dưới đây phản ánh chính xác toàn bộ tệp hiện có trong kho mã nguồn (gồm `1` trang chủ `index.html`, `12` trang trong `src/html/`, `1` tệp `src/css/style.css` và `16` tệp xử lý trong `src/js/`). Các dòng `KH01`–`KH55` là ký hiệu rút gọn cho `55` bộ tệp ảnh và tài liệu theo mã khóa học tương ứng.
+Cây thư mục dưới đây phản ánh chính xác toàn bộ tệp hiện có trong kho mã nguồn (gồm `1` trang chủ `index.html`, `12` trang trong `src/html/`, `1` tệp `src/css/style.css`, `16` tệp xử lý trong `src/js/` và `59` tệp hình ảnh trong `src/assets/images/`). Các dòng `KH01.jpg … KH55.jpg` là ký hiệu rút gọn cho `55` ảnh bìa khóa học tương ứng.
 
 ```text
 csn-da24ttc-hotheloc-webbankhoahoc-frontend/
@@ -64,14 +64,13 @@ csn-da24ttc-hotheloc-webbankhoahoc-frontend/
 │   │       ├── banner-2.jpg
 │   │       ├── banner-3.jpg
 │   │       ├── KH01.jpg … KH55.jpg            # 55 ảnh bìa khóa học
-│   │       ├── KH01.pdf … KH55.pdf            # 55 bản PDF ảnh bìa khóa học
 │   │       └── logo-chinh.svg                 # Logo thương hiệu & watermark chứng nhận
 │   ├── css/
 │   │   └── style.css                          # Toàn bộ giao diện, responsive & trang quản trị
 │   ├── html/
 │   │   ├── about.html                         # Trang Giới thiệu nền tảng
 │   │   ├── admin-login.html                   # Cổng đăng nhập Quản trị viên
-│   │   ├── admin.html                         # Trang Quản trị hệ thống (8 phân hệ)
+│   │   ├── admin.html                         # Trang Quản trị hệ thống (9 phân hệ kèm Báo cáo & Thống kê)
 │   │   ├── cart.html                          # Trang Giỏ hàng
 │   │   ├── checkout.html                      # Trang Thanh toán & VietQR
 │   │   ├── contact.html                       # Trang Liên hệ & Hỗ trợ
@@ -79,13 +78,13 @@ csn-da24ttc-hotheloc-webbankhoahoc-frontend/
 │   │   ├── courses.html                       # Trang Danh sách 55 khóa học & Bộ lọc
 │   │   ├── login.html                         # Trang Đăng nhập Học viên & Quên mật khẩu OTP
 │   │   ├── my-courses.html                    # Trang Khóa học của tôi, Chứng nhận & Đơn hàng
-│   │   ├── profile.html                       # Trang Hồ sơ cá nhân & Yêu thích
+│   │   ├── profile.html                       # Trang Hồ sơ cá nhân, cập nhật mật khẩu & Yêu thích
 │   │   └── register.html                      # Trang Đăng ký tài khoản Học viên
 │   └── js/
 │       ├── about.js                           # Đồng bộ số liệu thống kê trang Giới thiệu
 │       ├── admin-login.js                     # Xử lý đăng nhập riêng cho Quản trị viên
-│       ├── admin.js                           # Điều khiển 8 phân hệ Trang Quản trị
-│       ├── auth.js                            # Header dùng chung, tìm kiếm, thông báo & đa phiên
+│       ├── admin.js                           # Điều khiển 9 phân hệ Quản trị, biểu đồ cột–đường & xuất CSV
+│       ├── auth.js                            # Header dùng chung, tìm kiếm, đăng nhập Google 1 chạm & đa phiên
 │       ├── cart.js                            # Xử lý giỏ hàng (EDU_CART_ITEMS)
 │       ├── checkout.js                        # Tính tổng tiền, mã giảm giá & tạo VietQR
 │       ├── contact.js                         # Kiểm tra biểu mẫu Liên hệ & lưu EDU_CONTACTS
@@ -95,7 +94,7 @@ csn-da24ttc-hotheloc-webbankhoahoc-frontend/
 │       ├── home.js                            # Hiển thị danh mục & 4 khu vực khóa học trang chủ
 │       ├── login.js                           # Đăng nhập học viên & quên mật khẩu OTP (EmailJS)
 │       ├── my-courses.js                      # Tiến độ học tập, chứng nhận & lịch sử đơn hàng
-│       ├── profile.js                         # Hiển thị hồ sơ cá nhân & danh sách yêu thích
+│       ├── profile.js                         # Hiển thị, cập nhật hồ sơ/mật khẩu & danh sách yêu thích
 │       ├── register.js                        # Đăng ký tài khoản học viên mới
 │       └── storage.js                         # Lớp lưu trữ an toàn LocalStorage & chống XSS
 └── thesis/
