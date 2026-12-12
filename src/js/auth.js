@@ -219,7 +219,7 @@ function damBaoTaiKhoanQuanTri() {
             fullName: 'Quản Trị Viên EduCourses',
             email: EMAIL_QUAN_TRI_MAC_DINH,
             phone: '0372765126',
-            address: 'Trường Đại học Trà Vinh, Việt Nam',
+            address: 'Đại học Trà Vinh, Việt Nam',
             password: MAT_KHAU_QUAN_TRI_MAC_DINH,
             role: 'admin',
             status: 'active',

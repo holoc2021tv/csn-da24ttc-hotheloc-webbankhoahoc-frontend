@@ -33,7 +33,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH02",
-        "title": "CSS3 Hiện Đại: Flexbox và CSS Grid Thực Chiến",
+        "title": "CSS3 hiện đại: Flexbox và CSS Grid thực chiến",
         "category": "Frontend",
         "instructor": "ThS. Lê Hoàng C",
         "originalPrice": 550000,
@@ -55,7 +55,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH03",
-        "title": "HTML5 Ngữ Nghĩa & Tối Ưu SEO On-Page Chuẩn W3C",
+        "title": "HTML5 ngữ nghĩa & tối ưu SEO On-Page chuẩn W3C",
         "category": "Frontend",
         "instructor": "ThS. Nguyễn Văn A",
         "originalPrice": 450000,
@@ -77,7 +77,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH04",
-        "title": "Thiết Kế Giao Diện UI/UX Trên Figma Cho Web Developer",
+        "title": "Thiết kế giao diện UI/UX trên Figma cho Web Developer",
         "category": "Frontend",
         "instructor": "ThS. Trần Thị B",
         "originalPrice": 850000,
@@ -135,7 +135,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH05",
-        "title": "Xây Dựng Landing Page Chuyển Đổi Cao Với Bootstrap 5",
+        "title": "Xây dựng Landing Page chuyển đổi cao với Bootstrap 5",
         "category": "Frontend",
         "instructor": "ThS. Lê Hoàng C",
         "originalPrice": 500000,
@@ -157,7 +157,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH06",
-        "title": "Kiến Trúc CSS Variables & Hệ Thống Design Token",
+        "title": "Kiến trúc CSS Variables & hệ thống Design Token",
         "category": "Frontend",
         "instructor": "ThS. Lê Hoàng C",
         "originalPrice": 600000,
@@ -179,9 +179,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH07",
-        "title": "Lập Trình Giao Diện ReactJS Cơ Bản Cho Người Mới",
+        "title": "Lập trình giao diện ReactJS cơ bản cho người mới",
         "category": "Frontend",
-        "instructor": "ThS. Phạm Quốc Tuấn",
+        "instructor": "ThS. Phạm Quốc F",
         "originalPrice": 950000,
         "salePrice": 499000,
         "rating": 0,
@@ -201,7 +201,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH08",
-        "title": "Phát Triển Ứng Dụng Web Với Vue.js 3 Toàn Tập",
+        "title": "Phát triển ứng dụng Web với Vue.js 3 toàn tập",
         "category": "Frontend",
         "instructor": "ThS. Lê Hoàng C",
         "originalPrice": 890000,
@@ -223,7 +223,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH09",
-        "title": "Tối Ưu Hóa Tốc Độ Tải Trang & Core Web Vitals",
+        "title": "Tối ưu hóa tốc độ tải trang & Core Web Vitals",
         "category": "Frontend",
         "instructor": "ThS. Nguyễn Văn A",
         "originalPrice": 620000,
@@ -245,7 +245,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH10",
-        "title": "Thiết Kế Web Đa Thiết Bị Mobile-First Thực Chiến",
+        "title": "Thiết kế Web đa thiết bị Mobile-First thực chiến",
         "category": "Frontend",
         "instructor": "ThS. Lê Hoàng C",
         "originalPrice": 580000,
@@ -267,7 +267,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH11",
-        "title": "Lập Trình Giao Diện Thương Mại Điện Tử Chuẩn Doanh Nghiệp",
+        "title": "Lập trình giao diện thương mại điện tử chuẩn doanh nghiệp",
         "category": "Frontend",
         "instructor": "ThS. Nguyễn Văn A",
         "originalPrice": 820000,
@@ -289,7 +289,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH12",
-        "title": "JavaScript Thuần (Vanilla JS) và DOM Toàn Diện",
+        "title": "JavaScript thuần (Vanilla JS) và DOM toàn diện",
         "category": "JavaScript",
         "instructor": "ThS. Trần Thị B",
         "originalPrice": 990000,
@@ -311,7 +311,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH13",
-        "title": "Làm Chủ ES6+ Và Lập Trình Bất Đồng Bộ Async/Await",
+        "title": "Làm chủ ES6+ và lập trình bất đồng bộ Async/Await",
         "category": "JavaScript",
         "instructor": "ThS. Trần Thị B",
         "originalPrice": 750000,
@@ -333,9 +333,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH14",
-        "title": "Quản Lý Trạng Thái Ứng Dụng Với Web Storage API",
+        "title": "Quản lý trạng thái ứng dụng với Web Storage API",
         "category": "JavaScript",
-        "instructor": "ThS. Vũ Thành Nam",
+        "instructor": "ThS. Vũ Thành G",
         "originalPrice": 480000,
         "salePrice": 259000,
         "rating": 0,
@@ -355,9 +355,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH15",
-        "title": "Cấu Trúc Dữ Liệu Và Giải Thuật Trên JavaScript",
+        "title": "Cấu trúc dữ liệu và giải thuật trên JavaScript",
         "category": "JavaScript",
-        "instructor": "TS. Đặng Quốc Huy",
+        "instructor": "TS. Đặng Quốc H",
         "originalPrice": 890000,
         "salePrice": 449000,
         "rating": 0,
@@ -377,7 +377,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH16",
-        "title": "Xử Lý Biểu Thức Chính Quy (Regex) & Kiểm Duyệt Form",
+        "title": "Xử lý biểu thức chính quy (Regex) & kiểm duyệt Form",
         "category": "JavaScript",
         "instructor": "ThS. Trần Thị B",
         "originalPrice": 420000,
@@ -399,9 +399,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH17",
-        "title": "Lập Trình Hướng Đối Tượng (OOP) Trong JavaScript",
+        "title": "Lập trình hướng đối tượng (OOP) trong JavaScript",
         "category": "JavaScript",
-        "instructor": "ThS. Vũ Thành Nam",
+        "instructor": "ThS. Vũ Thành G",
         "originalPrice": 680000,
         "salePrice": 359000,
         "rating": 0,
@@ -421,9 +421,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH18",
-        "title": "Lập Trình TypeScript Thực Chiến Cho Dự Án Lớn",
+        "title": "Lập trình TypeScript thực chiến cho dự án lớn",
         "category": "JavaScript",
-        "instructor": "ThS. Phạm Quốc Tuấn",
+        "instructor": "ThS. Phạm Quốc F",
         "originalPrice": 850000,
         "salePrice": 439000,
         "rating": 0,
@@ -443,9 +443,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH19",
-        "title": "Xây Dựng RESTful API Client Với Fetch & Axios",
+        "title": "Xây dựng RESTful API Client với Fetch & Axios",
         "category": "JavaScript",
-        "instructor": "ThS. Vũ Thành Nam",
+        "instructor": "ThS. Vũ Thành G",
         "originalPrice": 540000,
         "salePrice": 289000,
         "rating": 0,
@@ -465,7 +465,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH20",
-        "title": "Tối Ưu Hóa Bộ Nhớ & Hiệu Năng DOM Trong Vanilla JS",
+        "title": "Tối ưu hóa bộ nhớ & hiệu năng DOM trong Vanilla JS",
         "category": "JavaScript",
         "instructor": "ThS. Trần Thị B",
         "originalPrice": 640000,
@@ -487,9 +487,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH21",
-        "title": "Thực Hành 15 Dự Án Mini Bằng JavaScript Thuần",
+        "title": "Thực hành 15 dự án mini bằng JavaScript thuần",
         "category": "JavaScript",
-        "instructor": "ThS. Vũ Thành Nam",
+        "instructor": "ThS. Vũ Thành G",
         "originalPrice": 720000,
         "salePrice": 379000,
         "rating": 0,
@@ -509,7 +509,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH22",
-        "title": "Thiết Kế Cơ Sở Dữ Liệu Quan Hệ Và Truy Vấn SQL",
+        "title": "Thiết kế cơ sở dữ liệu quan hệ và truy vấn SQL",
         "category": "Database",
         "instructor": "ThS. Hoàng Văn E",
         "originalPrice": 650000,
@@ -531,7 +531,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH23",
-        "title": "Hệ Quản Trị Cơ Sở Dữ Liệu MySQL Từ Cơ Bản Đến Nâng Cao",
+        "title": "Hệ quản trị cơ sở dữ liệu MySQL từ cơ bản đến nâng cao",
         "category": "Database",
         "instructor": "ThS. Hoàng Văn E",
         "originalPrice": 720000,
@@ -553,9 +553,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH24",
-        "title": "Lập Trình T-SQL & Quản Trị Microsoft SQL Server",
+        "title": "Lập trình T-SQL & quản trị Microsoft SQL Server",
         "category": "Database",
-        "instructor": "TS. Nguyễn Hữu Phước",
+        "instructor": "TS. Nguyễn Hữu I",
         "originalPrice": 840000,
         "salePrice": 429000,
         "rating": 0,
@@ -575,9 +575,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH25",
-        "title": "Cơ Sở Dữ Liệu NoSQL Với MongoDB Cho Ứng Dụng Web",
+        "title": "Cơ sở dữ liệu NoSQL với MongoDB cho ứng dụng Web",
         "category": "Database",
-        "instructor": "ThS. Trần Minh Quân",
+        "instructor": "ThS. Trần Minh K",
         "originalPrice": 690000,
         "salePrice": 359000,
         "rating": 0,
@@ -597,9 +597,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH26",
-        "title": "Quản Trị PostgreSQL & Tối Ưu Hóa Chỉ Mục (Indexing)",
+        "title": "Quản trị PostgreSQL & tối ưu hóa chỉ mục (Indexing)",
         "category": "Database",
-        "instructor": "TS. Nguyễn Hữu Phước",
+        "instructor": "TS. Nguyễn Hữu I",
         "originalPrice": 880000,
         "salePrice": 459000,
         "rating": 0,
@@ -619,7 +619,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH27",
-        "title": "Thiết Kế Cấu Trúc JSON & Đồng Bộ LocalStorage Hiệu Quả",
+        "title": "Thiết kế cấu trúc JSON & đồng bộ LocalStorage hiệu quả",
         "category": "Database",
         "instructor": "ThS. Hoàng Văn E",
         "originalPrice": 420000,
@@ -641,7 +641,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH28",
-        "title": "Phân Tích Dữ Liệu Kinh Doanh Với SQL Thực Chiến",
+        "title": "Phân tích dữ liệu kinh doanh với SQL thực chiến",
         "category": "Database",
         "instructor": "ThS. Hoàng Văn E",
         "originalPrice": 660000,
@@ -663,9 +663,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH29",
-        "title": "Cơ Sở Dữ Liệu Đám Mây Firebase Realtime & Firestore",
+        "title": "Cơ sở dữ liệu đám mây Firebase Realtime & Firestore",
         "category": "Database",
-        "instructor": "ThS. Trần Minh Quân",
+        "instructor": "ThS. Trần Minh K",
         "originalPrice": 620000,
         "salePrice": 329000,
         "rating": 0,
@@ -685,9 +685,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH30",
-        "title": "Bảo Mật Cơ Sở Dữ Liệu & Phòng Chống SQL Injection",
+        "title": "Bảo mật cơ sở dữ liệu & phòng chống SQL Injection",
         "category": "Database",
-        "instructor": "TS. Nguyễn Hữu Phước",
+        "instructor": "TS. Nguyễn Hữu I",
         "originalPrice": 740000,
         "salePrice": 389000,
         "rating": 0,
@@ -707,9 +707,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH31",
-        "title": "Tối Ưu Bộ Nhớ Đệm Với Redis Cho Hệ Thống Lớn",
+        "title": "Tối ưu bộ nhớ đệm với Redis cho hệ thống lớn",
         "category": "Database",
-        "instructor": "ThS. Trần Minh Quân",
+        "instructor": "ThS. Trần Minh K",
         "originalPrice": 790000,
         "salePrice": 419000,
         "rating": 0,
@@ -729,7 +729,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH32",
-        "title": "Quản Lý Mã Nguồn Chuyên Nghiệp Với Git & GitHub",
+        "title": "Quản lý mã nguồn chuyên nghiệp với Git & GitHub",
         "category": "Công cụ",
         "instructor": "ThS. Phạm Minh D",
         "originalPrice": 350000,
@@ -751,7 +751,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH33",
-        "title": "Làm Chủ Visual Studio Code & Bộ Phím Tắt Tăng Tốc Code",
+        "title": "Làm chủ Visual Studio Code & bộ phím tắt tăng tốc Code",
         "category": "Công cụ",
         "instructor": "ThS. Phạm Minh D",
         "originalPrice": 320000,
@@ -773,9 +773,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH34",
-        "title": "Triển Khai Website Tĩnh Lên GitHub Pages, Vercel & Netlify",
+        "title": "Triển khai Website tĩnh lên GitHub Pages, Vercel & Netlify",
         "category": "Công cụ",
-        "instructor": "ThS. Lâm Gia Bảo",
+        "instructor": "ThS. Lâm Gia L",
         "originalPrice": 380000,
         "salePrice": 199000,
         "rating": 0,
@@ -795,7 +795,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH35",
-        "title": "Kiểm Thử Giao Diện & Gỡ Lỗi Với Chrome DevTools",
+        "title": "Kiểm thử giao diện & gỡ lỗi với Chrome DevTools",
         "category": "Công cụ",
         "instructor": "ThS. Phạm Minh D",
         "originalPrice": 450000,
@@ -817,9 +817,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH36",
-        "title": "Đóng Gói Ứng Dụng Web Với Docker Cơ Bản",
+        "title": "Đóng gói ứng dụng Web với Docker cơ bản",
         "category": "Công cụ",
-        "instructor": "ThS. Lâm Gia Bảo",
+        "instructor": "ThS. Lâm Gia L",
         "originalPrice": 680000,
         "salePrice": 359000,
         "rating": 0,
@@ -839,9 +839,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH37",
-        "title": "Kiểm Thử API Tự Động Với Postman Cho Lập Trình Viên",
+        "title": "Kiểm thử API tự động với Postman cho lập trình viên",
         "category": "Công cụ",
-        "instructor": "ThS. Lâm Gia Bảo",
+        "instructor": "ThS. Lâm Gia L",
         "originalPrice": 490000,
         "salePrice": 259000,
         "rating": 0,
@@ -861,9 +861,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH38",
-        "title": "Quản Lý Gói NPM & Công Cụ Đóng Gói Vite Hiện Đại",
+        "title": "Quản lý gói NPM & công cụ đóng gói Vite hiện đại",
         "category": "Công cụ",
-        "instructor": "ThS. Phạm Quốc Tuấn",
+        "instructor": "ThS. Phạm Quốc F",
         "originalPrice": 520000,
         "salePrice": 279000,
         "rating": 0,
@@ -883,9 +883,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH39",
-        "title": "Tự Động Hóa Quy Trình Kiểm Thử Với GitHub Actions",
+        "title": "Tự động hóa quy trình kiểm thử với GitHub Actions",
         "category": "Công cụ",
-        "instructor": "ThS. Lâm Gia Bảo",
+        "instructor": "ThS. Lâm Gia L",
         "originalPrice": 640000,
         "salePrice": 339000,
         "rating": 0,
@@ -905,7 +905,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH40",
-        "title": "Sử Dụng Linux Terminal & Bash Shell Cho Sinh Viên CNTT",
+        "title": "Sử dụng Linux Terminal & Bash Shell cho sinh viên CNTT",
         "category": "Công cụ",
         "instructor": "ThS. Phạm Minh D",
         "originalPrice": 440000,
@@ -927,7 +927,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH41",
-        "title": "Kỹ Năng Viết Tài Liệu Kỹ Thuật & Báo Cáo Đồ Án Bằng Markdown/Word",
+        "title": "Kỹ năng viết tài liệu kỹ thuật & báo cáo đồ án bằng Markdown/Word",
         "category": "Công cụ",
         "instructor": "ThS. Phạm Minh D",
         "originalPrice": 350000,
@@ -949,7 +949,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH42",
-        "title": "Phân Tích Và Thiết Kế Hệ Thống Thông Tin Hiện Đại",
+        "title": "Phân tích và thiết kế hệ thống thông tin hiện đại",
         "category": "Phân tích hệ thống",
         "instructor": "ThS. Nguyễn Văn A",
         "originalPrice": 700000,
@@ -971,9 +971,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH43",
-        "title": "Đặc Tả Yêu Cầu Phần Mềm (SRS) & Phân Tích Nghiệp Vụ BA",
+        "title": "Đặc tả yêu cầu phần mềm (SRS) & phân tích nghiệp vụ BA",
         "category": "Phân tích hệ thống",
-        "instructor": "ThS. Lê Thị Ngọc Hân",
+        "instructor": "ThS. Lê Thị M",
         "originalPrice": 780000,
         "salePrice": 419000,
         "rating": 0,
@@ -993,9 +993,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH44",
-        "title": "Thiết Kế Sơ Đồ UML: Use Case, Activity & Sequence Diagram",
+        "title": "Thiết kế sơ đồ UML: Use Case, Activity & Sequence Diagram",
         "category": "Phân tích hệ thống",
-        "instructor": "ThS. Lê Thị Ngọc Hân",
+        "instructor": "ThS. Lê Thị M",
         "originalPrice": 640000,
         "salePrice": 339000,
         "rating": 0,
@@ -1015,9 +1015,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH45",
-        "title": "Quản Lý Dự Án Phần Mềm Theo Mô Hình Agile & Scrum",
+        "title": "Quản lý dự án phần mềm theo mô hình Agile & Scrum",
         "category": "Phân tích hệ thống",
-        "instructor": "TS. Đặng Quốc Huy",
+        "instructor": "TS. Đặng Quốc H",
         "originalPrice": 690000,
         "salePrice": 369000,
         "rating": 0,
@@ -1037,7 +1037,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH46",
-        "title": "Nhập Môn Lập Trình Web HTML5 & CSS3 Cho Người Mới (Miễn phí)",
+        "title": "Nhập môn lập trình Web HTML5 & CSS3 cho người mới (Miễn phí)",
         "category": "Frontend",
         "instructor": "ThS. Lê Hoàng C",
         "originalPrice": 0,
@@ -1059,7 +1059,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH47",
-        "title": "Phân Tích Yêu Cầu & Thiết Kế Biểu Đồ UML Thực Chiến",
+        "title": "Phân tích yêu cầu & thiết kế biểu đồ UML thực chiến",
         "category": "Phân tích hệ thống",
         "instructor": "ThS. Trần Thị B",
         "originalPrice": 499000,
@@ -1081,9 +1081,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH48",
-        "title": "Kỹ Năng Phỏng Vấn IT & Xây Dựng Portfolio Chuyên Nghiệp",
+        "title": "Kỹ năng phỏng vấn IT & xây dựng Portfolio chuyên nghiệp",
         "category": "Kỹ năng mềm",
-        "instructor": "ThS. Lê Hoàng Phúc",
+        "instructor": "ThS. Lê Hoàng N",
         "originalPrice": 699000,
         "salePrice": 349000,
         "rating": 0,
@@ -1103,9 +1103,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH49",
-        "title": "Kỹ Năng Tự Học & Quản Lý Thời Gian Cho Sinh Viên IT (Miễn phí)",
+        "title": "Kỹ năng tự học & quản lý thời gian cho sinh viên IT (Miễn phí)",
         "category": "Kỹ năng mềm",
-        "instructor": "ThS. Lê Hoàng Phúc",
+        "instructor": "ThS. Lê Hoàng N",
         "originalPrice": 0,
         "salePrice": 0,
         "rating": 0,
@@ -1125,9 +1125,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH50",
-        "title": "Kỹ Năng Thuyết Trình & Bảo Vệ Đồ Án Chuyên Ngành",
+        "title": "Kỹ năng thuyết trình & bảo vệ đồ án chuyên ngành",
         "category": "Kỹ năng mềm",
-        "instructor": "ThS. Lê Hoàng Phúc",
+        "instructor": "ThS. Lê Hoàng N",
         "originalPrice": 450000,
         "salePrice": 199000,
         "rating": 0,
@@ -1147,9 +1147,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH51",
-        "title": "Làm Việc Nhóm Agile/Scrum & Giao Tiếp Trong Dự Án Phần Mềm",
+        "title": "Làm việc nhóm Agile/Scrum & giao tiếp trong dự án phần mềm",
         "category": "Kỹ năng mềm",
-        "instructor": "ThS. Phạm Văn Hùng",
+        "instructor": "ThS. Phạm Văn P",
         "originalPrice": 599000,
         "salePrice": 299000,
         "rating": 0,
@@ -1169,7 +1169,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH52",
-        "title": "Thiết Kế Giao Diện UI/UX Thực Chiến Với Figma",
+        "title": "Thiết kế giao diện UI/UX thực chiến với Figma",
         "category": "Frontend",
         "instructor": "ThS. Lê Hoàng C",
         "originalPrice": 699000,
@@ -1191,7 +1191,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH53",
-        "title": "Lập Trình Backend Với Node.js & Express.js Cơ Bản",
+        "title": "Lập trình Backend với Node.js & Express.js cơ bản",
         "category": "JavaScript",
         "instructor": "ThS. Nguyễn Văn A",
         "originalPrice": 799000,
@@ -1213,7 +1213,7 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH54",
-        "title": "Tối Ưu Hóa Hiệu Năng Website & SEO Kỹ Thuật",
+        "title": "Tối ưu hóa hiệu năng Website & SEO kỹ thuật",
         "category": "Công cụ",
         "instructor": "ThS. Phạm Minh D",
         "originalPrice": 599000,
@@ -1235,9 +1235,9 @@ var DANH_SACH_KHOA_HOC_GOC = [
     },
     {
         "id": "KH55",
-        "title": "Bảo Mật Ứng Dụng Web Cơ Bản Theo Chuẩn OWASP Top 10",
+        "title": "Bảo mật ứng dụng Web cơ bản theo chuẩn OWASP Top 10",
         "category": "Phân tích hệ thống",
-        "instructor": "TS. Đặng Quốc Huy",
+        "instructor": "TS. Đặng Quốc H",
         "originalPrice": 850000,
         "salePrice": 429000,
         "rating": 0,
@@ -1531,4 +1531,45 @@ function dinhDangTienVND(soTien) {
     return giaTriSo.toLocaleString('vi-VN') + 'đ';
 }
 
+function dongBoChinhTaTieuDeKhoaHoc() {
+    try {
+        if (localStorage.getItem('EDU_COURSE_SYNC_V2') === '1') {
+            return;
+        }
+        var ketQua = docDuLieuJSONCoTrangThai(KHOA_LUU_KHOA_HOC, true);
+        if (!ketQua.tonTai || !ketQua.hopLe || !Array.isArray(ketQua.duLieu)) {
+            localStorage.setItem('EDU_COURSE_SYNC_V2', '1');
+            return;
+        }
+        var banDoGoc = {};
+        for (var i = 0; i < DANH_SACH_KHOA_HOC_GOC.length; i++) {
+            banDoGoc[DANH_SACH_KHOA_HOC_GOC[i].id] = {
+                title: DANH_SACH_KHOA_HOC_GOC[i].title,
+                instructor: DANH_SACH_KHOA_HOC_GOC[i].instructor
+            };
+        }
+        var daSua = false;
+        var ds = ketQua.duLieu.slice();
+        for (var j = 0; j < ds.length; j++) {
+            if (ds[j] && ds[j].id && banDoGoc[ds[j].id]) {
+                if (ds[j].title !== banDoGoc[ds[j].id].title) {
+                    ds[j].title = banDoGoc[ds[j].id].title;
+                    daSua = true;
+                }
+                if (ds[j].instructor !== banDoGoc[ds[j].id].instructor) {
+                    ds[j].instructor = banDoGoc[ds[j].id].instructor;
+                    daSua = true;
+                }
+            }
+        }
+        if (daSua) {
+            luuDuLieuJSON(KHOA_LUU_KHOA_HOC, ds);
+        }
+        localStorage.setItem('EDU_COURSE_SYNC_V2', '1');
+    } catch (e) {
+        // Bo qua neu trinh duyet chan localStorage
+    }
+}
+
 khoiTaoDuLieuKhoaHoc();
+dongBoChinhTaTieuDeKhoaHoc();
