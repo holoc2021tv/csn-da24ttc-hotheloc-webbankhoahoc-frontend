@@ -10,16 +10,16 @@
 
 ## 1. Giới thiệu đề tài
 
-Hiển thị danh sách khóa học trực tuyến (lập trình, kỹ năng mềm...) kèm hình ảnh minh họa, giảng viên, thời lượng, lộ trình học và giá bán. Hệ thống cho phép người dùng tìm kiếm khóa học theo tên, lọc theo danh mục, mức giá, xem chi tiết từng khóa học, thêm vào giỏ hàng và thực hiện thanh toán giả lập. Hệ thống có các trang chính: Trang chủ, danh sách khóa học, chi tiết khóa học, giỏ hàng, thanh toán, đăng nhập/đăng ký, giới thiệu và liên hệ; giao diện được thiết kế hiện đại, tinh tế, phù hợp với lĩnh vực giáo dục trực tuyến và sử dụng `LocalStorage` để lưu trữ dữ liệu trong trình duyệt.
+Đề tài xây dựng giao diện front-end cho website bán khóa học trực tuyến **EduCourses**, đáp ứng đầy đủ yêu cầu của đề tài đã duyệt và lưu trữ toàn bộ dữ liệu phía trình duyệt bằng `LocalStorage`. Hệ thống hiển thị danh sách khóa học trực tuyến thuộc các lĩnh vực lập trình và kỹ năng mềm kèm hình ảnh minh họa, giảng viên, thời lượng, lộ trình học và giá bán; cho phép tìm kiếm theo tên, lọc theo danh mục và mức giá, xem chi tiết khóa học, thêm vào giỏ hàng và thực hiện thanh toán giả lập trên các trang chính gồm Trang chủ, Danh sách khóa học, Chi tiết khóa học, Giỏ hàng, Thanh toán, Đăng nhập, Đăng ký, Giới thiệu và Liên hệ.
 
-Trên nền tảng yêu cầu đề tài, website **EduCourses** cài đặt hoàn chỉnh các nhóm chức năng phía trình duyệt dành cho người học và quản trị viên:
+Các nhóm chức năng chính đã hoàn thiện trên hệ thống:
 
-- Duyệt 55 khóa học thuộc sáu chuyên ngành (Frontend, JavaScript, Database, Công cụ, Phân tích hệ thống và Kỹ năng mềm) với ba cấp độ: Cơ bản, Trung cấp và Nâng cao.
-- Tìm kiếm không dấu và bằng giọng nói kèm khung gợi ý trực tiếp; lọc theo chuyên ngành, cấp độ, học phí và sắp xếp kết quả.
-- Xem chi tiết khóa học, xem video học thử nhúng từ YouTube, đánh giá từ 1 đến 5 sao và lưu khóa học yêu thích.
-- Đăng ký/đăng nhập học viên, hỗ trợ đăng nhập Google 1 chạm, cập nhật hồ sơ & mật khẩu riêng và khôi phục mật khẩu qua mã OTP gửi bằng EmailJS.
-- Quản lý giỏ hàng, thông tin người nhận, áp dụng mã giảm giá (`TVU2026`, `EDU50K`), mô phỏng thanh toán VietQR tự động, theo dõi khóa học đã kích hoạt, xuất chứng nhận hoàn thành khổ ngang và tra cứu lịch sử đơn hàng.
-- Gửi biểu mẫu liên hệ và vận hành Trang Quản trị 9 phân hệ (Tổng quan, Khóa học, Đơn hàng, Tài khoản, Danh mục, Mã giảm giá, Đánh giá, Liên hệ và Báo cáo – Thống kê có phễu chuyển đổi, biểu đồ cột–đường so sánh kỳ trước và xuất báo cáo CSV).
+- **Kho 55 khóa học đa chuyên ngành:** Phân loại theo 6 chuyên ngành gồm Frontend, JavaScript, Database, Công cụ, Phân tích hệ thống và Kỹ năng mềm với 3 cấp độ Cơ bản, Trung cấp và Nâng cao.
+- **Tìm kiếm và lọc nhanh:** Hỗ trợ tìm kiếm không dấu, tìm kiếm bằng giọng nói, khung gợi ý trực tiếp, lọc đa tiêu chí theo chuyên ngành, cấp độ, học phí và sắp xếp kết quả.
+- **Trải nghiệm học tập minh bạch:** Xem chi tiết lộ trình bài giảng, học thử video nhúng từ YouTube, lưu khóa học yêu thích và đánh giá từ 1 đến 5 sao dành riêng cho học viên đã mua.
+- **Tài khoản và bảo mật học viên:** Hỗ trợ đăng ký, đăng nhập nhiều phiên, đăng nhập Google 1 chạm, cập nhật hồ sơ và mật khẩu riêng trong trang cá nhân, đồng thời khôi phục mật khẩu qua mã OTP gửi về Gmail bằng EmailJS.
+- **Giỏ hàng, thanh toán và chứng nhận:** Quản lý giỏ hàng, thông tin người nhận, áp dụng mã giảm giá (`TVU2026`, `EDU50K`), mô phỏng thanh toán VietQR tự động, theo dõi tiến độ học, cấp chứng nhận hoàn thành khổ ngang và tra cứu lịch sử đơn hàng.
+- **Trang Quản trị 9 phân hệ:** Tách biệt cổng đăng nhập Quản trị viên, điều hành đầy đủ Tổng quan, Khóa học, Đơn hàng, Tài khoản, Danh mục, Mã giảm giá, Đánh giá, Liên hệ và Báo cáo – Thống kê với phễu chuyển đổi, biểu đồ doanh thu cột–đường đối chiếu kỳ trước và xuất báo cáo CSV.
 
 ## 2. Liên kết
 
