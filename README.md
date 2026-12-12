@@ -10,14 +10,16 @@
 
 ## 1. Giới thiệu đề tài
 
-Đề tài tập trung thiết kế và cài đặt giao diện front-end cho website bán khóa học trực tuyến **EduCourses**. Hệ thống mô phỏng các luồng thao tác phía trình duyệt dành cho người học và quản trị viên:
+Hiển thị danh sách khóa học trực tuyến (lập trình, kỹ năng mềm...) kèm hình ảnh minh họa, giảng viên, thời lượng, lộ trình học và giá bán. Hệ thống cho phép người dùng tìm kiếm khóa học theo tên, lọc theo danh mục, mức giá, xem chi tiết từng khóa học, thêm vào giỏ hàng và thực hiện thanh toán giả lập. Hệ thống có các trang chính: Trang chủ, danh sách khóa học, chi tiết khóa học, giỏ hàng, thanh toán, đăng nhập/đăng ký, giới thiệu và liên hệ; giao diện được thiết kế hiện đại, tinh tế, phù hợp với lĩnh vực giáo dục trực tuyến và sử dụng `LocalStorage` để lưu trữ dữ liệu trong trình duyệt.
 
-- Duyệt 55 khóa học thuộc sáu chuyên ngành: Frontend, JavaScript, Database, Công cụ, Phân tích hệ thống và Kỹ năng mềm; với ba cấp độ: Cơ bản, Trung cấp và Nâng cao.
-- Tìm kiếm theo từ khóa, lọc theo chuyên ngành, cấp độ và học phí; sắp xếp kết quả.
-- Xem chi tiết khóa học, xem video học thử trên YouTube, đánh giá khóa học từ một đến năm sao và lưu khóa học vào danh sách yêu thích.
-- Quản lý giỏ hàng, thông tin người nhận và địa chỉ; áp dụng mã giảm giá (`TVU2026`, `EDU50K`); mô phỏng thanh toán bằng VietQR, ví điện tử hoặc chuyển khoản ngân hàng.
-- Quản lý hồ sơ cá nhân, theo dõi khóa học đã kích hoạt và tra cứu lịch sử đơn hàng.
-- Gửi biểu mẫu liên hệ và sử dụng trang quản trị Admin Dashboard để quản lý khóa học, đơn hàng, tài khoản, danh mục, mã giảm giá và đánh giá; đồng thời xem biểu đồ doanh thu theo ngày, tuần, quý hoặc năm.
+Trên nền tảng yêu cầu đề tài, website **EduCourses** cài đặt hoàn chỉnh các nhóm chức năng phía trình duyệt dành cho người học và quản trị viên:
+
+- Duyệt 55 khóa học thuộc sáu chuyên ngành (Frontend, JavaScript, Database, Công cụ, Phân tích hệ thống và Kỹ năng mềm) với ba cấp độ: Cơ bản, Trung cấp và Nâng cao.
+- Tìm kiếm không dấu và bằng giọng nói kèm khung gợi ý trực tiếp; lọc theo chuyên ngành, cấp độ, học phí và sắp xếp kết quả.
+- Xem chi tiết khóa học, xem video học thử nhúng từ YouTube, đánh giá từ 1 đến 5 sao và lưu khóa học yêu thích.
+- Đăng ký/đăng nhập học viên, hỗ trợ đăng nhập Google 1 chạm, cập nhật hồ sơ & mật khẩu riêng và khôi phục mật khẩu qua mã OTP gửi bằng EmailJS.
+- Quản lý giỏ hàng, thông tin người nhận, áp dụng mã giảm giá (`TVU2026`, `EDU50K`), mô phỏng thanh toán VietQR tự động, theo dõi khóa học đã kích hoạt, xuất chứng nhận hoàn thành khổ ngang và tra cứu lịch sử đơn hàng.
+- Gửi biểu mẫu liên hệ và vận hành Trang Quản trị 9 phân hệ (Tổng quan, Khóa học, Đơn hàng, Tài khoản, Danh mục, Mã giảm giá, Đánh giá, Liên hệ và Báo cáo – Thống kê có phễu chuyển đổi, biểu đồ cột–đường so sánh kỳ trước và xuất báo cáo CSV).
 
 ## 2. Liên kết
 
