@@ -214,11 +214,14 @@ function hienThiThongKeVaBieuDoQuanTri() {
     var moc30Ngay = new Date(homNay.getTime() - 30 * 86400000);
     var doanhThuTong = 0;
     var doanhThu30Ngay = 0;
+    var doanhThu30NgayTruoc = 0;
     var donHoanThanh = 0;
     var don30Ngay = 0;
+    var don30NgayTruoc = 0;
     var donHuy = 0;
     var donChoTT = 0;
     var tienChoTT = 0;
+    var moc60Ngay = new Date(homNay.getTime() - 60 * 86400000);
     var chuoi7NgayDT = [0, 0, 0, 0, 0, 0, 0];
     var chuoi7NgayDon = [0, 0, 0, 0, 0, 0, 0];
 
@@ -226,10 +229,12 @@ function hienThiThongKeVaBieuDoQuanTri() {
         var don = danhSachDonHang[i];
         var ngayDon = layNgayDonHangHopLe(don);
         var trong30Ngay = ngayDon && ngayDon >= moc30Ngay;
+        var trong30NgayTruoc = ngayDon && ngayDon >= moc60Ngay && ngayDon < moc30Ngay;
         var tien = Number(don.totalAmount || 0);
         var tt = String(don.orderStatus || '').toLowerCase();
 
         if (trong30Ngay) don30Ngay += 1;
+        else if (trong30NgayTruoc) don30NgayTruoc += 1;
         if (tt === 'pending') {
             donChoTT += 1;
             tienChoTT += tien;
@@ -239,6 +244,7 @@ function hienThiThongKeVaBieuDoQuanTri() {
             donHoanThanh += 1;
             doanhThuTong += tien;
             if (trong30Ngay) doanhThu30Ngay += tien;
+            else if (trong30NgayTruoc) doanhThu30NgayTruoc += tien;
         }
 
         if (ngayDon) {
@@ -290,6 +296,21 @@ function hienThiThongKeVaBieuDoQuanTri() {
     ganText('thong-ke-tong-nguoi-dung', String(tongHocVien));
     ganText('thong-ke-nguoi-dung-phu', hvHoatDong + ' hoạt động · ' + hvBiKhoa + ' bị khóa');
 
+    var ganTangTruongKpi = function(id, hienTai, kyTruoc, nhanRong) {
+        var o = document.getElementById(id);
+        if (!o) return;
+        if (kyTruoc > 0) {
+            var pt = Math.round(((hienTai - kyTruoc) / kyTruoc) * 100);
+            o.textContent = (pt >= 0 ? '↑ Tăng ' : '↓ Giảm ') + Math.abs(pt) + '% so với 30 ngày trước';
+            o.className = 'small border-top pt-2 mt-2 fw-semibold ' + (pt >= 0 ? 'text-success' : 'text-danger');
+        } else {
+            o.textContent = hienTai > 0 ? nhanRong : 'Chưa có dữ liệu kỳ trước';
+            o.className = 'small border-top pt-2 mt-2 text-muted';
+        }
+    };
+    ganTangTruongKpi('thong-ke-tang-truong-doanh-thu', doanhThu30Ngay, doanhThu30NgayTruoc, 'Kỳ đầu tiên ghi nhận doanh thu');
+    ganTangTruongKpi('thong-ke-tang-truong-don-hang', don30Ngay, don30NgayTruoc, 'Kỳ đầu tiên ghi nhận đơn hàng');
+
     var spDT = document.getElementById('sparkline-doanh-thu');
     if (spDT) spDT.innerHTML = veSparklineSVG(chuoi7NgayDT, '#329DD2');
     var spDon = document.getElementById('sparkline-don-hang');
@@ -305,7 +326,7 @@ function hienThiThongKeVaBieuDoQuanTri() {
     capNhatThongBaoVaHuyHieuAdmin(danhSachLienHe);
 }
 
-function veBieuDoDoanhThuSVG(nhan, giaTriHienTai) {
+function veBieuDoDoanhThuSVG(nhan, giaTriHienTai, giaTriKyTruoc) {
     var W = 960;
     var H = 260;
     var L = 58;
@@ -313,24 +334,43 @@ function veBieuDoDoanhThuSVG(nhan, giaTriHienTai) {
     var T = 28;
     var B = 34;
 
-    var tichLuy = [];
-    var congDon = 0;
+    var mangKyTruoc = Array.isArray(giaTriKyTruoc) ? giaTriKyTruoc : [];
+    var maxKy = 0;
+    var viTriCaoNhat = -1;
+    var maxTong = 0;
     var i;
     for (i = 0; i < giaTriHienTai.length; i++) {
-        congDon += Number(giaTriHienTai[i] || 0);
-        tichLuy.push(congDon);
+        var val = Number(giaTriHienTai[i] || 0);
+        var valTruoc = Number(mangKyTruoc[i] || 0);
+        if (val > maxKy) {
+            maxKy = val;
+            viTriCaoNhat = i;
+        }
+        if (val > maxTong) maxTong = val;
+        if (valTruoc > maxTong) maxTong = valTruoc;
     }
 
-    var maxVal = Math.max(100000, congDon);
-    var dinhTruc = Math.ceil((maxVal * 1.15) / 100000) * 100000;
+    var maxVal = Math.max(100000, maxTong);
+    var dinhTruc = Math.ceil((maxVal * 1.16) / 100000) * 100000;
     if (dinhTruc <= 0) dinhTruc = 500000;
 
     var plotW = W - L - R;
     var plotH = H - T - B;
     var gw = plotW / nhan.length;
+    var barW = Math.max(10, Math.min(32, gw * 0.56));
+    var yDayNum = T + plotH;
 
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="admin-svg-chart admin-chart-t" role="img" aria-label="Biểu đồ vùng doanh thu tích lũy">';
-    svg += '<defs><linearGradient id="eduAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#329DD2" stop-opacity="0.28"></stop><stop offset="100%" stop-color="#329DD2" stop-opacity="0.02"></stop></linearGradient></defs>';
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="admin-svg-chart admin-chart-t" role="img" aria-label="Biểu đồ cột doanh thu kỳ này kết hợp đường nét đứt kỳ trước">';
+    svg += '<defs>';
+    svg += '  <linearGradient id="eduBarGrad" x1="0" y1="0" x2="0" y2="1">';
+    svg += '    <stop offset="0%" stop-color="#5BBCE8" stop-opacity="0.92"></stop>';
+    svg += '    <stop offset="100%" stop-color="#247FAD" stop-opacity="0.96"></stop>';
+    svg += '  </linearGradient>';
+    svg += '  <linearGradient id="eduBarGradActive" x1="0" y1="0" x2="0" y2="1">';
+    svg += '    <stop offset="0%" stop-color="#329DD2"></stop>';
+    svg += '    <stop offset="100%" stop-color="#14587A"></stop>';
+    svg += '  </linearGradient>';
+    svg += '</defs>';
 
     for (var g = 0; g <= 3; g++) {
         var yGrid = T + plotH * (1 - g / 3);
@@ -339,35 +379,39 @@ function veBieuDoDoanhThuSVG(nhan, giaTriHienTai) {
         svg += '<text x="' + (L - 8) + '" y="' + (yGrid + 4).toFixed(1) + '" text-anchor="end">' + dinhDangTienNganGon(valGrid) + '</text>';
     }
 
-    var diem = [];
-    for (var p = 0; p < tichLuy.length; p++) {
+    // Đường nét đứt so sánh kỳ trước (giống các dashboard TMĐT lớn)
+    var diemTruoc = [];
+    var coDuLieuKyTruoc = false;
+    for (var p = 0; p < nhan.length; p++) {
+        var dtTruoc = Number(mangKyTruoc[p] || 0);
+        if (dtTruoc > 0) coDuLieuKyTruoc = true;
         var px = L + gw * p + gw / 2;
-        var py = T + plotH - (plotH * tichLuy[p] / dinhTruc);
-        diem.push(px.toFixed(1) + ',' + py.toFixed(1));
+        var py = yDayNum - (plotH * dtTruoc / dinhTruc);
+        diemTruoc.push(px.toFixed(1) + ',' + py.toFixed(1));
     }
-    if (diem.length > 1) {
-        var xDau = (L + gw / 2).toFixed(1);
-        var xCuoi = (L + gw * (diem.length - 1) + gw / 2).toFixed(1);
-        var yDay = (T + plotH).toFixed(1);
-        svg += '<polygon fill="url(#eduAreaGrad)" points="' + xDau + ',' + yDay + ' ' + diem.join(' ') + ' ' + xCuoi + ',' + yDay + '"></polygon>';
-        svg += '<polyline fill="none" stroke="#329DD2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="' + diem.join(' ') + '"></polyline>';
+    if (coDuLieuKyTruoc && diemTruoc.length > 1) {
+        svg += '<polyline fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" points="' + diemTruoc.join(' ') + '"></polyline>';
     }
 
+    // Các cột doanh thu kỳ hiện tại (bo tròn góc trên, gradient xanh thương hiệu)
     var buocNhan = nhan.length > 14 ? 2 : 1;
     for (var k = 0; k < nhan.length; k++) {
         var dtNgay = Number(giaTriHienTai[k] || 0);
-        var dtTichLuy = tichLuy[k];
         var cx = L + gw * k + gw / 2;
-        var cy = T + plotH - (plotH * dtTichLuy / dinhTruc);
+        var cy = yDayNum - (plotH * dtNgay / dinhTruc);
         var laCotCuoi = k === nhan.length - 1;
 
         svg += '<g class="admin-svg-bar">';
         if (dtNgay > 0) {
-            svg += '  <circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.5" fill="#FFFFFF" stroke="#1D6E99" stroke-width="2.5"></circle>';
-            svg += '  <text x="' + cx.toFixed(1) + '" y="' + (cy - 10).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">+' + dinhDangTienNganGon(dtNgay) + '</text>';
-        } else if (laCotCuoi && dtTichLuy > 0) {
-            svg += '  <circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4" fill="#329DD2"></circle>';
-            svg += '  <text x="' + (cx - 4).toFixed(1) + '" y="' + (cy - 10).toFixed(1) + '" text-anchor="end" font-size="10" font-weight="700" fill="#1D6E99">' + dinhDangTienNganGon(dtTichLuy) + '</text>';
+            var bx = L + gw * k + (gw - barW) / 2;
+            var bh = Math.max(4, (plotH * dtNgay) / dinhTruc);
+            var by = yDayNum - bh;
+            var fillCot = (k === viTriCaoNhat || laCotCuoi) ? 'url(#eduBarGradActive)' : 'url(#eduBarGrad)';
+            svg += '  <rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="4" fill="' + fillCot + '"></rect>';
+            if (k === viTriCaoNhat) {
+                var neoChu = cx < L + 35 ? 'start' : (cx > W - R - 35 ? 'end' : 'middle');
+                svg += '  <text x="' + cx.toFixed(1) + '" y="' + Math.max(14, by - 7).toFixed(1) + '" text-anchor="' + neoChu + '" font-size="10.5" font-weight="700" fill="#0F172A">' + dinhDangTienNganGon(dtNgay) + '</text>';
+            }
         }
         if (buocNhan === 1 || (k % buocNhan === 0 && k < nhan.length - 2) || laCotCuoi) {
             svg += '  <text x="' + cx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10">' + maHoaHTML(nhan[k]) + '</text>';
@@ -376,26 +420,23 @@ function veBieuDoDoanhThuSVG(nhan, giaTriHienTai) {
         svg += '</g>';
     }
 
-    svg += '<line id="duong-dong-doanh-thu" x1="0" x2="0" y1="' + T + '" y2="' + (T + plotH) + '" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3" visibility="hidden" pointer-events="none"></line>';
-    svg += '<circle id="diem-chon-doanh-thu" cx="0" cy="0" r="6" fill="#329DD2" stroke="#FFFFFF" stroke-width="2.5" visibility="hidden" pointer-events="none"></circle>';
+    svg += '<line id="duong-dong-doanh-thu" x1="0" x2="0" y1="' + T + '" y2="' + yDayNum + '" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3" visibility="hidden" pointer-events="none"></line>';
+    svg += '<line id="duong-ngang-doanh-thu" x1="' + L + '" x2="' + (W - R) + '" y1="0" y2="0" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3" visibility="hidden" pointer-events="none"></line>';
+    svg += '<circle id="diem-chon-doanh-thu" cx="0" cy="0" r="5.5" fill="#1D6E99" stroke="#FFFFFF" stroke-width="2.5" visibility="hidden" pointer-events="none"></circle>';
     svg += '<g id="tooltip-doanh-thu" visibility="hidden" pointer-events="none">';
-    svg += '  <rect x="0" y="0" width="210" height="64" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>';
-    svg += '  <text id="tt-dt-ngay" x="12" y="20" font-size="11" font-weight="700"></text>';
-    svg += '  <text id="tt-dt-phatsinh" x="12" y="38" font-size="11" font-weight="700"></text>';
-    svg += '  <text id="tt-dt-tichluy" x="12" y="54" font-size="10"></text>';
+    svg += '  <rect x="0" y="0" width="224" height="66" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>';
+    svg += '  <text id="tt-dt-ngay" x="12" y="20" font-size="11" font-weight="700" fill="#0F172A"></text>';
+    svg += '  <text id="tt-dt-phatsinh" x="12" y="38" font-size="11" font-weight="700" fill="#1D6E99"></text>';
+    svg += '  <text id="tt-dt-tichluy" x="12" y="55" font-size="10" fill="#64748B"></text>';
     svg += '</g>';
     svg += '</svg>';
     return svg;
 }
 
-function ganTuongTacBieuDoDoanhThu(khung, nhanDayDu, giaTri, soDonTheoCot) {
-    var tichLuy = [];
-    var tong = 0;
-    for (var i = 0; i < giaTri.length; i++) {
-        tong += Number(giaTri[i] || 0);
-        tichLuy.push(tong);
-    }
+function ganTuongTacBieuDoDoanhThu(khung, nhanDayDu, giaTri, soDonTheoCot, giaTriKyTruoc) {
+    var mangKyTruoc = Array.isArray(giaTriKyTruoc) ? giaTriKyTruoc : [];
     var duongDong = document.getElementById('duong-dong-doanh-thu');
+    var duongNgang = document.getElementById('duong-ngang-doanh-thu');
     var diemChon = document.getElementById('diem-chon-doanh-thu');
     var tooltip = document.getElementById('tooltip-doanh-thu');
     var ttNgay = document.getElementById('tt-dt-ngay');
@@ -412,17 +453,22 @@ function ganTuongTacBieuDoDoanhThu(khung, nhanDayDu, giaTri, soDonTheoCot) {
             duongDong.setAttribute('x1', cx);
             duongDong.setAttribute('x2', cx);
             duongDong.setAttribute('visibility', 'visible');
+            if (duongNgang) {
+                duongNgang.setAttribute('y1', cy);
+                duongNgang.setAttribute('y2', cy);
+                duongNgang.setAttribute('visibility', 'visible');
+            }
             diemChon.setAttribute('cx', cx);
             diemChon.setAttribute('cy', cy);
             diemChon.setAttribute('visibility', 'visible');
 
             if (ttNgay) ttNgay.textContent = (nhanDayDu[idx] || '') + ' (' + (soDonTheoCot[idx] || 0) + ' đơn)';
-            if (ttPhatSinh) ttPhatSinh.textContent = 'Doanh thu: ' + dinhDangTienVND(giaTri[idx] || 0);
-            if (ttTichLuy) ttTichLuy.textContent = 'Tích lũy: ' + dinhDangTienVND(tichLuy[idx] || 0);
+            if (ttPhatSinh) ttPhatSinh.textContent = 'Kỳ này: ' + dinhDangTienVND(giaTri[idx] || 0);
+            if (ttTichLuy) ttTichLuy.textContent = 'Kỳ trước: ' + dinhDangTienVND(mangKyTruoc[idx] || 0);
 
             var tx = cx + 12;
-            if (tx + 200 > 950) tx = cx - 208;
-            var ty = Math.max(8, Math.min(185, cy - 32));
+            if (tx + 226 > 950) tx = cx - 236;
+            var ty = Math.max(8, Math.min(182, cy - 33));
             tooltip.setAttribute('transform', 'translate(' + tx.toFixed(1) + ',' + ty.toFixed(1) + ')');
             tooltip.setAttribute('visibility', 'visible');
         });
@@ -432,6 +478,7 @@ function ganTuongTacBieuDoDoanhThu(khung, nhanDayDu, giaTri, soDonTheoCot) {
     if (svgEl) {
         svgEl.addEventListener('mouseleave', function() {
             duongDong.setAttribute('visibility', 'hidden');
+            if (duongNgang) duongNgang.setAttribute('visibility', 'hidden');
             diemChon.setAttribute('visibility', 'hidden');
             tooltip.setAttribute('visibility', 'hidden');
         });
@@ -552,11 +599,14 @@ function hienThiDoanhThuTheoKy(danhSachDonHang, ky) {
     var nhanKhoang = document.getElementById('dt-nhan-khoang-ky');
     if (nhanKhoang) {
         var tenKhoang = ky === 'week' ? '8 tuần gần nhất' : (ky === 'quarter' ? '4 quý trong năm' : (ky === 'year' ? '4 năm gần nhất' : '30 ngày gần nhất'));
-        nhanKhoang.innerHTML = '<i class="bi bi-graph-up-arrow text-primary me-1"></i>' + tenKhoang + ' (Doanh thu tích lũy)';
+        nhanKhoang.innerHTML = '<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 w-100">' +
+            '<span><i class="bi bi-square-fill text-primary me-1"></i>' + tenKhoang + '</span>' +
+            '<span class="badge bg-light text-secondary border rounded-pill px-3 py-1 fw-normal">--- Kỳ trước</span>' +
+            '</div>';
     }
 
-    khung.innerHTML = veBieuDoDoanhThuSVG(nhan, giaTri);
-    ganTuongTacBieuDoDoanhThu(khung, nhanDayDu, giaTri, soDonTheoCot);
+    khung.innerHTML = veBieuDoDoanhThuSVG(nhan, giaTri, giaTriKyTruoc);
+    ganTuongTacBieuDoDoanhThu(khung, nhanDayDu, giaTri, soDonTheoCot, giaTriKyTruoc);
 
     var khungBang = document.getElementById('khung-bang-doanh-thu');
     if (khungBang) {
