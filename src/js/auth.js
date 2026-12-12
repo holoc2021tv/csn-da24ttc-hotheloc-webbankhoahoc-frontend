@@ -1203,45 +1203,77 @@ function hienThiDanhSachGoogle() {
 
 function thucHienDangNhapGoogle(hoTen, email, anhDaiDien) {
     var emailChuan = String(email || '').trim().toLowerCase();
+    if (!emailChuan || emailChuan.indexOf('@') < 1) {
+        hienThiThongBao('Địa chỉ email Google không hợp lệ!', 'danger');
+        return;
+    }
     damBaoTaiKhoanQuanTri();
+    if (typeof EMAIL_QUAN_TRI_MAC_DINH === 'string' && emailChuan === EMAIL_QUAN_TRI_MAC_DINH.toLowerCase()) {
+        hienThiThongBao('Tài khoản Quản trị viên không được phép đăng nhập qua Google tại cổng học viên!', 'danger');
+        return;
+    }
+
     var ketQuaDoc = docDuLieuJSONCoTrangThai('EDU_USERS', true);
     var danhSach = ketQuaDoc.duLieu.slice();
     var taiKhoan = null;
+    var viTriTaiKhoan = -1;
 
     for (var i = 0; i < danhSach.length; i++) {
         if (danhSach[i] && typeof danhSach[i].email === 'string' && danhSach[i].email.toLowerCase() === emailChuan) {
             taiKhoan = danhSach[i];
+            viTriTaiKhoan = i;
             break;
         }
     }
 
     if (taiKhoan && taiKhoan.role === 'admin') {
-        hienThiThongBao('Tài khoản này không hợp lệ để đăng nhập tại đây!', 'danger');
+        hienThiThongBao('Tài khoản Quản trị viên không được phép đăng nhập qua Google tại cổng học viên!', 'danger');
         return;
     }
     if (taiKhoan && taiKhoan.status === 'locked') {
-        hienThiThongBao('Tài khoản này đang bị tạm khóa. Không thể đăng nhập.', 'danger');
+        hienThiThongBao('Tài khoản này đang bị tạm khóa bởi Quản trị viên. Không thể đăng nhập.', 'danger');
         return;
     }
 
     var laTaiKhoanMoi = false;
+    var tenTuGoogle = String(hoTen || '').trim();
     if (!taiKhoan) {
         laTaiKhoanMoi = true;
         taiKhoan = {
             id: taoMaDuyNhat('USR_', danhSach, 'id'),
-            fullName: hoTen || emailChuan.split('@')[0],
+            fullName: tenTuGoogle || emailChuan.split('@')[0],
             email: emailChuan,
-            phone: '0372765126',
-            address: 'Trà Vinh, Việt Nam',
+            phone: '',
+            address: '',
             avatar: anhDaiDien || '',
             authProvider: 'google',
-            password: taoMaCaptcha(10),
+            googleLinked: true,
+            hasPassword: false,
+            password: '',
             role: 'user',
             status: 'active',
             createdAt: new Date().toLocaleDateString('vi-VN')
         };
         danhSach.push(taiKhoan);
         luuDuLieuJSON('EDU_USERS', danhSach);
+    } else {
+        var canCapNhatTaiKhoan = false;
+        if (!taiKhoan.googleLinked) {
+            taiKhoan.googleLinked = true;
+            canCapNhatTaiKhoan = true;
+        }
+        if (anhDaiDien && !taiKhoan.avatar) {
+            taiKhoan.avatar = anhDaiDien;
+            canCapNhatTaiKhoan = true;
+        }
+        if (typeof taiKhoan.hasPassword === 'undefined') {
+            taiKhoan.hasPassword = Boolean(taiKhoan.password);
+            canCapNhatTaiKhoan = true;
+        }
+        if (canCapNhatTaiKhoan && viTriTaiKhoan >= 0) {
+            danhSach[viTriTaiKhoan] = taiKhoan;
+            luuDuLieuJSON('EDU_USERS', danhSach);
+        }
     }
 
     luuTaiKhoanGoogle({ fullName: taiKhoan.fullName, email: taiKhoan.email });
@@ -1249,8 +1281,8 @@ function thucHienDangNhapGoogle(hoTen, email, anhDaiDien) {
         id: taiKhoan.id,
         fullName: taiKhoan.fullName,
         email: taiKhoan.email,
-        phone: taiKhoan.phone || '0372765126',
-        address: taiKhoan.address || 'Trà Vinh, Việt Nam',
+        phone: taiKhoan.phone || '',
+        address: taiKhoan.address || '',
         avatar: taiKhoan.avatar || anhDaiDien || '',
         role: 'user',
         createdAt: taiKhoan.createdAt || '',

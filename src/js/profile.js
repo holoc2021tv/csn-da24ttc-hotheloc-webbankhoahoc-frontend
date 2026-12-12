@@ -14,6 +14,10 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     taiHoSoNguoiDung();
     hienThiKhoaHocYeuThichHoSo();
+    ganSuKienCapNhatHoSo();
+    if (typeof ganSuKienAnHienMatKhau === 'function') {
+        ganSuKienAnHienMatKhau();
+    }
 });
 
 function taiHoSoNguoiDung() {
@@ -60,6 +64,23 @@ function taiHoSoNguoiDung() {
     document.getElementById('hien-thi-sdt-ho-so').textContent = thongTinKhop.phone || 'Chưa cập nhật';
     document.getElementById('hien-thi-dia-chi-ho-so').textContent = thongTinKhop.address || 'Chưa cập nhật';
     document.getElementById('hien-thi-ngay-tao-ho-so').textContent = thongTinKhop.createdAt || '01/01/2026';
+
+    var hopCanhBao = document.getElementById('canh-bao-bo-sung-ho-so');
+    if (hopCanhBao) {
+        var chuaCoMatKhau = thongTinKhop.authProvider === 'google' && (thongTinKhop.hasPassword === false || !thongTinKhop.password);
+        var thieuThongTin = !thongTinKhop.phone || !thongTinKhop.address;
+        if (chuaCoMatKhau || thieuThongTin) {
+            hopCanhBao.className = 'alert alert-warning border small mb-4';
+            hopCanhBao.innerHTML = '<i class="bi bi-exclamation-circle-fill me-1"></i>Hồ sơ của bạn còn thiếu ' +
+                (thieuThongTin ? '<strong>số điện thoại/địa chỉ</strong>' : '') +
+                (thieuThongTin && chuaCoMatKhau ? ' và ' : '') +
+                (chuaCoMatKhau ? '<strong>mật khẩu đăng nhập riêng</strong>' : '') +
+                '. Bấm <strong>Cập nhật hồ sơ &amp; Mật khẩu</strong> ở góc trên để bổ sung bất cứ lúc nào.';
+        } else {
+            hopCanhBao.className = 'alert alert-light border small text-secondary mb-4';
+            hopCanhBao.innerHTML = '<i class="bi bi-info-circle-fill text-primary me-1"></i>Bạn có thể cập nhật họ tên, số điện thoại, địa chỉ và mật khẩu đăng nhập bất cứ lúc nào để đồng bộ khi thanh toán và cấp chứng nhận.';
+        }
+    }
 
     var tatCaDonHang = layTatCaDonHang();
     var soDonCuaToi = 0;
@@ -122,8 +143,122 @@ function hienThiKhoaHocYeuThichHoSo() {
     khungChua.innerHTML = maHTML;
 }
 
+function ganSuKienCapNhatHoSo() {
+    var nutMo = document.getElementById('nut-mo-cap-nhat-ho-so');
+    var hopThoai = document.getElementById('hop-thoai-cap-nhat-ho-so');
+    var bieuMau = document.getElementById('bieu-mau-cap-nhat-ho-so');
+    if (!nutMo || !hopThoai || !bieuMau) {
+        return;
+    }
+
+    function timTaiKhoanHienTaiTrongKho() {
+        var phien = layNguoiDungHienTai();
+        if (!phien || !phien.email) return null;
+        var kq = docDuLieuJSONCoTrangThai('EDU_USERS', true);
+        var ds = kq.duLieu.slice();
+        for (var i = 0; i < ds.length; i++) {
+            if (ds[i] && typeof ds[i].email === 'string' && ds[i].email.toLowerCase() === phien.email.toLowerCase()) {
+                return { ds: ds, index: i, user: ds[i], phien: phien };
+            }
+        }
+        return null;
+    }
+
+    nutMo.addEventListener('click', function() {
+        var duLieu = timTaiKhoanHienTaiTrongKho();
+        if (!duLieu) return;
+        var u = duLieu.user;
+        var daCoMatKhau = !(u.hasPassword === false || !u.password);
+
+        document.getElementById('ho-so-sua-ho-ten').value = u.fullName || '';
+        document.getElementById('ho-so-sua-sdt').value = u.phone || '';
+        document.getElementById('ho-so-sua-dia-chi').value = u.address || '';
+        document.getElementById('ho-so-mat-khau-cu').value = '';
+        document.getElementById('ho-so-mat-khau-moi').value = '';
+        document.getElementById('ho-so-xac-nhan-mk').value = '';
+
+        var nhomMkCu = document.getElementById('nhom-mat-khau-hien-tai-ho-so');
+        var tieuDeMk = document.getElementById('tieu-de-muc-mat-khau-ho-so');
+        if (nhomMkCu) {
+            nhomMkCu.classList.toggle('d-none', !daCoMatKhau);
+        }
+        if (tieuDeMk) {
+            tieuDeMk.innerHTML = daCoMatKhau
+                ? '<i class="bi bi-shield-lock me-1"></i>Đổi mật khẩu đăng nhập (không bắt buộc)'
+                : '<i class="bi bi-shield-lock me-1"></i>Tạo mật khẩu đăng nhập riêng cho tài khoản Google (không bắt buộc)';
+        }
+
+        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+            bootstrap.Modal.getOrCreateInstance(hopThoai).show();
+        }
+    });
+
+    bieuMau.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var duLieu = timTaiKhoanHienTaiTrongKho();
+        if (!duLieu) return;
+
+        var hoTen = document.getElementById('ho-so-sua-ho-ten').value.trim();
+        var sdt = document.getElementById('ho-so-sua-sdt').value.trim().replace(/\D/g, '');
+        var diaChi = document.getElementById('ho-so-sua-dia-chi').value.trim();
+        var mkCu = document.getElementById('ho-so-mat-khau-cu').value;
+        var mkMoi = document.getElementById('ho-so-mat-khau-moi').value;
+        var xacNhanMk = document.getElementById('ho-so-xac-nhan-mk').value;
+        var daCoMatKhau = !(duLieu.user.hasPassword === false || !duLieu.user.password);
+
+        if (!hoTen) {
+            hienThiThongBao('Vui lòng nhập họ và tên hiển thị!', 'warning');
+            return;
+        }
+        if (sdt !== '' && sdt.length !== 10) {
+            hienThiThongBao('Số điện thoại phải gồm đúng 10 chữ số (hoặc để trống).', 'warning');
+            return;
+        }
+        if (mkMoi !== '' || xacNhanMk !== '') {
+            if (daCoMatKhau && mkCu !== duLieu.user.password) {
+                hienThiThongBao('Mật khẩu hiện tại không chính xác!', 'danger');
+                return;
+            }
+            if (mkMoi.length < 6) {
+                hienThiThongBao('Mật khẩu mới phải có tối thiểu 6 ký tự!', 'warning');
+                return;
+            }
+            if (mkMoi !== xacNhanMk) {
+                hienThiThongBao('Mật khẩu xác nhận không khớp!', 'danger');
+                return;
+            }
+            duLieu.user.password = mkMoi;
+            duLieu.user.hasPassword = true;
+        }
+
+        duLieu.user.fullName = hoTen;
+        duLieu.user.phone = sdt;
+        duLieu.user.address = diaChi;
+        duLieu.ds[duLieu.index] = duLieu.user;
+
+        if (!luuDuLieuJSON('EDU_USERS', duLieu.ds)) {
+            hienThiThongBao('Không thể lưu thay đổi vào LocalStorage!', 'danger');
+            return;
+        }
+
+        duLieu.phien.fullName = hoTen;
+        duLieu.phien.phone = sdt;
+        duLieu.phien.address = diaChi;
+        themHoacCapNhatPhienNguoiDung(duLieu.phien);
+
+        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+            bootstrap.Modal.getOrCreateInstance(hopThoai).hide();
+        }
+        taiHoSoNguoiDung();
+        if (typeof capNhatGiaoDienNguoiDung === 'function') {
+            capNhatGiaoDienNguoiDung();
+        }
+        hienThiThongBao(mkMoi !== '' ? 'Đã cập nhật hồ sơ và thiết lập mật khẩu thành công!' : 'Đã cập nhật hồ sơ cá nhân thành công!', 'success');
+    });
+}
+
 function capNhatGiaoDienKhiDongBoTab(khoaThayDoi) {
-    if (khoaThayDoi === 'EDU_FAVORITES' || khoaThayDoi === 'EDU_PURCHASES' || khoaThayDoi === 'EDU_COURSES') {
+    if (khoaThayDoi === 'EDU_FAVORITES' || khoaThayDoi === 'EDU_PURCHASES' || khoaThayDoi === 'EDU_COURSES' || khoaThayDoi === 'EDU_USERS') {
         taiHoSoNguoiDung();
         hienThiKhoaHocYeuThichHoSo();
     }

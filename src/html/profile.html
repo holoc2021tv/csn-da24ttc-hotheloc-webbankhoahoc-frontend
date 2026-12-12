@@ -83,14 +83,14 @@
         <div class="card border-0 shadow-sm rounded-4 mb-4">
           <div class="card-header bg-white border-bottom py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
             <h5 class="fw-bold mb-0"><i class="bi bi-person-vcard text-primary me-2"></i>Thông Tin Cá Nhân</h5>
-            <small class="badge bg-secondary-subtle text-secondary px-3 py-2 fw-semibold">
-              <i class="bi bi-lock-fill me-1"></i>Chỉ hiển thị – Không cho phép chỉnh sửa
-            </small>
+            <button type="button" id="nut-mo-cap-nhat-ho-so" class="btn btn-sm btn-primary fw-semibold">
+              <i class="bi bi-pencil-square me-1"></i>Cập nhật hồ sơ &amp; Mật khẩu
+            </button>
           </div>
           <div class="card-body p-4" id="khung-thong-tin-ca-nhan-chi-doc">
-            <div class="alert alert-light border small text-secondary mb-4">
+            <div id="canh-bao-bo-sung-ho-so" class="alert alert-light border small text-secondary mb-4">
               <i class="bi bi-info-circle-fill text-primary me-1"></i>
-              Thông tin tài khoản được đồng bộ từ lúc đăng ký và hiển thị ở chế độ chỉ đọc để đảm bảo tính nhất quán khi thanh toán.
+              Bạn có thể cập nhật họ tên, số điện thoại, địa chỉ và thiết lập mật khẩu đăng nhập riêng bất cứ lúc nào để đồng bộ khi thanh toán và cấp chứng nhận.
             </div>
             <div class="row g-3">
               <div class="col-md-6">
@@ -138,6 +138,63 @@
       </div>
     </div>
   </main>
+
+  <div class="modal fade" id="hop-thoai-cap-nhat-ho-so" tabindex="-1" aria-labelledby="tieu-de-cap-nhat-ho-so" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header border-bottom bg-light px-4 py-3">
+          <h5 class="modal-title fw-bold text-dark" id="tieu-de-cap-nhat-ho-so">
+            <i class="bi bi-person-gear text-primary me-2"></i>Cập nhật hồ sơ &amp; Mật khẩu
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <form id="bieu-mau-cap-nhat-ho-so" class="modal-body p-4">
+          <div class="mb-3">
+            <label for="ho-so-sua-ho-ten" class="form-label fw-semibold small">Họ và tên (dùng in trên Chứng nhận) *</label>
+            <input type="text" id="ho-so-sua-ho-ten" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label for="ho-so-sua-sdt" class="form-label fw-semibold small">Số điện thoại (10 chữ số)</label>
+            <input type="tel" id="ho-so-sua-sdt" class="form-control" maxlength="10" placeholder="VD: 0912345678">
+          </div>
+          <div class="mb-3">
+            <label for="ho-so-sua-dia-chi" class="form-label fw-semibold small">Địa chỉ mặc định</label>
+            <input type="text" id="ho-so-sua-dia-chi" class="form-control" placeholder="VD: TP. Trà Vinh, Tỉnh Trà Vinh">
+          </div>
+          <div class="border-top pt-3 mb-3">
+            <div id="tieu-de-muc-mat-khau-ho-so" class="small fw-semibold text-primary mb-2">
+              <i class="bi bi-shield-lock me-1"></i>Thiết lập mật khẩu đăng nhập riêng (không bắt buộc)
+            </div>
+            <div id="nhom-mat-khau-hien-tai-ho-so" class="mb-2 d-none">
+              <label for="ho-so-mat-khau-cu" class="form-label fw-semibold small">Mật khẩu hiện tại</label>
+              <div class="input-group">
+                <input type="password" id="ho-so-mat-khau-cu" class="form-control" placeholder="Nhập mật khẩu hiện tại để đổi mật khẩu">
+                <button type="button" class="btn btn-outline-secondary nut-hien-mat-khau" data-o-nhap-muc-tieu="ho-so-mat-khau-cu" aria-label="Hiện mật khẩu" aria-pressed="false"><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+            <div class="mb-2">
+              <label for="ho-so-mat-khau-moi" class="form-label fw-semibold small">Mật khẩu mới (tối thiểu 6 ký tự)</label>
+              <div class="input-group">
+                <input type="password" id="ho-so-mat-khau-moi" class="form-control" placeholder="Để trống nếu không thay đổi mật khẩu">
+                <button type="button" class="btn btn-outline-secondary nut-hien-mat-khau" data-o-nhap-muc-tieu="ho-so-mat-khau-moi" aria-label="Hiện mật khẩu" aria-pressed="false"><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+            <div>
+              <label for="ho-so-xac-nhan-mk" class="form-label fw-semibold small">Xác nhận mật khẩu mới</label>
+              <div class="input-group">
+                <input type="password" id="ho-so-xac-nhan-mk" class="form-control" placeholder="Nhập lại mật khẩu mới">
+                <button type="button" class="btn btn-outline-secondary nut-hien-mat-khau" data-o-nhap-muc-tieu="ho-so-xac-nhan-mk" aria-label="Hiện mật khẩu" aria-pressed="false"><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+            <button type="submit" class="btn btn-primary fw-semibold px-4">Lưu thay đổi</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
 <footer class="chan-trang bg-dark text-light pt-5 pb-4 mt-auto border-top">
         <div class="container">

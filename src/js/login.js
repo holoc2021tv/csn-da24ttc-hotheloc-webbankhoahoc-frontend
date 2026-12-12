@@ -85,12 +85,22 @@ function ganSuKienBieuMauDangNhap() {
         }
 
         var danhSachNguoiDung = ketQuaDoc.duLieu;
+        var nguoiDungTheoEmail = null;
         var nguoiDungKhop = null;
         for (var i = 0; i < danhSachNguoiDung.length; i++) {
-            if (danhSachNguoiDung[i] && typeof danhSachNguoiDung[i].email === 'string' && danhSachNguoiDung[i].email.toLowerCase() === email.toLowerCase() && danhSachNguoiDung[i].password === matKhau) {
-                nguoiDungKhop = danhSachNguoiDung[i];
+            if (danhSachNguoiDung[i] && typeof danhSachNguoiDung[i].email === 'string' && danhSachNguoiDung[i].email.toLowerCase() === email.toLowerCase()) {
+                nguoiDungTheoEmail = danhSachNguoiDung[i];
+                if (danhSachNguoiDung[i].password && danhSachNguoiDung[i].password === matKhau) {
+                    nguoiDungKhop = danhSachNguoiDung[i];
+                }
                 break;
             }
+        }
+
+        if (nguoiDungTheoEmail && !nguoiDungKhop && nguoiDungTheoEmail.role !== 'admin' && nguoiDungTheoEmail.authProvider === 'google' && (nguoiDungTheoEmail.hasPassword === false || !nguoiDungTheoEmail.password)) {
+            hienThiThongBao('Tài khoản này được tạo qua Google và chưa có mật khẩu riêng. Vui lòng chọn "Tiếp tục với Google" hoặc dùng "Quên mật khẩu" để thiết lập mật khẩu.', 'warning');
+            taoMaXacThucDangNhap();
+            return;
         }
 
         if (nguoiDungKhop) {
@@ -110,8 +120,9 @@ function ganSuKienBieuMauDangNhap() {
                 id: nguoiDungKhop.id,
                 fullName: nguoiDungKhop.fullName,
                 email: nguoiDungKhop.email,
-                phone: nguoiDungKhop.phone || '0372765126',
-                address: nguoiDungKhop.address || 'Trà Vinh, Việt Nam',
+                phone: nguoiDungKhop.phone || '',
+                address: nguoiDungKhop.address || '',
+                avatar: nguoiDungKhop.avatar || '',
                 role: 'user',
                 createdAt: nguoiDungKhop.createdAt || '',
                 rememberSession: ghiNhoPhien
@@ -144,9 +155,9 @@ function ganSuKienBieuMauDangNhap() {
 
 // Cấu hình EmailJS miễn phí để gửi mã OTP thật qua Email (điền 3 mã từ trang quản trị EmailJS của bạn)
 var CAU_HINH_EMAILJS_OTP = {
-    serviceId: '',
-    templateId: '',
-    publicKey: ''
+    serviceId: 'service_8enivcp',
+    templateId: 'template_ki8p6tl',
+    publicKey: 'uZ-XX8FImo2f0sVzD'
 };
 
 var phienOtpQuenMatKhau = {
@@ -171,6 +182,8 @@ function guiEmailOtpQuaEmailJS(emailNhan, tenNhan, maOtp) {
     if (!CAU_HINH_EMAILJS_OTP.serviceId || !CAU_HINH_EMAILJS_OTP.templateId || !CAU_HINH_EMAILJS_OTP.publicKey) {
         return Promise.reject(new Error('Chưa cấu hình khóa EmailJS (serviceId, templateId, publicKey) trong tệp src/js/login.js.'));
     }
+    var hanSuDung = new Date(Date.now() + 2 * 60 * 1000);
+    var gioHetHan = ('0' + hanSuDung.getHours()).slice(-2) + ':' + ('0' + hanSuDung.getMinutes()).slice(-2);
     return fetch('https://api.emailjs.com/api/v1.0/email/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -182,6 +195,8 @@ function guiEmailOtpQuaEmailJS(emailNhan, tenNhan, maOtp) {
                 to_email: emailNhan,
                 to_name: tenNhan || 'Học viên',
                 otp_code: maOtp,
+                passcode: maOtp,
+                time: gioHetHan,
                 expire_minutes: '2',
                 app_name: 'EduCourses'
             }
@@ -521,6 +536,7 @@ function ganSuKienQuenMatKhau() {
             for (var i = 0; i < danhSach.length; i++) {
                 if (danhSach[i] && typeof danhSach[i].email === 'string' && danhSach[i].email.toLowerCase() === phienOtpQuenMatKhau.email && danhSach[i].role !== 'admin') {
                     danhSach[i].password = matKhauMoi;
+                    danhSach[i].hasPassword = true;
                     daTimThay = true;
                     break;
                 }

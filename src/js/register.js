@@ -114,16 +114,20 @@ function ganSuKienBieuMauDangKy() {
         }
 
         var danhSachNguoiDung = ketQuaDoc.duLieu.slice();
-        var emailDaTonTai = false;
+        var taiKhoanTrung = null;
         for (var i = 0; i < danhSachNguoiDung.length; i++) {
             if (danhSachNguoiDung[i] && typeof danhSachNguoiDung[i].email === 'string' && danhSachNguoiDung[i].email.toLowerCase() === email.toLowerCase()) {
-                emailDaTonTai = true;
+                taiKhoanTrung = danhSachNguoiDung[i];
                 break;
             }
         }
 
-        if (emailDaTonTai) {
-            hienThiThongBao('Email này đã được đăng ký! Vui lòng sử dụng email khác hoặc đăng nhập.', 'danger');
+        if (taiKhoanTrung) {
+            if (taiKhoanTrung.authProvider === 'google' && (taiKhoanTrung.hasPassword === false || !taiKhoanTrung.password)) {
+                hienThiThongBao('Email này đã được liên kết với tài khoản Google. Vui lòng chuyển sang trang Đăng nhập và chọn "Tiếp tục với Google".', 'warning');
+            } else {
+                hienThiThongBao('Email này đã được đăng ký! Vui lòng sử dụng email khác hoặc đăng nhập.', 'danger');
+            }
             document.getElementById('email-dang-ky').focus();
             return;
         }
@@ -136,6 +140,8 @@ function ganSuKienBieuMauDangKy() {
             phone: soDienThoai,
             address: diaChi,
             password: matKhau,
+            authProvider: 'local',
+            hasPassword: true,
             role: 'user',
             status: 'active',
             createdAt: thoiDiemHienTai.toLocaleDateString('vi-VN')

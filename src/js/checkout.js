@@ -1094,9 +1094,9 @@ function khoiTaoDanhSachNguoiNhanShopee(thongTinMacDinh) {
         var mucMacDinh = {
             id: 'default',
             fullName: (thongTinMacDinh && thongTinMacDinh.fullName) ? thongTinMacDinh.fullName : 'Học viên EduCourses',
-            phone: (thongTinMacDinh && thongTinMacDinh.phone) ? thongTinMacDinh.phone : '0372765126',
-            email: (thongTinMacDinh && thongTinMacDinh.email) ? thongTinMacDinh.email : 'hocvien@educourses.vn',
-            address: (thongTinMacDinh && thongTinMacDinh.address) ? thongTinMacDinh.address : 'Vĩnh Long, Việt Nam',
+            phone: (thongTinMacDinh && thongTinMacDinh.phone) ? thongTinMacDinh.phone : '',
+            email: (thongTinMacDinh && thongTinMacDinh.email) ? thongTinMacDinh.email : '',
+            address: (thongTinMacDinh && thongTinMacDinh.address) ? thongTinMacDinh.address : '',
             isDefault: true
         };
         var ketQua = [mucMacDinh];
@@ -1150,9 +1150,9 @@ function khoiTaoDanhSachNguoiNhanShopee(thongTinMacDinh) {
             maHTML += '    <div class="dong-ten-sdt">';
             maHTML += '      <strong class="ten-nguoi-nhan">' + maHoaHTML(item.fullName) + '</strong>';
             maHTML += '      <div class="dau-gach-dung">|</div>';
-            maHTML += '      <div class="sdt-nguoi-nhan">' + maHoaHTML(item.phone) + '</div>';
+            maHTML += '      <div class="sdt-nguoi-nhan">' + maHoaHTML(item.phone || 'Chưa cập nhật SĐT') + '</div>';
             maHTML += '    </div>';
-            maHTML += '    <div class="dia-chi-nguoi-nhan">' + maHoaHTML(item.address) + '</div>';
+            maHTML += '    <div class="dia-chi-nguoi-nhan">' + maHoaHTML(item.address || 'Chưa cập nhật địa chỉ — Vui lòng bấm Cập nhật để bổ sung') + '</div>';
             maHTML += '    <div class="email-nguoi-nhan">Email: ' + maHoaHTML(item.email) + '</div>';
             if (item.isDefault) {
                 maHTML += '    <div class="nhan-mac-dinh">Mặc định</div>';
@@ -1261,6 +1261,22 @@ function khoiTaoDanhSachNguoiNhanShopee(thongTinMacDinh) {
                     thongTinMacDinh.phone = sdt;
                     thongTinMacDinh.email = email;
                     thongTinMacDinh.address = diaChi;
+                    if (typeof docDuLieuJSONCoTrangThai === 'function' && typeof luuDuLieuJSON === 'function') {
+                        var kqUsers = docDuLieuJSONCoTrangThai('EDU_USERS', true);
+                        var dsUsers = kqUsers.duLieu.slice();
+                        for (var u = 0; u < dsUsers.length; u++) {
+                            if (dsUsers[u] && typeof dsUsers[u].email === 'string' && dsUsers[u].email.toLowerCase() === String(thongTinMacDinh.email || '').toLowerCase()) {
+                                dsUsers[u].fullName = hoTen;
+                                dsUsers[u].phone = sdt;
+                                dsUsers[u].address = diaChi;
+                                luuDuLieuJSON('EDU_USERS', dsUsers);
+                                break;
+                            }
+                        }
+                    }
+                    if (typeof themHoacCapNhatPhienNguoiDung === 'function') {
+                        themHoacCapNhatPhienNguoiDung(thongTinMacDinh);
+                    }
                 } else if (idSua) {
                     for (var i = 0; i < ds.length; i++) {
                         if (ds[i].id === idSua) {
@@ -1292,4 +1308,8 @@ function khoiTaoDanhSachNguoiNhanShopee(thongTinMacDinh) {
     }
 
     veDanhSach();
+    var dsKhoiTao = layDanhSach();
+    if (dsKhoiTao.length > 0 && (!dsKhoiTao[0].phone || !dsKhoiTao[0].address)) {
+        moKhungSua(dsKhoiTao[0]);
+    }
 }
