@@ -3,21 +3,7 @@
  * NHIỆM VỤ: Quản lý thanh điều hướng dùng chung, thanh thông báo chạy ngang, tìm kiếm toàn cục, đăng nhập đa phiên và hộp thoại yêu thích.
  */
 
-/* ==========================================================================
-   MUC LUC HAM - TAI KHOAN VA GIAO DIEN CHUNG (src/js/auth.js)
-   - capNhatChiSoHeader() : Cap nhat badge gio hang va yeu thich
-   - kiemTraQuyenTruyCapQuanTriNgay() : Kiem tra trang thai phien va quyen admin
-   - themThanhTimKiemVaNutYeuThichVaoMenu() : Them tien ich tim kiem vao navbar
-   - moHopThoaiYeuThichChung() : Mo hop thoai danh sach yeu thich
-   - hienThiNoiDungHopThoaiYeuThich() : Render danh sach yeu thich
-   - hienThiLichSuChatHoTro() : Render lich su chat ho tro demo
-   - hienThiThongBao(noiDungThongBao, loaiThongBao) : Hien thi thong bao trang
-   - ganSuKienAnHienMatKhau() : Xu ly nut hien/che mat khau
-   - hienThiDanhSachGoogle() : Render tai khoan Google da luu tren thiet bi
-   ========================================================================== */
-
 var EMAIL_QUAN_TRI_MAC_DINH = 'admin@gmail.com';
-// Dan Google OAuth 2.0 Web Client ID tu Google Cloud Console de mo cua so chon tai khoan Google that:
 var GOOGLE_CLIENT_ID = '889890946704-fl5tp8d3fbko61iu00ckskk66u6p0dfd.apps.googleusercontent.com';
 var MAT_KHAU_QUAN_TRI_MAC_DINH = '123123123';
 

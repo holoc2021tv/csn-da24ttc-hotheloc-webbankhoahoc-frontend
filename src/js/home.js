@@ -46,9 +46,6 @@ function hienThiDanhMucTrangChu() {
     khungChua.innerHTML = maHTML;
 }
 
-function hienThiDanhMucNoiBat() {
-    hienThiDanhMucTrangChu();
-}
 function hienThiKhuVucKhoaHoc(maKhungChua, danhSachKhoaHoc, danhSachYeuThich) {
     var khungChua = document.getElementById(maKhungChua);
     if (!khungChua) return;
