@@ -3,26 +3,6 @@
  * NHIỆM VỤ: Lớp lưu trữ dùng chung an toàn cho LocalStorage, chống XSS, đồng bộ phiên đăng nhập và dữ liệu hệ thống.
  */
 
-/* ==========================================================================
-   MUC LUC HAM - DU LIEU DUNG CHUNG (src/js/storage.js)
-   - maHoaHTML(chuoi) : Ma hoa du lieu truoc khi chen vao HTML
-   - kiemTraDuongDanAnToan(duongDan, duongDanDuPhong) : Loc URL anh va video
-   - docDuLieuJSON(khoa, giaTriMacDinh) : Doc JSON an toan tu LocalStorage
-   - luuDuLieuJSON(khoa, giaTri) : Ghi JSON an toan va phat tin hieu dong bo
-   - layDanhSachAnToan(khoa) : Doc danh sach va kiem tra kieu mang
-   - luuDanhSachAnToan(khoa, danhSach) : Ghi danh sach sau khi kiem tra kieu
-   - layGioHang() / luuGioHang(mangGioHang) : Quan ly gio theo tai khoan
-   - layDanhSachMaYeuThich() / layDanhSachKhoaHocYeuThich() : Quan ly yeu thich
-   - layTatCaDonHang() / luuTatCaDonHang(mangDonHang) : Quan ly don hang
-   - layTatCaDanhGia() / luuTatCaDanhGia(mangDanhGia) : Quan ly danh gia
-   - layTatCaLienHe() / luuTatCaLienHe(mangLienHe) : Quan ly lien he
-   - taoHTMLTheKhoaHoc(khoaHoc, duongDanGoc, danhSachYeuThich) : Dung the khoa hoc an toan
-   - kiemTraDaMuaKhoaHoc(maKhoaHoc, emailChiDinh) : Kiem tra quyen so huu
-   - layTienDoHocTap(maKhoaHoc) / capNhatTienDoHocTap(maKhoaHoc, phanTramMoi) : Quan ly tien do
-   - layGiaTriThamSoUrl(tenThamSo) : Doc tham so query tu URL an toan
-   - layDanhSachChuyenNganhTrangChu() / layDuLieuBonMucTrangChu() : Thuat toan loc 7+1 va 4 muc trang chu
-   ========================================================================== */
-
 var KHOA_LUU_GIO_HANG = 'EDU_CART_ITEMS';
 var KHOA_LUU_DON_HANG = 'EDU_PURCHASES';
 var KHOA_LUU_YEU_THICH = 'EDU_FAVORITES';
@@ -1186,7 +1166,8 @@ function themDanhGiaKhoaHoc(maKhoaHoc, soSaoNhap, noiDungBinhLuan, tenNguoiDanhG
     }
 
     var thoiDiemHienTai = new Date();
-    var chuoiNgay = typeof layChuoiNgayHomNay === 'function' ? layChuoiNgayHomNay() : '2026-11-19';
+    // Lấy ngày hiện tại động theo chuẩn YYYY-MM-DD nếu hàm layChuoiNgayHomNay chưa sẵn sàng
+    var chuoiNgay = typeof layChuoiNgayHomNay === 'function' ? layChuoiNgayHomNay() : new Date().toISOString().slice(0, 10);
 
     var danhGiaMoi = {
         id: taoMaDuyNhat('REV_', tatCaDanhGia, 'id'),
@@ -1235,7 +1216,8 @@ function luuLienHeMoi(hoTen, email, tieuDe, noiDung) {
 
     var danhSachLienHe = kiemTra.duLieu.slice();
     var thoiDiemHienTai = new Date();
-    var chuoiNgay = typeof layChuoiNgayHomNay === 'function' ? layChuoiNgayHomNay() : '2026-11-19';
+    // Lấy ngày hiện tại động theo chuẩn YYYY-MM-DD nếu hàm layChuoiNgayHomNay chưa sẵn sàng
+    var chuoiNgay = typeof layChuoiNgayHomNay === 'function' ? layChuoiNgayHomNay() : new Date().toISOString().slice(0, 10);
 
     var banGhiMoi = {
         id: taoMaDuyNhat('LH_', danhSachLienHe, 'id'),

@@ -3,29 +3,6 @@
  * NHIỆM VỤ: Tính toán tổng tiền đơn hàng, áp dụng mã giảm giá, tạo mã VietQR và ghi nhận lịch sử mua khóa học.
  */
 
-/*
-   MUC LUC HAM - THANH TOAN (src/js/checkout.js)
-   - chupSnapshotLocalStorageThanhToan() : Chup du lieu can rollback khi thanh toan that bai
-   - khoiPhucSnapshotLocalStorageThanhToan(snapshot) : Khoi phuc snapshot thanh toan
-   - taoMaQRSVG(chuoiMa) : Tao ma QR SVG tu ma thanh toan
-   - lamMoiMaThanhToanPhienHienTai() : Tao lai ma thanh toan cua phien hien tai
-   - khoiPhucHoacTaoDonVietQR() : Khoi phuc hoac tao don cho VietQR
-   - capNhatGiaoDienVietQR(donCho) : Cap nhat ma QR va thong tin don cho
-   - batDauDemNguoc15Phut(donCho) : Hien thi thoi gian con lai cua ma QR
-   - batDauVongLapKiemTraVietQR(thongTinNguoiMua) : Theo doi trang thai thanh toan mo phong
-   - taoDonHangChoVietQR(thongTinNguoiMua) : Tao don hang cho thanh toan VietQR
-   - ganSuKienCopyNhanhVietQR() : Gan su kien sao chep ma thanh toan
-   - layTaiKhoanThanhToanHopLe() : Lay tai khoan hoc vien du dieu kien thanh toan
-   - dienSanThongTinNguoiDung() : Dien thong tin nguoi mua vao bieu mau
-   - ganSuKienChonThanhToan() : Gan su kien chon phuong thuc thanh toan
-   - tinhToanGiaTriDonHang(danhSachGioHang, maVoucher) : Tinh tong tien va kiem tra gio hang
-   - hienThiTomTatDonHang() : Hien thi san pham va tong tien truoc khi thanh toan
-   - kiemTraDuLieuThanhToan(oSoDienThoai) : Kiem tra du lieu nguoi mua
-   - taoVaLuuDonHangMoPhong(thongTinNguoiMua, boQuaXacNhan) : Tao don va luu du lieu thanh toan
-   - ganSuKienBieuMauThanhToan() : Xu ly gui bieu mau thanh toan
-   - ganSuKienVoucherThanhToan() : Xu ly ap dung ma giam gia
-  */
-
 var maVoucherDangApDung = '';
 var soTienGiamDangApDung = 0;
 var dangXuLyThanhToan = false;
