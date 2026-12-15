@@ -1,4 +1,4 @@
-# Đồ án Cơ sở ngành: Thiết kế giao diện website bán khóa học EduCourses
+# Đồ án Cơ sở ngành: Thiết kế front-end cho Website bán khóa học (EduCourses)
 
 - **Sinh viên thực hiện:** Hồ Thế Lộc
 - **Mã số sinh viên:** 110124109
@@ -10,15 +10,24 @@
 
 ## 1. Giới thiệu đề tài
 
-Đề tài xây dựng giao diện front-end cho website bán khóa học trực tuyến **EduCourses**, đáp ứng đầy đủ yêu cầu của đề tài đã duyệt và lưu trữ toàn bộ dữ liệu phía trình duyệt bằng `LocalStorage`. Hệ thống hiển thị danh sách khóa học trực tuyến thuộc các lĩnh vực lập trình và kỹ năng mềm kèm hình ảnh minh họa, giảng viên, thời lượng, lộ trình học và giá bán; cho phép tìm kiếm theo tên, lọc theo danh mục và mức giá, xem chi tiết khóa học, thêm vào giỏ hàng và thực hiện thanh toán giả lập trên các trang chính gồm Trang chủ, Danh sách khóa học, Chi tiết khóa học, Giỏ hàng, Thanh toán, Đăng nhập, Đăng ký, Giới thiệu và Liên hệ.
+Trong website bán khóa học, giao diện là điểm tiếp xúc trực tiếp giữa người dùng với thông tin và chức năng của hệ thống. Khi thông tin khó tìm, bố cục thiếu hợp lý hoặc thao tác phức tạp, việc tìm kiếm và lựa chọn khóa học sẽ trở nên kém thuận tiện. Xuất phát từ thực tế đó, đề tài **"Thiết kế front-end cho Website bán khóa học"** (sản phẩm **EduCourses**) được thực hiện nhằm xây dựng một giao diện trực quan, mạch lạc và dễ sử dụng, góp phần nâng cao khả năng tiếp cận thông tin, sự thuận tiện trong thao tác và trải nghiệm học viên.
 
-Các nhóm chức năng chính đã hoàn thiện trên hệ thống:
+### Mục tiêu và nội dung thực hiện
 
-- **Kho 55 khóa học đa chuyên ngành:** Phân loại theo 6 chuyên ngành gồm Frontend, JavaScript, Database, Công cụ, Phân tích hệ thống và Kỹ năng mềm với 3 cấp độ Cơ bản, Trung cấp và Nâng cao.
+- **Mục tiêu:** Tìm hiểu HTML, CSS, JavaScript cùng các công cụ hỗ trợ (Visual Studio Code, Git, GitHub) và ứng dụng để thiết kế hoàn chỉnh giao diện front-end cho website bán khóa học trực tuyến.
+- **Nội dung thực hiện:**
+  1. Tìm hiểu tổng quan về thương mại điện tử giáo dục và các yêu cầu thiết kế giao diện cho website bán khóa học.
+  2. Tìm hiểu và ứng dụng HTML, CSS, JavaScript kết hợp quản lý mã nguồn bằng Git và GitHub.
+  3. Tìm hiểu và sử dụng cơ chế lưu trữ phía trình duyệt `localStorage` để quản lý giỏ hàng, thông tin người dùng và hỗ trợ các chức năng tương tác của website.
+  4. Thiết kế giao diện, lập trình đầy đủ các trang chính (Trang chủ, Danh sách khóa học, Chi tiết khóa học, Giỏ hàng, Thanh toán, Đăng nhập, Đăng ký, Giới thiệu, Liên hệ và các trang hỗ trợ học viên – quản trị), kiểm thử tương thích trình duyệt và triển khai trực tuyến trên GitHub Pages.
+
+### Các nhóm chức năng chính đã hoàn thiện trên EduCourses
+
+- **Kho 55 khóa học đa chuyên ngành:** Phân loại theo 6 chuyên ngành (Frontend, JavaScript, Database, Công cụ, Phân tích hệ thống, Kỹ năng mềm) với 3 cấp độ Cơ bản, Trung cấp và Nâng cao.
 - **Tìm kiếm và lọc nhanh:** Hỗ trợ tìm kiếm không dấu, tìm kiếm bằng giọng nói, khung gợi ý trực tiếp, lọc đa tiêu chí theo chuyên ngành, cấp độ, học phí và sắp xếp kết quả.
 - **Trải nghiệm học tập minh bạch:** Xem chi tiết lộ trình bài giảng, học thử video nhúng từ YouTube, lưu khóa học yêu thích và đánh giá từ 1 đến 5 sao dành riêng cho học viên đã mua.
-- **Tài khoản và bảo mật học viên:** Hỗ trợ đăng ký, đăng nhập nhiều phiên, đăng nhập Google 1 chạm, cập nhật hồ sơ và mật khẩu riêng trong trang cá nhân, đồng thời khôi phục mật khẩu qua mã OTP gửi về Gmail bằng EmailJS.
-- **Giỏ hàng, thanh toán và chứng nhận:** Quản lý giỏ hàng, thông tin người nhận, áp dụng mã giảm giá (`TVU2026`, `EDU50K`), mô phỏng thanh toán VietQR tự động, theo dõi tiến độ học, cấp chứng nhận hoàn thành khổ ngang và tra cứu lịch sử đơn hàng.
+- **Tài khoản và bảo mật học viên:** Hỗ trợ đăng ký, đăng nhập nhiều phiên, đăng nhập Google 1 chạm, cập nhật hồ sơ và mật khẩu trong trang cá nhân, đồng thời khôi phục mật khẩu qua mã OTP gửi về Gmail bằng EmailJS.
+- **Giỏ hàng, thanh toán và chứng nhận:** Quản lý giỏ hàng bằng `localStorage`, nhập thông tin người nhận, áp dụng mã giảm giá (`TVU2026`, `EDU50K`, ưu đãi hội viên VIP đạt mốc 3.000.000đ nhận voucher 30%), mô phỏng thanh toán VietQR tự động, theo dõi tiến độ học, cấp chứng nhận hoàn thành khổ ngang và tra cứu lịch sử đơn hàng.
 - **Trang Quản trị 9 phân hệ:** Tách biệt cổng đăng nhập Quản trị viên, điều hành đầy đủ Tổng quan, Khóa học, Đơn hàng, Tài khoản, Danh mục, Mã giảm giá, Đánh giá, Liên hệ và Báo cáo – Thống kê với phễu chuyển đổi, biểu đồ doanh thu cột–đường đối chiếu kỳ trước và xuất báo cáo CSV.
 
 ## 2. Liên kết
@@ -54,7 +63,8 @@ csn-da24ttc-hotheloc-webbankhoahoc-frontend/
 │   └── .gitkeep
 ├── progress-report/
 │   ├── .gitkeep
-│   └── BAO CAO TIEN DO 2026.doc               # Báo cáo tiến độ đồ án
+│   ├── BAO CAO TIEN DO 2026.doc               # Báo cáo tiến độ đồ án (bản .doc)
+│   └── BAO_CAO_TIEN_DO_2026_110124109_HoTheLoc.docx # Báo cáo tiến độ đồ án chính thức
 ├── setup/
 │   └── .gitkeep
 ├── soft/
@@ -101,15 +111,21 @@ csn-da24ttc-hotheloc-webbankhoahoc-frontend/
 │       └── storage.js                         # Lớp lưu trữ an toàn LocalStorage & chống XSS
 └── thesis/
     ├── abs/
-    │   └── .gitkeep
+    │   ├── .gitkeep
+    │   ├── csn-slide.pptx                     # Slide thuyết trình báo cáo đồ án
+    │   └── poster-educourses.png              # Poster EduCourses bản ảnh (2400×3600 px, tỷ lệ 60×90 cm)
     ├── doc/
     │   ├── .gitkeep
-    │   └── decuongchitiet.docx                # Đề cương chi tiết đồ án
+    │   ├── baocao_CSN.docx                    # Quyển báo cáo Đồ án Cơ sở ngành (Word)
+    │   ├── baocaotiendo.docx                  # Báo cáo tiến độ (bản lưu Word)
+    │   └── decuongchitiet.docx                # Đề cương chi tiết đồ án (Word)
     ├── html/
     │   └── .gitkeep
     ├── pdf/
     │   ├── .gitkeep
-    │   └── HoTheLoc.pdf                       # Bản PDF đề cương đã duyệt
+    │   ├── baocao_CSN.pdf                     # Quyển báo cáo Đồ án Cơ sở ngành (PDF)
+    │   ├── decuongchitiet_hotheloc.pdf        # Đề cương chi tiết đồ án (PDF)
+    │   └── poster-educourses.pdf              # Poster EduCourses chuẩn in 60×90 cm hướng đứng (PDF)
     └── refs/
         ├── .gitkeep
         ├── Bootstrap 5 Tutorial.pdf
