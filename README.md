@@ -27,7 +27,7 @@ Trong website bán khóa học, giao diện là điểm tiếp xúc trực tiế
 - **Tìm kiếm và lọc nhanh:** Hỗ trợ tìm kiếm không dấu, tìm kiếm bằng giọng nói, khung gợi ý trực tiếp, lọc đa tiêu chí theo chuyên ngành, cấp độ, học phí và sắp xếp kết quả.
 - **Trải nghiệm học tập minh bạch:** Xem chi tiết lộ trình bài giảng, học thử video nhúng từ YouTube, lưu khóa học yêu thích và đánh giá từ 1 đến 5 sao dành riêng cho học viên đã mua.
 - **Tài khoản và bảo mật học viên:** Hỗ trợ đăng ký, đăng nhập nhiều phiên, đăng nhập Google 1 chạm, cập nhật hồ sơ và mật khẩu trong trang cá nhân, đồng thời khôi phục mật khẩu qua mã OTP gửi về Gmail bằng EmailJS.
-- **Giỏ hàng, thanh toán và chứng nhận:** Quản lý giỏ hàng bằng `localStorage`, nhập thông tin người nhận, áp dụng mã giảm giá (`TVU2026`, `EDU50K`, ưu đãi hội viên VIP đạt mốc 3.000.000đ nhận voucher 30%), mô phỏng thanh toán VietQR tự động, theo dõi tiến độ học, cấp chứng nhận hoàn thành khổ ngang và tra cứu lịch sử đơn hàng.
+- **Giỏ hàng, thanh toán và chứng nhận:** Quản lý giỏ hàng bằng `localStorage`, nhập thông tin người nhận, áp dụng mã giảm giá (`TVU2026` giảm 10%, `EDU50K` giảm 50.000đ), mô phỏng thanh toán VietQR (chờ quản trị viên xác nhận), ví điện tử và chuyển khoản ngân hàng, theo dõi tiến độ học, cấp chứng nhận hoàn thành khổ ngang và tra cứu lịch sử đơn hàng.
 - **Trang Quản trị 9 phân hệ:** Tách biệt cổng đăng nhập Quản trị viên, điều hành đầy đủ Tổng quan, Khóa học, Đơn hàng, Tài khoản, Danh mục, Mã giảm giá, Đánh giá, Liên hệ và Báo cáo – Thống kê với phễu chuyển đổi, biểu đồ doanh thu cột–đường đối chiếu kỳ trước và xuất báo cáo CSV.
 
 ## 2. Liên kết
@@ -63,8 +63,7 @@ csn-da24ttc-hotheloc-webbankhoahoc-frontend/
 │   └── .gitkeep
 ├── progress-report/
 │   ├── .gitkeep
-│   ├── BAO CAO TIEN DO 2026.doc               # Báo cáo tiến độ đồ án (bản .doc)
-│   └── BAO_CAO_TIEN_DO_2026_110124109_HoTheLoc.docx # Báo cáo tiến độ đồ án chính thức
+│   └── BAO CAO TIEN DO 2026.doc               # Báo cáo tiến độ đồ án (bản .doc)
 ├── setup/
 │   └── .gitkeep
 ├── soft/
@@ -135,9 +134,12 @@ csn-da24ttc-hotheloc-webbankhoahoc-frontend/
         ├── CSS Responsive Web Design.pdf
         ├── Git.pdf
         ├── HTML Semantic Elements.pdf
+        ├── IEEE-2019-Li-Zhang-Responsive-Web-HTML5-CSS3.pdf
+        ├── IJRBS-2022-Miya-Govender-UX-UI-Online-Learning.pdf
         ├── IRJET-V8I6597.pdf
         ├── JavaScript HTML DOM.pdf
         ├── JavaScript JSON.pdf
+        ├── JPCS-2021-Sholeh-Black-Box-Testing-BVA-EP.pdf
         ├── Responsive Web Design – A List Apart.pdf
         └── Web Storage API.pdf
 ```
@@ -158,13 +160,5 @@ csn-da24ttc-hotheloc-webbankhoahoc-frontend/
 
 ### 6.2. Cấu hình gửi mã OTP qua EmailJS (tùy chọn)
 
-Để kích hoạt tính năng gửi mã OTP khôi phục mật khẩu học viên về Gmail thật trên `src/html/login.html`, mở `src/js/login.js` và điền 3 thông số từ tài khoản **EmailJS** miễn phí của bạn vào đối tượng `CAU_HINH_EMAILJS_OTP`:
-
-```javascript
-var CAU_HINH_EMAILJS_OTP = {
-    serviceId: 'service_xxxxx',
-    templateId: 'template_xxxxx',
-    publicKey: 'your_public_key'
-};
-```
+Tính năng gửi mã OTP khôi phục mật khẩu học viên về Gmail trên `src/html/login.html` đã được cấu hình sẵn trong `src/js/login.js` (`CAU_HINH_EMAILJS_OTP`) để phục vụ chạy thử trực tiếp. Nếu triển khai bằng tài khoản **EmailJS** riêng, thay 3 thông số (`serviceId`, `templateId`, `publicKey`) trong đối tượng này và bật giới hạn **Allowed Domains** trong bảng điều khiển EmailJS để bảo vệ hạn mức 200 thư/tháng của gói miễn phí.
 

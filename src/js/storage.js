@@ -1225,7 +1225,7 @@ function luuLienHeMoi(hoTen, email, tieuDe, noiDung) {
         email: email,
         subject: tieuDe,
         message: noiDung,
-        status: 'Đã tiếp nhận',
+        status: 'Mới',
         dateISO: chuoiNgay,
         createdAt: thoiDiemHienTai.toLocaleString('vi-VN')
     };

@@ -238,7 +238,19 @@ function hoanTatDonVietQRTuDong(donHienTai) {
     luuGioHang([]);
     xoaDonVietQRDangCho();
     if (donHienTai && donHienTai.discountCode && typeof tangLuotDungMaGiamGia === 'function') {
-        tangLuotDungMaGiamGia(donHienTai.discountCode);
+        var daTinhLuotVoucher = false;
+        var dsDon = layTatCaDonHang();
+        for (var i = 0; i < dsDon.length; i++) {
+            if (dsDon[i] && (dsDon[i].orderId === donHienTai.purchaseOrderId || dsDon[i].transferContent === donHienTai.orderCode)) {
+                if (dsDon[i].couponCounted) {
+                    daTinhLuotVoucher = true;
+                }
+                break;
+            }
+        }
+        if (!daTinhLuotVoucher) {
+            tangLuotDungMaGiamGia(donHienTai.discountCode);
+        }
     }
     hienThiThongBao('Thanh toán thành công! Khóa học đã được kích hoạt.', 'success');
     setTimeout(function() {
@@ -325,12 +337,17 @@ function taoDonHangChoVietQR(thongTinNguoiMua) {
                 itemStatus: 'Chờ xác nhận thanh toán'
             });
         }
+        var nguoiNhanCho = typeof layThongTinNguoiNhanDonHang === 'function' ? layThongTinNguoiNhanDonHang(thongTinNguoiMua) : { hopLe: false };
         var donMoi = {
             orderId: taoMaDuyNhat('ORD', danhSachDon, 'orderId'),
             userId: thongTinNguoiMua.userId || '',
             customerName: thongTinNguoiMua.hoTen,
             customerEmail: thongTinNguoiMua.email,
             customerPhone: thongTinNguoiMua.soDienThoai,
+            billingNote: nguoiNhanCho && nguoiNhanCho.hopLe ? nguoiNhanCho.diaChiCuoi : '',
+            recipientType: (nguoiNhanCho && nguoiNhanCho.hopLe && nguoiNhanCho.laGuiNguoiKhac) ? 'other' : 'self',
+            recipientName: nguoiNhanCho && nguoiNhanCho.hopLe ? nguoiNhanCho.tenNguoiNhan : thongTinNguoiMua.hoTen,
+            recipientPhone: nguoiNhanCho && nguoiNhanCho.hopLe ? nguoiNhanCho.sdtNguoiNhan : thongTinNguoiMua.soDienThoai,
             paymentCode: donCho.orderCode,
             transferContent: donCho.orderCode,
             paymentMethod: 'Chuyển khoản VietQR',

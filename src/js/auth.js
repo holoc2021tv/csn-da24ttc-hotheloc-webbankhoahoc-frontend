@@ -24,8 +24,8 @@ function khoiTaoThanhThongBaoChayNgang() {
             duongDan: layDuongDanTrang('courses.html?group=promo')
         },
         {
-            tuKhoa: 'TRI ÂN HỘI VIÊN VIP',
-            moTa: 'Tích lũy chạm mốc 3.000.000đ nhận ngay Voucher giảm 30% gửi về Hộp thư',
+            tuKhoa: 'ƯU ĐÃI HỌC VIÊN',
+            moTa: 'Nhập mã TVU2026 giảm 10% hoặc EDU50K giảm ngay 50.000đ khi thanh toán',
             nhanNut: 'Khám phá ngay →',
             duongDan: layDuongDanTrang('courses.html')
         },

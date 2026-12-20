@@ -1056,7 +1056,7 @@ function taoHangLienHeQuanTri(lienHe) {
     if (!lienHe || !lienHe.id) { return ''; }
     var ma = maHoaHTML(lienHe.id);
     var trangThai = String(lienHe.status || 'Mới');
-    var moiChon = trangThai === 'Mới' || trangThai.indexOf('cục bộ') > -1;
+    var moiChon = trangThai === 'Mới' || trangThai === 'Đã tiếp nhận' || trangThai.indexOf('cục bộ') > -1;
     var phanHoiHTML = lienHe.adminReply
         ? '<div class="mt-1 p-2 bg-light border-start border-3 border-success rounded small"><strong class="text-success">Phản hồi Admin:</strong> ' + maHoaHTML(lienHe.adminReply) + '</div>'
         : '';
@@ -1533,6 +1533,22 @@ function capNhatTrangThaiDonHangCuThe(maDonHang, trangThaiMoi) {
                 donMucTieu.items[j].itemStatus = (trangThaiMoi === 'paid')
                     ? 'Đã kích hoạt'
                     : (trangThaiMoi === 'pending' ? 'Chờ xác nhận thanh toán' : 'Đã thu hồi');
+            }
+        }
+    }
+    if (trangThaiMoi === 'paid') {
+        if (!donMucTieu.purchaseLogged && Array.isArray(donMucTieu.items) && typeof ghiNhatKyTuongTac === 'function') {
+            for (var pIdx = 0; pIdx < donMucTieu.items.length; pIdx++) {
+                var monDaMua = donMucTieu.items[pIdx];
+                if (monDaMua && monDaMua.id) {
+                    ghiNhatKyTuongTac('PURCHASE', monDaMua.id, Number(monDaMua.salePrice || 0) * Number(monDaMua.quantity || 1));
+                }
+            }
+            donMucTieu.purchaseLogged = true;
+        }
+        if (donMucTieu.discountCode && !donMucTieu.couponCounted && typeof tangLuotDungMaGiamGia === 'function') {
+            if (tangLuotDungMaGiamGia(donMucTieu.discountCode)) {
+                donMucTieu.couponCounted = true;
             }
         }
     }
@@ -2881,7 +2897,7 @@ function capNhatGiaoDienKhiDongBoTab(khoaThayDoi) {
 function capNhatThongBaoVaHuyHieuAdmin(tatCaLienHe) {
     var lienHeChuaDuyet = [];
     for (var j = 0; j < (tatCaLienHe || []).length; j++) {
-        if (tatCaLienHe[j] && (!tatCaLienHe[j].status || tatCaLienHe[j].status === 'Mới' || String(tatCaLienHe[j].status).indexOf('cục bộ') > -1)) {
+        if (tatCaLienHe[j] && (!tatCaLienHe[j].status || tatCaLienHe[j].status === 'Mới' || tatCaLienHe[j].status === 'Đã tiếp nhận' || String(tatCaLienHe[j].status).indexOf('cục bộ') > -1)) {
             lienHeChuaDuyet.push(tatCaLienHe[j]);
         }
     }
