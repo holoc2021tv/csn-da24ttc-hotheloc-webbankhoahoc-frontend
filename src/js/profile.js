@@ -1,7 +1,9 @@
-/**
- * TỆP: src/js/profile.js
- * NHIỆM VỤ: Hiển thị thông tin hồ sơ cá nhân, khóa học yêu thích và thống kê học tập của học viên.
- */
+/*
+  TỆP: src/js/profile.js
+  VAI TRÒ: Điều khiển Trang Hồ sơ cá nhân (profile.html).
+  CHỨC NĂNG CHÍNH:
+    - Cập nhật thông tin cá nhân, đổi mật khẩu, xem danh sách khóa học yêu thích và thống kê học tập.
+*/
 
 document.addEventListener('DOMContentLoaded', function() {
     capNhatHuyHieuGioHang();
@@ -26,7 +28,7 @@ function taiHoSoNguoiDung() {
         return;
     }
 
-    var danhSachNguoiDung = docDuLieuJSON('EDU_USERS', []);
+    var danhSachNguoiDung = docDuLieuJSON('taiKhoan', []);
     var thongTinKhop = nguoiDungHienTai;
 
     for (var i = 0; i < danhSachNguoiDung.length; i++) {
@@ -154,7 +156,7 @@ function ganSuKienCapNhatHoSo() {
     function timTaiKhoanHienTaiTrongKho() {
         var phien = layNguoiDungHienTai();
         if (!phien || !phien.email) return null;
-        var kq = docDuLieuJSONCoTrangThai('EDU_USERS', true);
+        var kq = docDuLieuJSONCoTrangThai('taiKhoan', true);
         var ds = kq.duLieu.slice();
         for (var i = 0; i < ds.length; i++) {
             if (ds[i] && typeof ds[i].email === 'string' && ds[i].email.toLowerCase() === phien.email.toLowerCase()) {
@@ -188,9 +190,7 @@ function ganSuKienCapNhatHoSo() {
                 : '<i class="bi bi-shield-lock me-1"></i>Tạo mật khẩu đăng nhập riêng cho tài khoản Google (không bắt buộc)';
         }
 
-        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
-            bootstrap.Modal.getOrCreateInstance(hopThoai).show();
-        }
+        moHopThoai(hopThoai);
     });
 
     bieuMau.addEventListener('submit', function(e) {
@@ -236,7 +236,7 @@ function ganSuKienCapNhatHoSo() {
         duLieu.user.address = diaChi;
         duLieu.ds[duLieu.index] = duLieu.user;
 
-        if (!luuDuLieuJSON('EDU_USERS', duLieu.ds)) {
+        if (!luuDuLieuJSON('taiKhoan', duLieu.ds)) {
             hienThiThongBao('Không thể lưu thay đổi vào LocalStorage!', 'danger');
             return;
         }
@@ -246,9 +246,7 @@ function ganSuKienCapNhatHoSo() {
         duLieu.phien.address = diaChi;
         themHoacCapNhatPhienNguoiDung(duLieu.phien);
 
-        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
-            bootstrap.Modal.getOrCreateInstance(hopThoai).hide();
-        }
+        dongHopThoai(hopThoai);
         taiHoSoNguoiDung();
         if (typeof capNhatGiaoDienNguoiDung === 'function') {
             capNhatGiaoDienNguoiDung();
@@ -258,7 +256,7 @@ function ganSuKienCapNhatHoSo() {
 }
 
 function capNhatGiaoDienKhiDongBoTab(khoaThayDoi) {
-    if (khoaThayDoi === 'EDU_FAVORITES' || khoaThayDoi === 'EDU_PURCHASES' || khoaThayDoi === 'EDU_COURSES' || khoaThayDoi === 'EDU_USERS') {
+    if (String(khoaThayDoi).indexOf('yeuThich') === 0 || khoaThayDoi === 'donHang' || khoaThayDoi === 'khoaHoc' || khoaThayDoi === 'taiKhoan') {
         taiHoSoNguoiDung();
         hienThiKhoaHocYeuThichHoSo();
     }

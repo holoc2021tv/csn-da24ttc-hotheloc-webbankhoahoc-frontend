@@ -1,7 +1,9 @@
-/**
- * TỆP: src/js/register.js
- * NHIỆM VỤ: Xử lý đăng ký tài khoản học viên mới, kiểm tra trùng email và định dạng hợp lệ.
- */
+/*
+  TỆP: src/js/register.js
+  VAI TRÒ: Xử lý đăng ký tài khoản học viên mới (register.html).
+  CHỨC NĂNG CHÍNH:
+    - Kiểm tra định dạng họ tên, email trùng lặp, độ dài mật khẩu và lưu tài khoản vào taiKhoan.
+*/
 
 var maXacThucDangKyHienTai = '';
 
@@ -107,7 +109,7 @@ function ganSuKienBieuMauDangKy() {
             return;
         }
 
-        var ketQuaDoc = docDuLieuJSONCoTrangThai('EDU_USERS', true);
+        var ketQuaDoc = docDuLieuJSONCoTrangThai('taiKhoan', true);
         if (ketQuaDoc.tonTai && !ketQuaDoc.hopLe) {
             hienThiThongBao('Dữ liệu tài khoản trong LocalStorage đang bị lỗi JSON, chưa thể đăng ký mới.', 'danger');
             return;
@@ -148,7 +150,7 @@ function ganSuKienBieuMauDangKy() {
         };
 
         danhSachNguoiDung.push(taiKhoanMoi);
-        if (!luuDuLieuJSON('EDU_USERS', danhSachNguoiDung)) {
+        if (!luuDuLieuJSON('taiKhoan', danhSachNguoiDung)) {
             hienThiThongBao('Không thể lưu tài khoản mới vào LocalStorage (bộ nhớ đầy hoặc bị chặn).', 'danger');
             return;
         }

@@ -1,7 +1,9 @@
-/**
- * TỆP: src/js/contact.js
- * NHIỆM VỤ: Kiểm tra hợp lệ biểu mẫu Liên hệ (tối thiểu 20 ký tự nội dung) và lưu vào EDU_CONTACTS.
- */
+/*
+  TỆP: src/js/contact.js
+  VAI TRÒ: Xử lý biểu mẫu Liên hệ & Hỗ trợ (contact.html).
+  CHỨC NĂNG CHÍNH:
+    - Kiểm tra dữ liệu đầu vào (nội dung tối thiểu 20 ký tự) và lưu yêu cầu vào lienHe cho Admin.
+*/
 
 document.addEventListener('DOMContentLoaded', function() {
     capNhatHuyHieuGioHang();

@@ -1,7 +1,11 @@
-/**
- * TỆP: src/js/my-courses.js
- * NHIỆM VỤ: Hiển thị khóa học đã kích hoạt, tiến độ học tập, chứng nhận hoàn thành và lịch sử đơn hàng của học viên.
- */
+/*
+  TỆP: src/js/my-courses.js
+  VAI TRÒ: Điều khiển Trang Khóa học của tôi (my-courses.html).
+  CHỨC NĂNG CHÍNH:
+    - Hiển thị khóa học đã kích hoạt sắp xếp mới nhất lên đầu kèm thanh tiến độ thực tế.
+    - Cấp/hiển thị chứng nhận hoàn thành (đúng thời gian hoàn thành, mã duy nhất) và in 1 trang A4 ngang.
+    - Hiển thị lịch sử giao dịch và tự động cập nhật giao diện khi đăng nhập/đăng xuất từ tab khác.
+*/
 
 var daGanSuKienInChungNhan = false;
 var daGanSuKienKetThucInChungNhan = false;
@@ -30,12 +34,25 @@ function ganSuKienMoVideoBaiGiang() {
             if (nutHoanThanh) {
                 var maHoanThanh = nutHoanThanh.getAttribute('data-ma-khoa-hoc');
                 if (maHoanThanh) {
-                    var ketQuaTienDo = capNhatTienDoHocTap(maHoanThanh, 100);
-                    if (ketQuaTienDo && ketQuaTienDo.success) {
-                        hienThiKhoaHocVaDonHangCuaToi();
-                        hienThiThongBao('Chúc mừng! Bạn đã đánh dấu hoàn thành 100% khóa học (tiến độ mô phỏng).', 'success');
-                    } else {
-                        hienThiThongBao((ketQuaTienDo && ketQuaTienDo.message) || 'Không thể lưu tiến độ học tập.', 'danger');
+                    var khTim = typeof timKhoaHocTheoMa === 'function' ? timKhoaHocTheoMa(maHoanThanh) : null;
+                    var tenKH = khTim && khTim.title ? khTim.title : maHoanThanh;
+                    var thucHienHoanThanhNhanh = function() {
+                        var ketQuaTienDo = capNhatTienDoHocTap(maHoanThanh, 100);
+                        if (ketQuaTienDo && ketQuaTienDo.success) {
+                            hienThiKhoaHocVaDonHangCuaToi();
+                            hienThiThongBao('Chúc mừng! Bạn đã đánh dấu hoàn thành 100% khóa học (Chế độ demo).', 'success');
+                        } else {
+                            hienThiThongBao((ketQuaTienDo && ketQuaTienDo.message) || 'Không thể lưu tiến độ học tập.', 'danger');
+                        }
+                    };
+                    if (typeof xacNhanHanhDongBootstrap === 'function') {
+                        xacNhanHanhDongBootstrap(
+                            'Xác nhận hoàn thành nhanh (Chế độ demo)',
+                            'Bạn muốn đánh dấu hoàn thành nhanh 100% khóa học "' + tenKH + '" để kiểm thử cấp chứng nhận? Tiến độ hiện tại sẽ được cập nhật lên 100%.',
+                            thucHienHoanThanhNhanh
+                        );
+                    } else if (window.confirm('Chế độ demo: Đánh dấu hoàn thành nhanh 100% khóa học "' + tenKH + '"?')) {
+                        thucHienHoanThanhNhanh();
                     }
                 }
                 return;
@@ -70,17 +87,49 @@ function ganSuKienMoVideoBaiGiang() {
 
 /* === 2. HIEN THI KHOA HOC DA MUA & LICH SU DON HANG === */
 
+// Lấy mốc thời gian mua (ms) để sắp xếp khóa học mới mua lên đầu trang Khóa học của tôi
+function layMocThoiGianDonHangMyCourses(donHang) {
+    if (!donHang) return 0;
+    if (donHang.paidAtISO) {
+        var tPaid = Date.parse(donHang.paidAtISO);
+        if (!isNaN(tPaid)) return tPaid;
+    }
+    if (donHang.dateISO) {
+        var tIso = Date.parse(donHang.dateISO);
+        if (!isNaN(tIso)) return tIso;
+    }
+    if (donHang.createdAt) {
+        var raw = String(donHang.createdAt).trim();
+        var m = raw.match(/(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?\s+(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+        if (m) {
+            return new Date(Number(m[6]), Number(m[5]) - 1, Number(m[4]), Number(m[1]), Number(m[2]), Number(m[3] || 0)).getTime();
+        }
+        var m2 = raw.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+        if (m2) {
+            return new Date(Number(m2[3]), Number(m2[2]) - 1, Number(m2[1])).getTime();
+        }
+        var tFallback = Date.parse(raw);
+        if (!isNaN(tFallback)) return tFallback;
+    }
+    return 0;
+}
+
 function layDanhSachKhoaHocDaMuaTuDon(donHangCuaToi) {
+    var danhSachSapXep = (Array.isArray(donHangCuaToi) ? donHangCuaToi.slice() : []).sort(function(a, b) {
+        return layMocThoiGianDonHangMyCourses(b) - layMocThoiGianDonHangMyCourses(a);
+    });
     var ketQua = [];
-    for (var m = 0; m < donHangCuaToi.length; m++) {
-        var donHang = donHangCuaToi[m];
+    for (var m = 0; m < danhSachSapXep.length; m++) {
+        var donHang = danhSachSapXep[m];
         if (!kiemTraTrangThaiDonHopLe(donHang)) continue;
         var danhSachMon = donHang.items || [];
         for (var n = 0; n < danhSachMon.length; n++) {
             var mon = danhSachMon[n];
+            if (!mon || !mon.id) continue;
+            var maMonChuan = String(mon.id);
             var daCo = false;
             for (var p = 0; p < ketQua.length; p++) {
-                if (ketQua[p].id === mon.id) { daCo = true; break; }
+                if (String(ketQua[p].id) === maMonChuan) { daCo = true; break; }
             }
             if (!daCo) {
                 var kh = timKhoaHocTheoMa(mon.id);
@@ -102,12 +151,12 @@ function taoTheKhoaHocDaMua(khoaHoc) {
     var anhAnToan = maHoaHTML(kiemTraDuongDanAnToan(khoaHoc.image, ''));
     var maAnToan = maHoaHTML(khoaHoc.id);
     var maUrl = encodeURIComponent(khoaHoc.id || '');
-    var tienDo = layTienDoHocTap(khoaHoc.id);
-    var lopThanh = tienDo >= 100 ? 'thanh-tien-trinh-100' : (tienDo >= 50 ? 'thanh-tien-trinh-50' : 'thanh-tien-trinh-0');
+    var tienDo = Math.max(0, Math.min(100, Number(layTienDoHocTap(khoaHoc.id) || 0)));
     var mauThanh = tienDo >= 100 ? 'bg-success' : 'bg-primary';
-    var nhanTienDo = tienDo >= 100 ? 'Hoàn thành 100%' : (tienDo >= 50 ? 'Đang học 50%' : 'Chưa bắt đầu (0%)');
+    var nhanTienDo = tienDo >= 100 ? 'Hoàn thành 100%' : (tienDo > 0 ? ('Đang học ' + tienDo + '%') : 'Chưa bắt đầu (0%)');
+    var nhanNutVaoHoc = tienDo >= 100 ? 'Xem lại khóa học' : (tienDo > 0 ? 'Tiếp tục học' : 'Vào học ngay');
     var nutTienDo = tienDo < 100
-        ? '<button type="button" class="btn btn-outline-success btn-sm fw-semibold nut-hoan-thanh-khoa-hoc" data-ma-khoa-hoc="' + maAnToan + '"><i class="bi bi-check2-circle me-1"></i> Đánh dấu hoàn thành</button>'
+        ? '<button type="button" class="btn btn-outline-success btn-sm fw-semibold nut-hoan-thanh-khoa-hoc" data-ma-khoa-hoc="' + maAnToan + '" title="Chế độ demo: hoàn thành nhanh 100% để kiểm thử chứng nhận"><i class="bi bi-check2-circle me-1"></i> Hoàn thành nhanh (Demo)</button>'
         : '<button type="button" class="btn btn-warning btn-sm fw-semibold text-dark nut-xem-chung-nhan" data-ma-khoa-hoc="' + maAnToan + '"><i class="bi bi-award-fill me-1"></i> Xem chứng nhận</button>';
 
     return '<article class="card border-0 shadow-sm the-khoa-hoc">' +
@@ -120,9 +169,9 @@ function taoTheKhoaHocDaMua(khoaHoc) {
         '    <h5 class="card-title fw-bold fs-6 mb-1">' + maHoaHTML(khoaHoc.title) + '</h5>' +
         '    <p class="text-muted small mb-2">Giảng viên: ' + maHoaHTML(khoaHoc.instructor) + '</p>' +
         '    <div class="small fw-semibold text-secondary mb-1">Tiến độ: ' + nhanTienDo + '</div>' +
-        '    <div class="progress thanh-tien-trinh-mong bg-light border mb-3"><div class="progress-bar ' + mauThanh + ' ' + lopThanh + '" role="progressbar"></div></div>' +
+        '    <div class="progress thanh-tien-trinh-mong bg-light border mb-3"><div class="progress-bar ' + mauThanh + '" role="progressbar" style="width: ' + tienDo + '%" aria-valuenow="' + tienDo + '" aria-valuemin="0" aria-valuemax="100"></div></div>' +
         '    <div class="chan-the-khoa-hoc"><div class="nhom-nut-khoa-hoc">' +
-        '      <button type="button" class="btn btn-primary btn-sm fw-semibold nut-xem-video-bai-giang" data-ma-khoa-hoc="' + maAnToan + '"><i class="bi bi-play-circle-fill me-1"></i> Vào học ngay (Xem Video)</button>' +
+        '      <a href="course-detail.html?id=' + maUrl + '&autoplay=1" class="btn btn-primary btn-sm fw-semibold"><i class="bi bi-play-circle-fill me-1"></i> ' + nhanNutVaoHoc + '</a>' +
         '      ' + nutTienDo +
         '      <a href="course-detail.html?id=' + maUrl + '" class="btn btn-outline-secondary btn-sm">Xem chi tiết & Đánh giá sao</a>' +
         '    </div></div>' +
@@ -247,9 +296,8 @@ function moHopThoaiVideoBaiGiang(maKhoaHoc) {
     hienThiKhoaHocVaDonHangCuaToi();
 
     var phanTuHopThoai = document.getElementById('hop-thoai-video-bai-giang');
-    if (phanTuHopThoai && typeof bootstrap !== 'undefined') {
-        var hopThoai = bootstrap.Modal.getOrCreateInstance(phanTuHopThoai);
-        hopThoai.show();
+    if (phanTuHopThoai) {
+        moHopThoai(phanTuHopThoai);
     }
     return true;
 }
@@ -306,13 +354,19 @@ function moHopThoaiChungNhan(maKhoaHoc) {
     if (oTenKH) oTenKH.textContent = khoaHoc.title || '';
     if (oGV) oGV.textContent = khoaHoc.instructor || 'Đội ngũ EduCourses';
     if (oBatDau) oBatDau.textContent = ngayBatDau;
-    if (oNgay) oNgay.textContent = chungNhan.issuedAt || new Date().toLocaleDateString('vi-VN');
+    if (oNgay) oNgay.textContent = chungNhan.completedAt || chungNhan.issuedAt || (new Date().toLocaleTimeString('vi-VN') + ' ' + new Date().toLocaleDateString('vi-VN'));
     if (oMa) oMa.textContent = chungNhan.certCode || ('CERT-EDU-' + (khoaHoc.id || 'EDU'));
     if (oThoiLuong) oThoiLuong.textContent = khoaHoc.duration || '12 giờ học';
 
-    if (hopThoai && typeof bootstrap !== 'undefined' && bootstrap.Modal) {
-        var modal = bootstrap.Modal.getOrCreateInstance(hopThoai);
-        modal.show();
+    if (hopThoai) {
+        moHopThoai(hopThoai);
     }
     return true;
+}
+
+// Lắng nghe đồng bộ đa tab (khi đăng xuất, hoàn thành bài hoặc có đơn mới duyệt ở tab khác)
+function capNhatGiaoDienKhiDongBoTab(khoaThayDoi) {
+    if (!khoaThayDoi || khoaThayDoi === 'donHang' || khoaThayDoi === 'chungNhan' || khoaThayDoi === 'taiKhoan' || String(khoaThayDoi).indexOf('tienDo') === 0) {
+        hienThiKhoaHocVaDonHangCuaToi();
+    }
 }

@@ -1,7 +1,10 @@
-/**
- * TỆP: src/js/home.js
- * NHIỆM VỤ: Hiển thị Danh mục chuyên ngành và 4 khu vực khóa học đồng bộ trên Trang chủ (index.html).
- */
+/*
+  TỆP: src/js/home.js
+  VAI TRÒ: Điều khiển Trang chủ (index.html).
+  CHỨC NĂNG CHÍNH:
+    - Hiển thị danh mục chuyên ngành xếp hạng tự động theo hành vi thực tế.
+    - Render 4 khu vực khóa học (Nổi bật, Trọng tâm, Khuyến mãi, Mới ra mắt) và tự chuyển banner sau 3 giây.
+*/
 
 document.addEventListener('DOMContentLoaded', function() {
     capNhatHuyHieuGioHang();
@@ -155,9 +158,9 @@ function hienThiKhuVucCaNhanHoa() {
     }
 }
 function capNhatGiaoDienKhiDongBoTab(khoaThayDoi) {
-    if (khoaThayDoi === 'EDU_COURSES' || khoaThayDoi === 'EDU_FAVORITES' || khoaThayDoi === 'EDU_RECENT_VIEWED' ||
-        khoaThayDoi === 'EDU_CATEGORIES' || khoaThayDoi === 'EDU_FEATURED_CONFIG' || khoaThayDoi === 'EDU_VIEW_LOGS' ||
-        khoaThayDoi === 'EDU_CART_LOGS' || khoaThayDoi === 'EDU_PURCHASES' || khoaThayDoi === 'EDU_REVIEWS') {
+    if (khoaThayDoi === 'khoaHoc' || String(khoaThayDoi).indexOf('yeuThich') === 0 || khoaThayDoi === 'daXem' ||
+        khoaThayDoi === 'danhMuc' || khoaThayDoi === 'cauHinhNoiBat' || khoaThayDoi === 'nhatKyLuotXem' ||
+        khoaThayDoi === 'nhatKyThemGio' || khoaThayDoi === 'donHang' || khoaThayDoi === 'danhGia') {
         hienThiDanhMucTrangChu();
         hienThiBonMucKhoaHocTrangChu();
         hienThiKhuVucCaNhanHoa();

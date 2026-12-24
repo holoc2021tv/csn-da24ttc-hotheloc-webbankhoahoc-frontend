@@ -1,7 +1,10 @@
-/**
- * TỆP: src/js/courses.js
- * NHIỆM VỤ: Hiển thị danh sách 55 khóa học có phân trang, tìm kiếm không dấu, lọc theo danh mục/trình độ/giá và sắp xếp.
- */
+/*
+  TỆP: src/js/courses.js
+  VAI TRÒ: Điều khiển Trang Danh sách khóa học (courses.html).
+  CHỨC NĂNG CHÍNH:
+    - Lọc khóa học theo từ khóa không dấu, danh mục, trình độ, khoảng giá và nhóm ưu đãi.
+    - Sắp xếp linh hoạt và phân trang mượt mà trên dữ liệu thực tế từ localStorage.
+*/
 
 var SO_KHOA_HOC_MOI_TRANG = 9;
 var trangHienTai = 1;
@@ -25,8 +28,12 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     var tuKhoaTuUrl = layGiaTriThamSoUrl('q');
     var oTimKiemUrl = document.getElementById('o-tim-kiem-khoa-hoc');
+    var oTimKiemMenu = document.getElementById('o-tim-kiem-toan-cuc');
     if (tuKhoaTuUrl && oTimKiemUrl) {
         oTimKiemUrl.value = tuKhoaTuUrl;
+    }
+    if (tuKhoaTuUrl && oTimKiemMenu) {
+        oTimKiemMenu.value = tuKhoaTuUrl;
     }
     var nhomTuUrl = layGiaTriThamSoUrl('group');
     if (nhomTuUrl === 'featured' || nhomTuUrl === 'trending' || nhomTuUrl === 'promo' || nhomTuUrl === 'new') {
@@ -96,11 +103,40 @@ function ganSuKienBoLocKhoaHoc() {
     var boLocSapXep = document.getElementById('bo-loc-sap-xep');
     var nutDatLai = document.getElementById('nut-dat-lai-bo-loc');
 
-    if (nutTimKiem) nutTimKiem.addEventListener('click', function() { trangHienTai = 1; apDungBoLocKhoaHoc(); });
+    if (nutTimKiem) {
+        nutTimKiem.addEventListener('click', function() {
+            trangHienTai = 1;
+            apDungBoLocKhoaHoc();
+            var vungKH = document.getElementById('vung-tim-kiem-trang-khoa-hoc');
+            if (vungKH) {
+                vungKH.classList.remove('dang-mo-goi-y-trang-kh');
+                var kg = vungKH.querySelector('.khung-goi-y-tim-kiem');
+                if (kg) kg.classList.add('d-none');
+            }
+        });
+    }
     if (oTimKiem) {
-        oTimKiem.addEventListener('input', function() { trangHienTai = 1; apDungBoLocKhoaHoc(); });
-        if (typeof ganGoiYTimKiemTuDong === 'function' && oTimKiem.parentElement) {
-            ganGoiYTimKiemTuDong(oTimKiem, oTimKiem.parentElement);
+        var locKhoaHocTre = typeof chongGoiLienTuc === 'function'
+            ? chongGoiLienTuc(function() {
+                trangHienTai = 1;
+                apDungBoLocKhoaHoc();
+            }, 150)
+            : function() {
+                trangHienTai = 1;
+                apDungBoLocKhoaHoc();
+            };
+        oTimKiem.addEventListener('input', function() {
+            locKhoaHocTre();
+            var oMenu = document.getElementById('o-tim-kiem-toan-cuc');
+            if (oMenu && oMenu.value !== oTimKiem.value) {
+                oMenu.value = oTimKiem.value;
+                var nutXoaMenu = document.getElementById('nut-xoa-nhanh-tim-kiem-menu');
+                if (nutXoaMenu) nutXoaMenu.classList.toggle('d-none', oMenu.value.trim() === '');
+            }
+        });
+        var vungNeoKH = document.getElementById('vung-tim-kiem-trang-khoa-hoc') || oTimKiem.parentElement;
+        if (typeof ganGoiYTimKiemTuDong === 'function' && vungNeoKH) {
+            ganGoiYTimKiemTuDong(oTimKiem, vungNeoKH);
         }
     }
     if (boLocDanhMuc) boLocDanhMuc.addEventListener('change', function() { trangHienTai = 1; apDungBoLocKhoaHoc(); });
@@ -131,6 +167,12 @@ function ganSuKienBoLocKhoaHoc() {
     if (nutDatLai) {
         nutDatLai.addEventListener('click', function() {
             oTimKiem.value = '';
+            var oMenu = document.getElementById('o-tim-kiem-toan-cuc');
+            if (oMenu) oMenu.value = '';
+            var nxKH = document.getElementById('nut-xoa-nhanh-tim-kiem-khoa-hoc');
+            if (nxKH) nxKH.classList.add('d-none');
+            var nxMenu = document.getElementById('nut-xoa-nhanh-tim-kiem-menu');
+            if (nxMenu) nxMenu.classList.add('d-none');
             boLocDanhMuc.value = 'ALL';
             if (boLocTrinhDo) boLocTrinhDo.value = 'ALL';
             boLocMucGia.value = 'ALL';
@@ -168,7 +210,7 @@ function apDungBoLocKhoaHoc() {
         var khopTuKhoa = (tuKhoa === '') || (maKhoaHocKhongDau.indexOf(tuKhoa) > -1) || (tieuDeKhongDau.indexOf(tuKhoa) > -1) || (giangVienKhongDau.indexOf(tuKhoa) > -1) || (danhMucKhongDau.indexOf(tuKhoa) > -1);
         var khopNhom = true;
         if (nhomLocDangChon === 'featured') {
-            khopNhom = Boolean(khoaHoc.isFeatured);
+            khopNhom = true;
         } else if (nhomLocDangChon === 'promo') {
             var gocKM = Number(khoaHoc.originalPrice || 0);
             var banKM = Number(khoaHoc.salePrice || 0);
@@ -176,7 +218,10 @@ function apDungBoLocKhoaHoc() {
             var hanKM = khoaHoc.saleEndDate ? Date.parse(khoaHoc.saleEndDate) : NaN;
             khopNhom = (ptKM >= 10) && (isNaN(hanKM) || hanKM >= Date.now());
         } else if (nhomLocDangChon === 'new') {
-            khopNhom = Boolean(khoaHoc.isNew);
+            var ngayPhatHanh = khoaHoc.publishedAt || khoaHoc.createdAt || '';
+            var tsPhatHanh = ngayPhatHanh ? Date.parse(ngayPhatHanh) : 0;
+            var moc60Ngay = Date.now() - (60 * 24 * 60 * 60 * 1000);
+            khopNhom = Boolean(khoaHoc.isNew) || (!isNaN(tsPhatHanh) && tsPhatHanh >= moc60Ngay);
         }
         var khopDanhMuc = (danhMuc === 'ALL') || (khoaHoc.category === danhMuc);
         var khopTrinhDo = (trinhDo === 'ALL') || ((khoaHoc.level || 'Cơ bản') === trinhDo);
@@ -211,10 +256,46 @@ function apDungBoLocKhoaHoc() {
             if (dB !== dA) return dB - dA;
             return (Number(b.views || 0) + Number(b.clicks || 0)) - (Number(a.views || 0) + Number(a.clicks || 0));
         });
+    } else if (nhomLocDangChon === 'promo') {
+        danhSachDaLoc.sort(function(a, b) {
+            var ptA = (Number(a.salePrice) > 0 && Number(a.originalPrice) > Number(a.salePrice)) ? Math.round(((a.originalPrice - a.salePrice) / a.originalPrice) * 100) : 0;
+            var ptB = (Number(b.salePrice) > 0 && Number(b.originalPrice) > Number(b.salePrice)) ? Math.round(((b.originalPrice - b.salePrice) / b.originalPrice) * 100) : 0;
+            if (ptB !== ptA) return ptB - ptA;
+            return Number(b.purchases || b.students || 0) - Number(a.purchases || a.students || 0);
+        });
+    } else if (nhomLocDangChon === 'new') {
+        danhSachDaLoc.sort(function(a, b) {
+            var tA = Date.parse(a.publishedAt || a.createdAt || '') || 0;
+            var tB = Date.parse(b.publishedAt || b.createdAt || '') || 0;
+            return tB - tA;
+        });
+    } else if (nhomLocDangChon === 'featured' || nhomLocDangChon === 'ALL') {
+        danhSachDaLoc = sapXepTuDongKhoaHoc(danhSachDaLoc);
     }
 
     danhSachDaLocHienTai = danhSachDaLoc;
     hienThiDanhSachKhoaHoc(danhSachDaLoc);
+}
+
+// Tự động xếp hạng: lượt mua thật → điểm sao → số đánh giá → lượt xem → khóa Admin gắn nổi bật → thứ tự gốc
+function sapXepTuDongKhoaHoc(danhSach) {
+    if (typeof tinhChiSoMotKhoaHoc !== 'function' || typeof locNhomNoiBatTrangChu !== 'function') {
+        return danhSach;
+    }
+    var demMuaMap = (typeof taoBanDoDonHangHopLeTheoKhoa === 'function' && typeof layTatCaDonHang === 'function') ? taoBanDoDonHangHopLeTheoKhoa(layTatCaDonHang()) : {};
+    var danhGiaMap = (typeof taoBanDoDanhGiaTheoKhoa === 'function' && typeof layTatCaDanhGia === 'function') ? taoBanDoDanhGiaTheoKhoa(layTatCaDanhGia()) : {};
+    var tt30 = (typeof taoBanDoTuongTac30Ngay === 'function') ? taoBanDoTuongTac30Ngay() : { xem: {}, thich: {}, gio: {} };
+    var dsChiSo = [];
+    var i;
+    for (i = 0; i < danhSach.length; i++) {
+        dsChiSo.push(tinhChiSoMotKhoaHoc(danhSach[i], i, demMuaMap, danhGiaMap, tt30));
+    }
+    var daSap = locNhomNoiBatTrangChu(dsChiSo);
+    var ketQua = [];
+    for (i = 0; i < daSap.length; i++) {
+        ketQua.push(daSap[i].khoaHoc);
+    }
+    return ketQua;
 }
 
 function hienThiDanhSachKhoaHoc(danhSachKhoaHoc) {
@@ -315,7 +396,7 @@ function capNhatTrangThaiNutNhomLoc() {
 }
 
 function capNhatGiaoDienKhiDongBoTab(khoaThayDoi) {
-    if (khoaThayDoi === 'EDU_COURSES' || khoaThayDoi === 'EDU_FAVORITES' || khoaThayDoi === 'EDU_CATEGORIES') {
+    if (khoaThayDoi === 'khoaHoc' || String(khoaThayDoi).indexOf('yeuThich') === 0 || khoaThayDoi === 'danhMuc') {
         if (typeof dongBoDanhMucBoLoc === 'function') {
             dongBoDanhMucBoLoc();
         }

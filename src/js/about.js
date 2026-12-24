@@ -1,7 +1,9 @@
-/**
- * TỆP: src/js/about.js
- * NHIỆM VỤ: Đồng bộ số liệu thống kê thực tế lên trang Giới thiệu (about.html).
- */
+/*
+  TỆP: src/js/about.js
+  VAI TRÒ: Điều khiển Trang Giới thiệu (about.html).
+  CHỨC NĂNG CHÍNH:
+    - Đồng bộ số liệu thống kê thực tế (số khóa học, chuyên ngành, học viên) từ localStorage lên giao diện.
+*/
 
 document.addEventListener('DOMContentLoaded', function() {
     capNhatHuyHieuGioHang();

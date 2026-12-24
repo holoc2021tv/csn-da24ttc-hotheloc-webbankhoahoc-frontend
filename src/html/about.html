@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- TỆP: src/html/about.html | Trang Giới thiệu nền tảng EduCourses: Sứ mệnh, giá trị cốt lõi và thông số hệ thống -->
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -6,7 +7,7 @@
     <title>Giới Thiệu - EduCourses</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
@@ -14,6 +15,7 @@
 </head>
 <body class="bg-light">
 
+    <!-- PHẦN ĐẦU TRANG & THANH ĐIỀU HƯỚNG -->
     <header class="sticky-top">
         <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm thanh-dieu-huong">
             <div class="container thanh-menu-dau-trang">
@@ -50,6 +52,7 @@
         </nav>
     </header>
 
+    <!-- PHẦN NỘI DUNG CHÍNH -->
     <main>
         <!-- Khối 1: Hero tuyên ngôn giá trị -->
         <section class="hero-thu-hut py-5 text-center">
@@ -68,25 +71,26 @@
             </div>
         </section>
 
-        <div class="container py-5">
+        <div class="container py-4">
             <!-- Khối 2: Câu chuyện khởi nguồn & 3 cam kết minh bạch -->
-            <section class="luoi-gioi-thieu mb-5">
-                <div>
-                    <img src="../assets/images/banner-3.jpg" alt="Lộ trình học tập minh bạch tại EduCourses" class="img-fluid rounded-4 shadow-sm border">
+            <section class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white mb-4">
+                <img src="../assets/images/banner-3.png" alt="Lộ trình học tập minh bạch tại EduCourses" class="img-fluid w-100 border-bottom">
+                <div class="card-body p-4">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-lg-5">
+                            <div class="badge bg-primary-subtle text-primary fw-bold px-3 py-2 mb-2">VÌ SAO EDUCOURSES RA ĐỜI</div>
+                            <h2 class="h4 fw-bold text-dark mb-0">Chọn đúng khóa học nhờ thông tin minh bạch ngay từ đầu</h2>
+                        </div>
+                        <div class="col-lg-7">
+                            <p class="text-secondary mb-3">
+                                Người học thường mất nhiều thời gian khi phải lựa chọn giữa vô số khóa học trực tuyến mà chưa thể kiểm chứng trước nội dung giảng dạy hay chất lượng đánh giá thực tế.
+                            </p>
+                            <p class="text-secondary mb-0">
+                                <strong>EduCourses</strong> giải quyết bài toán đó bằng trải nghiệm học tập rõ ràng và chủ động: công khai lộ trình từng giai đoạn, hỗ trợ học thử miễn phí Bài 1, chỉ ghi nhận đánh giá từ học viên đã sở hữu khóa học và kích hoạt học ngay sau khi hoàn tất đăng ký.
+                            </p>
+                        </div>
+                    </div>
                 </div>
-                <article>
-                    <div class="badge bg-primary-subtle text-primary fw-bold px-3 py-2 mb-2">VÌ SAO EDUCOURSES RA ĐỜI</div>
-                    <h2 class="fw-bold text-dark mb-3">Không còn cảnh chọn khóa học thiếu thông tin trước khi xuống tiền</h2>
-                    <p class="text-secondary lh-lg mb-3">
-                        Dù bạn đang tìm một khóa học chuyên môn, rèn luyện kỹ năng mềm hay cập nhật kiến thức nghề nghiệp mới, điều khó nhất vẫn là phân biệt đâu là khóa học chất lượng giữa hàng loạt lời quảng cáo và đánh giá thiếu kiểm chứng.
-                    </p>
-                    <p class="text-secondary lh-lg mb-3">
-                        <strong>EduCourses</strong> được xây dựng theo hướng mở và linh hoạt: dễ dàng mở rộng nhiều danh mục đào tạo khác nhau, đồng thời giữ nguyên chuẩn minh bạch — xem trước video học thử miễn phí, đọc nhận xét từ học viên đã mua và kích hoạt học ngay sau khi thanh toán.
-                    </p>
-                    <p class="text-muted small mb-0">
-                        <i class="bi bi-mortarboard-fill text-primary me-1"></i>Đồ án phát triển bởi sinh viên <strong>Hồ Thế Lộc (DA24TTC – Khoa CNTT, Đại học Trà Vinh)</strong> dưới sự hướng dẫn của <strong>ThS. Phạm Minh Đương</strong>.
-                    </p>
-                </article>
             </section>
 
             <section class="luoi-gia-tri-cot-loi mb-5">
@@ -193,6 +197,7 @@
         </div>
     </main>
 
+    <!-- PHẦN CHÂN TRANG (FOOTER) -->
     <footer class="chan-trang bg-dark text-light pt-5 pb-4 mt-auto border-top">
         <div class="container">
             <div class="bo-cuc-chan-trang">
@@ -204,13 +209,10 @@
                         Nền tảng học lập trình và công nghệ thông tin trực tuyến thực chiến. Cung cấp lộ trình bài bản, video bài giảng chất lượng cao và kích hoạt khóa học tự động 24/7.
                     </p>
                     <div class="nhom-mang-xa-hoi-chan-trang">
-                        <a href="https://facebook.com" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm" title="Facebook">
-                            <i class="bi bi-facebook me-1"></i>Facebook
-                        </a>
-                        <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm" title="GitHub">
+                        <a href="https://github.com/holoc2021tv/csn-da24ttc-hotheloc-webbankhoahoc-frontend" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm" title="GitHub">
                             <i class="bi bi-github me-1"></i>GitHub
                         </a>
-                        <a href="https://zalo.me" target="_blank" rel="noopener" class="btn btn-outline-info btn-sm" title="Zalo: 0372765126">
+                        <a href="https://zalo.me/0372765126" target="_blank" rel="noopener" class="btn btn-outline-info btn-sm" title="Zalo: 0372765126">
                             <i class="bi bi-chat-dots-fill me-1"></i>Zalo: 0372765126
                         </a>
                     </div>
@@ -225,7 +227,7 @@
                         <li class="mb-2"><a href="contact.html" class="text-secondary text-decoration-none"><i class="bi bi-chevron-right me-1"></i>Liên hệ & Hỗ trợ</a></li>
                     </ul>
                     <div class="small text-secondary mb-1">
-                        <i class="bi bi-telephone-fill text-success me-2"></i>SĐT/Zalo: <a href="https://zalo.me" target="_blank" rel="noopener" class="text-light fw-semibold text-decoration-none">0372765126</a>
+                        <i class="bi bi-telephone-fill text-success me-2"></i>SĐT/Zalo: <a href="https://zalo.me/0372765126" target="_blank" rel="noopener" class="text-light fw-semibold text-decoration-none">0372765126</a>
                     </div>
                     <div class="small text-secondary">
                         <i class="bi bi-envelope-fill text-danger me-2"></i>Email: <a href="mailto:holoc2021.tv@gmail.com" class="text-light fw-semibold text-decoration-none">holoc2021.tv@gmail.com</a>
@@ -247,6 +249,7 @@
         </div>
     </footer>
 
+    <!-- NẠP THƯ VIỆN & KỊCH BẢN JAVASCRIPT -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/storage.js"></script>
     <script src="../js/data.js"></script>

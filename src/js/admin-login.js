@@ -1,7 +1,9 @@
-/**
- * TỆP: src/js/admin-login.js
- * NHIỆM VỤ: Xử lý đăng nhập riêng biệt cho Quản trị viên (EDU_CURRENT_ADMIN) kèm mã xác thực Captcha.
- */
+/*
+  TỆP: src/js/admin-login.js
+  VAI TRÒ: Xử lý đăng nhập riêng biệt cho Cổng Quản trị viên (admin-login.html).
+  CHỨC NĂNG CHÍNH:
+    - Kiểm tra tài khoản role admin, xác thực mã Captcha và lưu phiên quản trị độc lập vào localStorage (admin).
+*/
 
 var maXacThucQuanTriHienTai = '';
 
@@ -60,7 +62,7 @@ function ganSuKienDangNhapQuanTri() {
         }
 
         damBaoTaiKhoanQuanTri();
-        var ketQuaDoc = docDuLieuJSONCoTrangThai('EDU_USERS', true);
+        var ketQuaDoc = docDuLieuJSONCoTrangThai('taiKhoan', true);
         if (ketQuaDoc.tonTai && !ketQuaDoc.hopLe) {
             hienThiThongBao('Dữ liệu tài khoản đang bị lỗi định dạng JSON.', 'danger');
             return;
@@ -111,7 +113,6 @@ function ganSuKienDangNhapQuanTri() {
             return;
         }
 
-        datPhienRiengCuaTab('__admin_tab__');
         luuThongBaoChoChuyenTrang('Đăng nhập Quản trị viên (Admin) thành công!', 'success');
         window.location.href = layDuongDanTrang('admin.html');
     });

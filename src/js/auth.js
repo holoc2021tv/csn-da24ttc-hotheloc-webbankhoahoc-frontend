@@ -1,7 +1,11 @@
-/**
- * TỆP: src/js/auth.js
- * NHIỆM VỤ: Quản lý thanh điều hướng dùng chung, thanh thông báo chạy ngang, tìm kiếm toàn cục, đăng nhập đa phiên và hộp thoại yêu thích.
- */
+/*
+  TỆP: src/js/auth.js
+  VAI TRÒ: Điều phối giao diện dùng chung (Navbar, Thanh thông báo, Tìm kiếm 2 cột, Yêu thích, Toast).
+  CHỨC NĂNG CHÍNH:
+    - Dựng thanh thông báo chạy ngang thuần thông tin và đồng bộ số lượng khóa học toàn trang.
+    - Xử lý ô tìm kiếm mở rộng kèm lọc không dấu và tìm kiếm bằng giọng nói.
+    - Đồng bộ trạng thái đa tab qua sự kiện window.storage và quản lý đăng nhập Google OAuth.
+*/
 
 var EMAIL_QUAN_TRI_MAC_DINH = 'admin@gmail.com';
 var GOOGLE_CLIENT_ID = '889890946704-fl5tp8d3fbko61iu00ckskk66u6p0dfd.apps.googleusercontent.com';
@@ -16,6 +20,7 @@ function khoiTaoThanhThongBaoChayNgang() {
         return;
     }
 
+    var soKhoaHocThuc = (typeof layTatCaKhoaHoc === 'function') ? layTatCaKhoaHoc().length : 55;
     var dsTinMacDinh = [
         {
             tuKhoa: 'FLASH SALE 24H',
@@ -37,14 +42,14 @@ function khoiTaoThanhThongBaoChayNgang() {
         },
         {
             tuKhoa: 'HỌC THỰC CHIẾN 24/7',
-            moTa: '55 khóa học đa chuyên ngành, kích hoạt tức thì sau đối soát',
+            moTa: soKhoaHocThuc + ' khóa học đa chuyên ngành, kích hoạt tức thì sau đối soát',
             nhanNut: 'Xem lộ trình →',
             duongDan: layDuongDanTrang('courses.html')
         }
     ];
     var dsTin = dsTinMacDinh;
     try {
-        var tho = localStorage.getItem('EDU_ANNOUNCEMENTS');
+        var tho = localStorage.getItem('thongBaoTrangChu');
         if (tho) {
             var daParse = JSON.parse(tho);
             if (Array.isArray(daParse) && daParse.length > 0) {
@@ -52,12 +57,18 @@ function khoiTaoThanhThongBaoChayNgang() {
                 for (var k = 0; k < daParse.length; k++) {
                     var item = daParse[k];
                     if (item && item.tuKhoa && item.moTa) {
-                        dsTin.push({
-                            tuKhoa: String(item.tuKhoa),
-                            moTa: String(item.moTa),
-                            nhanNut: String(item.nhanNut || 'Xem ngay →'),
-                            duongDan: layDuongDanTrang(item.duongDan || 'courses.html')
-                        });
+                        var tkStr = String(item.tuKhoa);
+                        var mtStr = String(item.moTa).replace(/\b55\s+khóa học\b/i, soKhoaHocThuc + ' khóa học');
+                        if (tkStr.indexOf('HỘI VIÊN VIP') > -1 || mtStr.indexOf('3.000.000') > -1) {
+                            dsTin.push(dsTinMacDinh[1]);
+                        } else {
+                            dsTin.push({
+                                tuKhoa: tkStr,
+                                moTa: mtStr,
+                                nhanNut: String(item.nhanNut || 'Xem ngay →'),
+                                duongDan: layDuongDanTrang(item.duongDan || 'courses.html')
+                            });
+                        }
                     }
                 }
                 if (dsTin.length === 0) dsTin = dsTinMacDinh;
@@ -70,8 +81,7 @@ function khoiTaoThanhThongBaoChayNgang() {
         var tin = dsTin[i];
         motVongHTML += '<div class="muc-thong-bao-chay">' +
             '<strong>' + maHoaHTML(tin.tuKhoa) + '</strong>' +
-            ' · <em>' + maHoaHTML(tin.moTa) + '</em> · ' +
-            '<a href="' + maHoaHTML(tin.duongDan) + '">' + maHoaHTML(tin.nhanNut) + '</a>' +
+            ' · <em>' + maHoaHTML(tin.moTa) + '</em>' +
             '</div>' +
             '<div class="ngan-cach-thong-bao" aria-hidden="true">•</div>';
     }
@@ -95,8 +105,25 @@ function capNhatChiSoHeader() {
     }
 }
 
+function capNhatKhoangCachCoDinhDauTrang() {
+    var dauTrang = document.querySelector('header.sticky-top');
+    if (!dauTrang || !document.documentElement) return;
+    var chieuCao = dauTrang.offsetHeight || 0;
+    if (chieuCao > 40) {
+        document.documentElement.style.setProperty('--sticky-offset', (chieuCao + 14) + 'px');
+    }
+}
+
 kiemTraQuyenTruyCapQuanTriNgay();
-window.addEventListener('pageshow', function() { kiemTraQuyenTruyCapQuanTriNgay(); });
+window.addEventListener('pageshow', function() {
+    kiemTraQuyenTruyCapQuanTriNgay();
+    var duongDanTrang = String(window.location.pathname || '').toLowerCase();
+    var laTrangQT = (duongDanTrang.indexOf('admin.html') > -1 || duongDanTrang.indexOf('admin-login.html') > -1);
+    if (!laTrangQT) {
+        if (typeof capNhatThanhMenu === 'function') capNhatThanhMenu();
+        if (typeof capNhatChiSoHeader === 'function') capNhatChiSoHeader();
+    }
+});
 
 document.addEventListener('DOMContentLoaded', function() {
     damBaoTaiKhoanQuanTri();
@@ -108,7 +135,10 @@ document.addEventListener('DOMContentLoaded', function() {
         themThanhTimKiemVaNutYeuThichVaoMenu();
         capNhatThanhMenu();
         capNhatChiSoHeader();
+        dongBoSoLuongKhoaHocToanTrang();
         khoiTaoKhungChatHoTroDemo();
+        capNhatKhoangCachCoDinhDauTrang();
+        window.addEventListener('resize', capNhatKhoangCachCoDinhDauTrang);
     }
     kiemTraVaHienThiThongBaoCho();
     ganSuKienAnHienMatKhau();
@@ -117,11 +147,29 @@ document.addEventListener('DOMContentLoaded', function() {
     ganDuPhongAnhLoiToanTrang();
 });
 
+function dongBoSoLuongKhoaHocToanTrang() {
+    if (typeof layTatCaKhoaHoc !== 'function') {
+        return;
+    }
+    var soKhoaHoc = layTatCaKhoaHoc().length;
+    if (!soKhoaHoc || soKhoaHoc <= 0) {
+        return;
+    }
+    var cacLienKet = document.querySelectorAll('footer a, .chan-trang a');
+    for (var i = 0; i < cacLienKet.length; i++) {
+        var el = cacLienKet[i];
+        if (!el || !el.textContent) continue;
+        if (/Danh sách\s+\d+\s+khóa học/i.test(el.textContent)) {
+            el.innerHTML = '<i class="bi bi-chevron-right me-1"></i>Danh sách ' + soKhoaHoc + ' khóa học';
+        }
+    }
+}
+
 function timTaiKhoanTrongHeThong(email) {
     if (!email) {
         return null;
     }
-    var ketQua = docDuLieuJSONCoTrangThai('EDU_USERS', true);
+    var ketQua = docDuLieuJSONCoTrangThai('taiKhoan', true);
     if (!ketQua.tonTai || !ketQua.hopLe) {
         return null;
     }
@@ -178,7 +226,7 @@ function kiemTraQuyenTruyCapQuanTriNgay() {
 }
 
 function damBaoTaiKhoanQuanTri() {
-    var ketQuaDoc = docDuLieuJSONCoTrangThai('EDU_USERS', true);
+    var ketQuaDoc = docDuLieuJSONCoTrangThai('taiKhoan', true);
     if (ketQuaDoc.tonTai && !ketQuaDoc.hopLe) {
         return;
     }
@@ -215,7 +263,7 @@ function damBaoTaiKhoanQuanTri() {
     }
 
     if (coThayDoi || !ketQuaDoc.tonTai) {
-        luuDuLieuJSON('EDU_USERS', danhSachNguoiDung);
+        luuDuLieuJSON('taiKhoan', danhSachNguoiDung);
     }
 }
 
@@ -237,16 +285,20 @@ function themThanhTimKiemVaNutYeuThichVaoMenu() {
     if (!document.getElementById('bieu-mau-tim-kiem-toan-cuc')) {
         var bieuMauTim = document.createElement('form');
         bieuMauTim.id = 'bieu-mau-tim-kiem-toan-cuc';
-        bieuMauTim.className = 'khung-tim-kiem-menu my-2 my-lg-0 mx-lg-3';
+        bieuMauTim.className = 'khung-tim-kiem-menu my-2 my-lg-0 mx-lg-2';
         bieuMauTim.setAttribute('role', 'search');
 
         var maTim = '';
-        maTim += '<div class="input-group input-group-sm">';
-        maTim += '  <input type="text" id="o-tim-kiem-toan-cuc" class="form-control" placeholder="Tìm khóa học..." aria-label="Tìm kiếm khóa học">';
-        maTim += '  <button type="button" id="nut-tim-kiem-giong-noi-menu" class="btn btn-outline-secondary" title="Tìm kiếm bằng giọng nói">';
+        maTim += '<div class="input-group khung-nhap-tim-kiem-menu">';
+        maTim += '  <input type="text" id="o-tim-kiem-toan-cuc" class="form-control" placeholder="Tìm khóa học..." autocomplete="off" aria-label="Tìm kiếm khóa học">';
+        maTim += '  <button type="button" id="nut-xoa-nhanh-tim-kiem-menu" class="btn nut-xoa-nhanh-tim-kiem d-none" title="Xóa từ khóa" aria-label="Xóa từ khóa">';
+        maTim += '    <i class="bi bi-x-lg"></i>';
+        maTim += '  </button>';
+        maTim += '  <button type="button" id="nut-tim-kiem-giong-noi-menu" class="btn btn-outline-secondary nut-micro-tim-kiem" title="Tìm kiếm bằng giọng nói" aria-label="Tìm kiếm bằng giọng nói">';
         maTim += '    <i class="bi bi-mic-fill"></i>';
         maTim += '  </button>';
-        maTim += '  <button type="submit" class="btn btn-primary" title="Tìm kiếm">';
+        maTim += '  <span class="nhan-esc-tim-kiem" title="Nhấn phím ESC để thu gọn">ESC</span>';
+        maTim += '  <button type="submit" class="btn btn-primary nut-gui-tim-kiem" title="Tìm kiếm" aria-label="Tìm kiếm">';
         maTim += '    <i class="bi bi-search"></i>';
         maTim += '  </button>';
         maTim += '</div>';
@@ -259,11 +311,16 @@ function themThanhTimKiemVaNutYeuThichVaoMenu() {
 
         bieuMauTim.addEventListener('submit', function(e) {
             e.preventDefault();
-            var tuKhoa = document.getElementById('o-tim-kiem-toan-cuc').value.trim();
+            var oInput = document.getElementById('o-tim-kiem-toan-cuc');
+            var tuKhoa = oInput ? oInput.value.trim() : '';
             var oTrangKhoaHoc = document.getElementById('o-tim-kiem-khoa-hoc');
             if (oTrangKhoaHoc) {
                 oTrangKhoaHoc.value = tuKhoa;
                 oTrangKhoaHoc.dispatchEvent(new Event('input'));
+                thanhMenu.classList.remove('dang-mo-rong-tim-kiem');
+                var khung = bieuMauTim.querySelector('.khung-goi-y-tim-kiem');
+                if (khung) khung.classList.add('d-none');
+                if (oInput) oInput.blur();
                 return;
             }
             var duongDanDich = layDuongDanTrang('courses.html');
@@ -281,12 +338,14 @@ function themThanhTimKiemVaNutYeuThichVaoMenu() {
         if (nutMicro) {
             nutMicro.addEventListener('click', function() {
                 khoiChayTimKiemGiongNoi(document.getElementById('o-tim-kiem-toan-cuc'), nutMicro, function(ketQuaGiongNoi) {
+                    if (oTimToanCuc) {
+                        oTimToanCuc.focus();
+                        oTimToanCuc.dispatchEvent(new Event('input'));
+                    }
                     var oTrangKhoaHoc = document.getElementById('o-tim-kiem-khoa-hoc');
                     if (oTrangKhoaHoc) {
                         oTrangKhoaHoc.value = ketQuaGiongNoi;
                         oTrangKhoaHoc.dispatchEvent(new Event('input'));
-                    } else {
-                        window.location.href = layDuongDanTrang('courses.html?q=' + encodeURIComponent(ketQuaGiongNoi));
                     }
                 });
             });
@@ -311,6 +370,98 @@ function themThanhTimKiemVaNutYeuThichVaoMenu() {
     }
 }
 
+function toDamTuKhoaKhongDau(vanBanGoc, tuKhoaGoc) {
+    var goc = String(vanBanGoc || '');
+    var tkSach = String(tuKhoaGoc || '').trim();
+    if (!tkSach) return maHoaHTML(goc);
+    var tkKD = boDauTiengViet(tkSach).replace(/\s+/g, ' ');
+    if (!tkKD) return maHoaHTML(goc);
+
+    var chuoiKD = '';
+    var banDoViTri = [];
+    for (var i = 0; i < goc.length; i++) {
+        var ch = goc.charAt(i);
+        var kyTuKD = ch.normalize ? ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : ch;
+        kyTuKD = kyTuKD.replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase();
+        for (var c = 0; c < kyTuKD.length; c++) {
+            chuoiKD += kyTuKD.charAt(c);
+            banDoViTri.push(i);
+        }
+    }
+
+    var ketQua = '';
+    var viTriGoc = 0;
+    var viTriTim = 0;
+    while (viTriTim < chuoiKD.length) {
+        var khop = chuoiKD.indexOf(tkKD, viTriTim);
+        if (khop === -1) break;
+        var batDauGoc = banDoViTri[khop];
+        var ketThucGoc = banDoViTri[khop + tkKD.length - 1] + 1;
+        if (batDauGoc > viTriGoc) {
+            ketQua += maHoaHTML(goc.slice(viTriGoc, batDauGoc));
+        }
+        ketQua += '<mark class="tu-khoa-khop-tim-kiem">' + maHoaHTML(goc.slice(batDauGoc, ketThucGoc)) + '</mark>';
+        viTriGoc = ketThucGoc;
+        viTriTim = khop + tkKD.length;
+    }
+    if (viTriGoc < goc.length) {
+        ketQua += maHoaHTML(goc.slice(viTriGoc));
+    }
+    return ketQua;
+}
+
+function taoDanhSachTuKhoaGoiY(tuKhoaGoc, tatCaKhoaHoc, ketQuaKhop) {
+    var macDinh = ['Lập trình Web', 'ReactJS', 'JavaScript', 'NodeJS', 'Figma UI/UX'];
+    var tkKD = boDauTiengViet(tuKhoaGoc || '');
+    if (!tkKD) return macDinh;
+
+    var daCo = {};
+    var danhSach = [];
+    function themCum(cum) {
+        var sach = String(cum || '').trim();
+        var khoa = boDauTiengViet(sach);
+        if (!sach || !khoa || daCo[khoa] || danhSach.length >= 5) return;
+        daCo[khoa] = true;
+        danhSach.push(sach);
+    }
+
+    // 1. Ưu tiên chuyên ngành khớp
+    var dsDM = (typeof layTatCaDanhMuc === 'function') ? layTatCaDanhMuc() : [];
+    for (var d = 0; d < dsDM.length; d++) {
+        var tenDM = dsDM[d] && dsDM[d].name ? String(dsDM[d].name) : '';
+        if (tenDM && boDauTiengViet(tenDM).indexOf(tkKD) > -1) {
+            themCum(tenDM);
+        }
+    }
+
+    // 2. Rút gọn cụm từ tiêu biểu từ các khóa học khớp (không cắt cụt sau giới từ/liên từ)
+    var nguon = (Array.isArray(ketQuaKhop) && ketQuaKhop.length > 0) ? ketQuaKhop : tatCaKhoaHoc;
+    var tuCuoiBo = /^(va|voi|cho|tu|tren|trong|cua|den|de|ve|bang|tai|nhu|thuc|co|chuan|nguoi)$/;
+    for (var i = 0; i < nguon.length && danhSach.length < 5; i++) {
+        var ten = String((nguon[i] && nguon[i].title) || '').trim();
+        if (!ten) continue;
+        if (boDauTiengViet(ten).indexOf(tkKD) > -1) {
+            var mangTu = ten.split(/\s+/).slice(0, 4);
+            while (mangTu.length > 2 && tuCuoiBo.test(boDauTiengViet(mangTu[mangTu.length - 1]))) {
+                mangTu.pop();
+            }
+            var cumNgan = mangTu.join(' ').replace(/[:,\-–&]+$/, '').trim();
+            themCum(cumNgan);
+        }
+    }
+
+    // 3. Bổ sung các cụm phổ biến có chứa từ khóa hoặc gợi ý nền
+    for (var m = 0; m < macDinh.length && danhSach.length < 5; m++) {
+        if (boDauTiengViet(macDinh[m]).indexOf(tkKD) > -1) {
+            themCum(macDinh[m]);
+        }
+    }
+    for (var n = 0; n < macDinh.length && danhSach.length < 4; n++) {
+        themCum(macDinh[n]);
+    }
+    return danhSach;
+}
+
 function ganGoiYTimKiemTuDong(oNhap, vungNeo) {
     if (!oNhap || !vungNeo || oNhap.getAttribute('data-da-gan-goi-y') === '1') {
         return;
@@ -318,62 +469,176 @@ function ganGoiYTimKiemTuDong(oNhap, vungNeo) {
     oNhap.setAttribute('data-da-gan-goi-y', '1');
     vungNeo.classList.add('position-relative');
 
+    var laTimKiemMenu = vungNeo.id === 'bieu-mau-tim-kiem-toan-cuc';
+    var laTimKiemTrangKH = vungNeo.id === 'vung-tim-kiem-trang-khoa-hoc';
+    var dungBangHaiCot = laTimKiemMenu || laTimKiemTrangKH;
+    var thanhMenu = laTimKiemMenu ? document.getElementById('thanh-menu-chinh') : null;
+    var nutXoaNhanh = laTimKiemMenu
+        ? document.getElementById('nut-xoa-nhanh-tim-kiem-menu')
+        : (laTimKiemTrangKH ? document.getElementById('nut-xoa-nhanh-tim-kiem-khoa-hoc') : null);
+
     var khungGoiY = document.createElement('div');
-    khungGoiY.className = 'khung-goi-y-tim-kiem shadow-lg border rounded-3 bg-white d-none';
+    khungGoiY.className = dungBangHaiCot
+        ? 'khung-goi-y-tim-kiem khung-goi-y-hai-cot d-none'
+        : 'khung-goi-y-tim-kiem shadow-lg border rounded-3 bg-white d-none';
     vungNeo.appendChild(khungGoiY);
+
+    function capNhatNutXoa() {
+        if (!nutXoaNhanh) return;
+        nutXoaNhanh.classList.toggle('d-none', oNhap.value.trim() === '');
+    }
+
+    function dongBoONhapConLai(giaTriMoi) {
+        if (laTimKiemMenu) {
+            var oTrangKH = document.getElementById('o-tim-kiem-khoa-hoc');
+            if (oTrangKH && oTrangKH.value !== giaTriMoi) {
+                oTrangKH.value = giaTriMoi;
+                var nxKH = document.getElementById('nut-xoa-nhanh-tim-kiem-khoa-hoc');
+                if (nxKH) nxKH.classList.toggle('d-none', giaTriMoi.trim() === '');
+                if (typeof apDungBoLocKhoaHoc === 'function') {
+                    if (typeof trangHienTai !== 'undefined') trangHienTai = 1;
+                    apDungBoLocKhoaHoc();
+                }
+            }
+        } else if (laTimKiemTrangKH) {
+            var oMenu = document.getElementById('o-tim-kiem-toan-cuc');
+            if (oMenu && oMenu.value !== giaTriMoi) {
+                oMenu.value = giaTriMoi;
+                var nxMenu = document.getElementById('nut-xoa-nhanh-tim-kiem-menu');
+                if (nxMenu) nxMenu.classList.toggle('d-none', giaTriMoi.trim() === '');
+            }
+        }
+    }
+
+    function moRongTimKiemMenu() {
+        if (thanhMenu) {
+            thanhMenu.classList.add('dang-mo-rong-tim-kiem');
+        }
+        if (laTimKiemTrangKH) {
+            vungNeo.classList.add('dang-mo-goi-y-trang-kh');
+        }
+    }
 
     function dongGoiY() {
         khungGoiY.classList.add('d-none');
+        if (thanhMenu) {
+            thanhMenu.classList.remove('dang-mo-rong-tim-kiem');
+        }
+        if (laTimKiemTrangKH) {
+            vungNeo.classList.remove('dang-mo-goi-y-trang-kh');
+        }
     }
 
     function hienThiGoiY() {
-        var tuKhoa = boDauTiengViet(oNhap.value);
-        if (tuKhoa === '') {
+        capNhatNutXoa();
+        var tuKhoaTho = oNhap.value.trim();
+        var tuKhoa = boDauTiengViet(tuKhoaTho);
+
+        if (!dungBangHaiCot && tuKhoa === '') {
             dongGoiY();
             return;
         }
+
         var tatCa = typeof layTatCaKhoaHoc === 'function' ? layTatCaKhoaHoc() : [];
+        var dsMo = [];
+        for (var x = 0; x < tatCa.length; x++) {
+            if (!tatCa[x]) continue;
+            if (typeof kiemTraKhoaHocDangMo === 'function' && !kiemTraKhoaHocDangMo(tatCa[x])) continue;
+            dsMo.push(tatCa[x]);
+        }
+
         var ketQua = [];
-        for (var i = 0; i < tatCa.length; i++) {
-            var kh = tatCa[i];
-            if (typeof kiemTraKhoaHocDangMo === 'function' && !kiemTraKhoaHocDangMo(kh)) {
-                continue;
-            }
-            var tenKD = boDauTiengViet(kh.title || '');
-            var gvKD = boDauTiengViet(kh.instructor || '');
-            var dmKD = boDauTiengViet(kh.category || '');
-            if (tenKD.indexOf(tuKhoa) > -1 || gvKD.indexOf(tuKhoa) > -1 || dmKD.indexOf(tuKhoa) > -1) {
-                ketQua.push(kh);
-                if (ketQua.length >= 6) {
-                    break;
+        if (tuKhoa === '') {
+            ketQua = (typeof sapXepTuDongKhoaHoc === 'function') ? sapXepTuDongKhoaHoc(dsMo.slice()) : dsMo.slice();
+        } else {
+            for (var i = 0; i < dsMo.length; i++) {
+                var kh = dsMo[i];
+                var tenKD = boDauTiengViet(kh.title || '');
+                var gvKD = boDauTiengViet(kh.instructor || '');
+                var dmKD = boDauTiengViet(kh.category || '');
+                var cdKD = boDauTiengViet(kh.level || '');
+                if (tenKD.indexOf(tuKhoa) > -1 || gvKD.indexOf(tuKhoa) > -1 || dmKD.indexOf(tuKhoa) > -1 || cdKD.indexOf(tuKhoa) > -1) {
+                    ketQua.push(kh);
                 }
             }
         }
 
-        if (ketQua.length === 0) {
-            khungGoiY.innerHTML = '<div class="p-3 text-center text-muted small">Không tìm thấy khóa học phù hợp với "' + maHoaHTML(oNhap.value.trim()) + '".</div>';
+        var tongKhop = ketQua.length;
+        var hienThiTop = ketQua.slice(0, dungBangHaiCot ? 4 : 6);
+
+        if (!dungBangHaiCot) {
+            if (hienThiTop.length === 0) {
+                khungGoiY.innerHTML = '<div class="p-3 text-center text-muted small">Không tìm thấy khóa học phù hợp với "' + maHoaHTML(tuKhoaTho) + '".</div>';
+                khungGoiY.classList.remove('d-none');
+                return;
+            }
+            var maDon = '';
+            for (var s = 0; s < hienThiTop.length; s++) {
+                var it = hienThiTop[s];
+                var giaS = Number(it.salePrice || 0);
+                var chuoiGiaS = giaS === 0 ? 'Miễn phí' : dinhDangTienVND(giaS);
+                var anhS = kiemTraDuongDanAnToan(it.image, '');
+                var linkS = layDuongDanTrang('course-detail.html?id=' + encodeURIComponent(it.id || ''));
+                maDon += '<a href="' + linkS + '" class="muc-goi-y-tim-kiem d-flex align-items-center gap-2 p-2 text-decoration-none border-bottom" data-ma-khoa-hoc="' + maHoaHTML(it.id) + '">';
+                maDon += '  <img src="' + maHoaHTML(anhS) + '" alt="' + maHoaHTML(it.title) + '" class="rounded anh-goi-y-tim-kiem">';
+                maDon += '  <div class="overflow-hidden flex-grow-1">';
+                maDon += '    <div class="fw-semibold text-dark small text-truncate">' + toDamTuKhoaKhongDau(it.title, tuKhoaTho) + '</div>';
+                maDon += '    <div class="text-muted small text-truncate">' + maHoaHTML(it.category || '') + ' • ' + maHoaHTML(it.instructor || '') + '</div>';
+                maDon += '  </div>';
+                maDon += '  <strong class="small ' + (giaS === 0 ? 'text-success' : 'text-danger') + ' text-nowrap">' + maHoaHTML(chuoiGiaS) + '</strong>';
+                maDon += '</a>';
+            }
+            khungGoiY.innerHTML = maDon;
             khungGoiY.classList.remove('d-none');
             return;
         }
 
-        var maHTML = '';
-        for (var j = 0; j < ketQua.length; j++) {
-            var item = ketQua[j];
-            var giaSo = Number(item.salePrice || 0);
-            var chuoiGia = giaSo === 0 ? 'Miễn phí' : dinhDangTienVND(giaSo);
-            var anh = kiemTraDuongDanAnToan(item.image, '');
-            var link = layDuongDanTrang('course-detail.html?id=' + encodeURIComponent(item.id || ''));
-            maHTML += '<a href="' + link + '" class="muc-goi-y-tim-kiem d-flex align-items-center gap-2 p-2 text-decoration-none border-bottom" data-ma-khoa-hoc="' + maHoaHTML(item.id) + '">';
-            maHTML += '  <img src="' + maHoaHTML(anh) + '" alt="' + maHoaHTML(item.title) + '" class="rounded anh-goi-y-tim-kiem">';
-            maHTML += '  <div class="overflow-hidden flex-grow-1">';
-            maHTML += '    <div class="fw-semibold text-dark small text-truncate">' + maHoaHTML(item.title) + '</div>';
-            maHTML += '    <div class="text-muted small text-truncate">' + maHoaHTML(item.category || '') + ' • ' + maHoaHTML(item.instructor || '') + '</div>';
-            maHTML += '  </div>';
-            maHTML += '  <strong class="small ' + (giaSo === 0 ? 'text-success' : 'text-danger') + ' text-nowrap">' + maHoaHTML(chuoiGia) + '</strong>';
-            maHTML += '</a>';
+        // Bảng kết quả 2 cột đồng bộ cho cả Navbar và Trang Khóa học
+        var tuKhoaGoiY = taoDanhSachTuKhoaGoiY(tuKhoaTho, dsMo, ketQua);
+        var cotTraiHTML = '<div class="goi-y-cot-trai">';
+        cotTraiHTML += '  <div class="goi-y-tieu-de-cot">' + (tuKhoa === '' ? 'Từ khóa phổ biến' : 'Gợi ý từ khóa') + '</div>';
+        cotTraiHTML += '  <div class="goi-y-danh-sach-tu-khoa">';
+        for (var t = 0; t < tuKhoaGoiY.length; t++) {
+            cotTraiHTML += '<button type="button" class="nut-tu-khoa-goi-y" data-tu-khoa="' + maHoaHTML(tuKhoaGoiY[t]) + '"><i class="bi bi-search"></i><span>' + toDamTuKhoaKhongDau(tuKhoaGoiY[t], tuKhoaTho) + '</span></button>';
         }
-        maHTML += '<a href="' + layDuongDanTrang('courses.html?q=' + encodeURIComponent(oNhap.value.trim())) + '" class="d-block text-center py-2 small fw-semibold text-primary text-decoration-none bg-light">Xem tất cả kết quả <i class="bi bi-arrow-right ms-1"></i></a>';
-        khungGoiY.innerHTML = maHTML;
+        cotTraiHTML += '  </div>';
+        cotTraiHTML += '</div>';
+
+        var cotPhaiHTML = '<div class="goi-y-cot-phai">';
+        cotPhaiHTML += '  <div class="goi-y-tieu-de-cot">' + (tuKhoa === '' ? 'Khóa học đề xuất' : 'Khóa học phù hợp (' + tongKhop + ')') + '</div>';
+        if (hienThiTop.length === 0) {
+            cotPhaiHTML += '  <div class="goi-y-trong">Không tìm thấy khóa học phù hợp với "<strong>' + maHoaHTML(tuKhoaTho) + '</strong>".<br><span class="small">Thử gõ từ khóa ngắn hơn như HTML, React, SQL hoặc Figma.</span></div>';
+        } else {
+            cotPhaiHTML += '  <div class="goi-y-danh-sach-khoa-hoc">';
+            for (var j = 0; j < hienThiTop.length; j++) {
+                var item = hienThiTop[j];
+                var giaSo = Number(item.salePrice || 0);
+                var chuoiGia = giaSo === 0 ? 'Miễn phí' : dinhDangTienVND(giaSo);
+                var lopGia = giaSo === 0 ? 'gia-goi-y-mien-phi' : 'gia-goi-y-do';
+                var anh = kiemTraDuongDanAnToan(item.image, '');
+                var link = layDuongDanTrang('course-detail.html?id=' + encodeURIComponent(item.id || ''));
+                cotPhaiHTML += '<a href="' + link + '" class="muc-goi-y-tim-kiem muc-goi-y-hai-cot" data-ma-khoa-hoc="' + maHoaHTML(item.id) + '">';
+                cotPhaiHTML += '  <img src="' + maHoaHTML(anh) + '" alt="' + maHoaHTML(item.title) + '" class="anh-goi-y-tim-kiem-lon">';
+                cotPhaiHTML += '  <div class="noi-dung-goi-y-khoa-hoc">';
+                cotPhaiHTML += '    <div class="ten-khoa-hoc-goi-y">' + toDamTuKhoaKhongDau(item.title, tuKhoaTho) + '</div>';
+                cotPhaiHTML += '    <div class="dong-phu-goi-y">';
+                cotPhaiHTML += '      <div class="thong-tin-phu-trai">';
+                cotPhaiHTML += '        <span class="nhan-cap-do-goi-y">' + maHoaHTML(item.level || 'Cơ bản') + '</span>';
+                cotPhaiHTML += '        <span class="giang-vien-goi-y">' + maHoaHTML(item.instructor || '') + '</span>';
+                cotPhaiHTML += '      </div>';
+                cotPhaiHTML += '      <strong class="' + lopGia + '">' + maHoaHTML(chuoiGia) + '</strong>';
+                cotPhaiHTML += '    </div>';
+                cotPhaiHTML += '  </div>';
+                cotPhaiHTML += '</a>';
+            }
+            cotPhaiHTML += '  </div>';
+            var linkTatCa = layDuongDanTrang(tuKhoaTho !== '' ? ('courses.html?q=' + encodeURIComponent(tuKhoaTho)) : 'courses.html');
+            var nhanTatCa = tuKhoaTho !== '' ? ('Xem tất cả ' + tongKhop + ' kết quả') : 'Xem tất cả 55 khóa học';
+            cotPhaiHTML += '  <a href="' + linkTatCa + '" class="nut-xem-tat-ca-goi-y">' + nhanTatCa + ' <i class="bi bi-arrow-right ms-1"></i></a>';
+        }
+        cotPhaiHTML += '</div>';
+
+        khungGoiY.innerHTML = cotTraiHTML + cotPhaiHTML;
         khungGoiY.classList.remove('d-none');
 
         var cacMuc = khungGoiY.querySelectorAll('.muc-goi-y-tim-kiem');
@@ -385,17 +650,82 @@ function ganGoiYTimKiemTuDong(oNhap, vungNeo) {
                 }
             });
         }
+
+        var cacNutTK = khungGoiY.querySelectorAll('.nut-tu-khoa-goi-y');
+        for (var k = 0; k < cacNutTK.length; k++) {
+            cacNutTK[k].addEventListener('click', function(ev) {
+                ev.preventDefault();
+                ev.stopPropagation();
+                var tkChon = this.getAttribute('data-tu-khoa') || '';
+                oNhap.value = tkChon;
+                oNhap.focus();
+                dongBoONhapConLai(tkChon);
+                if (laTimKiemTrangKH && typeof apDungBoLocKhoaHoc === 'function') {
+                    if (typeof trangHienTai !== 'undefined') trangHienTai = 1;
+                    apDungBoLocKhoaHoc();
+                }
+                hienThiGoiY();
+            });
+        }
+
+        var nutXemTatCa = khungGoiY.querySelector('.nut-xem-tat-ca-goi-y');
+        if (nutXemTatCa && laTimKiemTrangKH) {
+            nutXemTatCa.addEventListener('click', function(ev) {
+                ev.preventDefault();
+                dongGoiY();
+                if (typeof apDungBoLocKhoaHoc === 'function') {
+                    if (typeof trangHienTai !== 'undefined') trangHienTai = 1;
+                    apDungBoLocKhoaHoc();
+                }
+            });
+        }
     }
 
-    oNhap.addEventListener('input', hienThiGoiY);
+    if (nutXoaNhanh) {
+        nutXoaNhanh.addEventListener('click', function(ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            oNhap.value = '';
+            oNhap.focus();
+            dongBoONhapConLai('');
+            if (laTimKiemTrangKH && typeof apDungBoLocKhoaHoc === 'function') {
+                if (typeof trangHienTai !== 'undefined') trangHienTai = 1;
+                apDungBoLocKhoaHoc();
+            }
+            hienThiGoiY();
+        });
+    }
+
+    capNhatNutXoa();
+
+    var hienThiGoiYTre = typeof chongGoiLienTuc === 'function' ? chongGoiLienTuc(hienThiGoiY, 150) : hienThiGoiY;
+    oNhap.addEventListener('input', function() {
+        if (dungBangHaiCot) moRongTimKiemMenu();
+        dongBoONhapConLai(oNhap.value);
+        hienThiGoiYTre();
+    });
     oNhap.addEventListener('focus', function() {
-        if (oNhap.value.trim() !== '') {
+        if (dungBangHaiCot) {
+            moRongTimKiemMenu();
+            hienThiGoiY();
+        } else if (oNhap.value.trim() !== '') {
             hienThiGoiY();
         }
     });
     oNhap.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') {
             dongGoiY();
+            oNhap.blur();
+        }
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && laTimKiemMenu && thanhMenu && thanhMenu.classList.contains('dang-mo-rong-tim-kiem')) {
+            dongGoiY();
+            oNhap.blur();
+        }
+        if (e.key === 'Escape' && laTimKiemTrangKH && vungNeo.classList.contains('dang-mo-goi-y-trang-kh')) {
+            dongGoiY();
+            oNhap.blur();
         }
     });
     document.addEventListener('click', function(e) {
@@ -481,9 +811,7 @@ function moHopThoaiYeuThichChung() {
     }
 
     hienThiNoiDungHopThoaiYeuThich();
-    if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
-        bootstrap.Modal.getOrCreateInstance(hopThoai).show();
-    }
+    moHopThoai(hopThoai);
 }
 
 function hienThiNoiDungHopThoaiYeuThich() {
@@ -518,8 +846,12 @@ function hienThiNoiDungHopThoaiYeuThich() {
         maHTML += '      <strong class="text-danger small">' + maHoaHTML(dinhDangTienVND(kh.salePrice)) + '</strong>';
         maHTML += '    </div>';
         maHTML += '  </div>';
+        var daSoHuuKH = typeof kiemTraDaMuaKhoaHoc === 'function' ? kiemTraDaMuaKhoaHoc(kh.id) : false;
+        var nutHanhDongYeuThich = daSoHuuKH
+            ? '<a href="' + layDuongDanTrang('course-detail.html?id=' + encodeURIComponent(kh.id) + '&autoplay=1') + '" class="btn btn-success btn-sm"><i class="bi bi-play-circle-fill me-1"></i>Vào học ngay</a>'
+            : '<button type="button" class="btn btn-primary btn-sm nut-them-gio-tu-yeu-thich" data-ma-khoa-hoc="' + maAnToan + '"><i class="bi bi-cart-plus me-1"></i>Thêm giỏ</button>';
         maHTML += '  <div class="d-flex gap-2">';
-        maHTML += '    <button type="button" class="btn btn-primary btn-sm nut-them-gio-tu-yeu-thich" data-ma-khoa-hoc="' + maAnToan + '"><i class="bi bi-cart-plus me-1"></i>Thêm giỏ</button>';
+        maHTML += '    ' + nutHanhDongYeuThich;
         maHTML += '    <button type="button" class="btn btn-outline-danger btn-sm nut-bo-yeu-thich-modal" data-ma-khoa-hoc="' + maAnToan + '" title="Bỏ yêu thích"><i class="bi bi-trash"></i></button>';
         maHTML += '  </div>';
         maHTML += '</div>';
@@ -553,7 +885,36 @@ function hienThiNoiDungHopThoaiYeuThich() {
 
 /* === CAP NHAT THANH DIEU HUONG KHI DANG NHAP === */
 
+function khoiPhucNutDangNhapMenu() {
+    var cacDropdown = document.querySelectorAll('.nhom-nut-menu-phai .dropdown[data-edu-auth-dropdown="1"]');
+    for (var i = 0; i < cacDropdown.length; i++) {
+        var dd = cacDropdown[i];
+        var cha = dd.parentElement;
+        if (!cha) continue;
+        var nutDN = document.createElement('a');
+        nutDN.href = layDuongDanTrang('login.html');
+        nutDN.className = 'btn btn-primary';
+        nutDN.textContent = 'Đăng nhập';
+        cha.replaceChild(nutDN, dd);
+    }
+}
+
 function thayNutDangNhapBangDropdown(lopBtn, nhanHTML, tenAnToan, emailAnToan, cacMucHTML) {
+    var khungDaCo = document.querySelector('.nhom-nut-menu-phai .dropdown[data-edu-auth-dropdown="1"]');
+    var mucHTML =
+        '<button class="btn ' + lopBtn + ' dropdown-toggle d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">' +
+        nhanHTML + ' ' + tenAnToan +
+        '</button>' +
+        '<ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 menu-tai-khoan-rong">' +
+        '  <li class="px-3 py-2 border-bottom"><div class="fw-bold small text-dark">' + tenAnToan + '</div><div class="text-muted small">' + emailAnToan + '</div></li>' +
+        cacMucHTML +
+        '</ul>';
+
+    if (khungDaCo) {
+        khungDaCo.innerHTML = mucHTML;
+        return khungDaCo;
+    }
+
     var cacLienKet = document.querySelectorAll('a[href$="login.html"], a[href$="register.html"]');
     for (var i = 0; i < cacLienKet.length; i++) {
         var lienKet = cacLienKet[i];
@@ -563,14 +924,8 @@ function thayNutDangNhapBangDropdown(lopBtn, nhanHTML, tenAnToan, emailAnToan, c
         }
         var khung = document.createElement('div');
         khung.className = 'dropdown';
-        khung.innerHTML =
-            '<button class="btn ' + lopBtn + ' dropdown-toggle d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">' +
-            nhanHTML + ' ' + tenAnToan +
-            '</button>' +
-            '<ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 menu-tai-khoan-rong">' +
-            '  <li class="px-3 py-2 border-bottom"><div class="fw-bold small text-dark">' + tenAnToan + '</div><div class="text-muted small">' + emailAnToan + '</div></li>' +
-            cacMucHTML +
-            '</ul>';
+        khung.setAttribute('data-edu-auth-dropdown', '1');
+        khung.innerHTML = mucHTML;
         cha.replaceChild(khung, lienKet);
         return khung;
     }
@@ -582,11 +937,12 @@ function capNhatThanhMenu() {
     var phienAdmin = kiemTraLaQuanTriVien() ? layQuanTriVienHienTai() : null;
 
     if ((!nguoiDung || !nguoiDung.email) && !phienAdmin) {
+        khoiPhucNutDangNhapMenu();
         return;
     }
 
     if ((!nguoiDung || !nguoiDung.email) && phienAdmin) {
-        var tenAdmin = maHoaHTML(phienAdmin.fullName || 'Quản trị viên');
+        var tenAdmin = 'Quản trị';
         var mucAdmin =
             '<li><a class="dropdown-item py-2 fw-semibold text-primary" href="' + layDuongDanTrang('admin.html') + '"><i class="bi bi-speedometer2 me-2"></i>Mở Admin Dashboard</a></li>' +
             '<li><a class="dropdown-item py-2" href="' + layDuongDanTrang('login.html?mode=add') + '"><i class="bi bi-person-plus me-2 text-success"></i>Đăng nhập tài khoản Học viên</a></li>' +
@@ -597,7 +953,6 @@ function capNhatThanhMenu() {
         if (nutThoatAdmin) {
             nutThoatAdmin.addEventListener('click', function() {
                 xoaQuanTriVienHienTai();
-                datPhienRiengCuaTab('__guest__');
                 luuThongBaoChoChuyenTrang('Đã đăng xuất tài khoản Quản trị viên.', 'info');
                 window.location.href = layDuongDanTrang('index.html');
             });
@@ -622,7 +977,7 @@ function capNhatThanhMenu() {
                 luuThongBaoChoChuyenTrang('Đã đăng xuất tài khoản hiện tại. Đang tiếp tục với tài khoản ' + phienConLai.fullName + '.', 'info');
                 window.location.reload();
             } else {
-                luuThongBaoChoChuyenTrang('Đã đăng xuất khỏi tài khoản thành công.', 'info');
+                luuThongBaoChoChuyenTrang('Đã đăng xuất tài khoản học viên thành công.', 'info');
                 window.location.href = layDuongDanTrang('index.html');
             }
         });
@@ -655,9 +1010,12 @@ function khoiTaoKhungChatHoTroDemo() {
     maChat += '    <button type="submit" class="btn btn-primary btn-sm px-3" title="Gửi tin nhắn"><i class="bi bi-send-fill"></i></button>';
     maChat += '  </form>';
     maChat += '</div>';
-    maChat += '<button type="button" id="nut-mo-khung-chat" class="btn btn-primary rounded-pill shadow-lg px-3 py-2 fw-semibold nut-chat-noi-goc">';
-    maChat += '  <i class="bi bi-chat-dots-fill me-2"></i>Hỗ trợ';
-    maChat += '</button>';
+    maChat += '<div class="nhom-nut-tien-ich-goc" id="nhom-nut-tien-ich-goc">';
+    maChat += '  <button type="button" id="nut-mo-khung-chat" class="btn btn-primary rounded-circle shadow-lg nut-tien-ich-tron nut-chat-noi-goc" aria-label="Hỗ trợ trực tuyến" title="Hỗ trợ trực tuyến">';
+    maChat += '    <i class="bi bi-chat-dots-fill fs-5"></i>';
+    maChat += '    <span class="nhan-goi-y-nut-noi">Hỗ trợ</span>';
+    maChat += '  </button>';
+    maChat += '</div>';
 
     bocChat.innerHTML = maChat;
     document.body.appendChild(bocChat);
@@ -805,28 +1163,124 @@ function xacNhanHanhDongBootstrap(tieuDe, noiDung, hamDongY, hamHuy) {
     var daChonDongY = false;
     nutMoi.addEventListener('click', function() {
         daChonDongY = true;
-        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
-            bootstrap.Modal.getOrCreateInstance(hopThoai).hide();
-        }
+        dongHopThoai(hopThoai);
         if (typeof hamDongY === 'function') {
             hamDongY();
         }
     });
 
     nutHuyMoi.addEventListener('click', function() {
+        dongHopThoai(hopThoai);
         if (!daChonDongY && typeof hamHuy === 'function') {
             hamHuy();
         }
     });
 
-    if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
-        bootstrap.Modal.getOrCreateInstance(hopThoai).show();
-    } else if (typeof hamDongY === 'function') {
-        hamDongY();
+    moHopThoai(hopThoai);
+}
+
+/* === QUAN LY HOP THOAI (MODAL) BANG JAVASCRIPT THUAN (KHONG DUNG BOOTSTRAP JS) === */
+
+function layPhanTuHopThoai(mucTieu) {
+    if (!mucTieu) return null;
+    return (typeof mucTieu === 'string') ? document.getElementById(mucTieu) : mucTieu;
+}
+
+function dongHopThoai(mucTieu) {
+    var hopThoai = layPhanTuHopThoai(mucTieu);
+    if (!hopThoai) return;
+
+    hopThoai.classList.remove('show');
+    hopThoai.style.display = 'none';
+    hopThoai.setAttribute('aria-hidden', 'true');
+    hopThoai.removeAttribute('aria-modal');
+
+    // Xoa nen mo neu khong con hop thoai nao dang mo
+    var conMo = document.querySelector('.modal.show');
+    if (!conMo) {
+        document.body.classList.remove('modal-open');
+        document.body.style.overflow = '';
+        var dsNenMo = document.querySelectorAll('.modal-backdrop');
+        for (var i = 0; i < dsNenMo.length; i++) {
+            if (dsNenMo[i].parentNode) {
+                dsNenMo[i].parentNode.removeChild(dsNenMo[i]);
+            }
+        }
+    }
+
+    // Phat su kien de cac ham don dep (nhu dung dem nguoc OTP) van hoat dong binh thuong
+    try {
+        var suKienDong = new Event('hidden.bs.modal');
+        hopThoai.dispatchEvent(suKienDong);
+    } catch (e) {}
+}
+
+function moHopThoai(mucTieu) {
+    var hopThoai = layPhanTuHopThoai(mucTieu);
+    if (!hopThoai) return;
+
+    // Gan su kien dong (nut X, nut Huy, bam ra ngoai nen mo) 1 lan duy nhat cho moi hop thoai
+    if (!hopThoai.getAttribute('data-da-gan-dong-thuan')) {
+        hopThoai.setAttribute('data-da-gan-dong-thuan', '1');
+        hopThoai.addEventListener('click', function(e) {
+            if (e.target === hopThoai) {
+                dongHopThoai(hopThoai);
+                return;
+            }
+            var nutDong = e.target && e.target.closest ? e.target.closest('[data-bs-dismiss="modal"]') : null;
+            if (nutDong) {
+                e.preventDefault();
+                dongHopThoai(hopThoai);
+            }
+        });
+    }
+
+    // Tao lop nen mo (backdrop) neu chua co
+    if (!document.querySelector('.modal-backdrop')) {
+        var nenMo = document.createElement('div');
+        nenMo.className = 'modal-backdrop fade show';
+        document.body.appendChild(nenMo);
+    }
+
+    document.body.classList.add('modal-open');
+    document.body.style.overflow = 'hidden';
+    hopThoai.style.display = 'block';
+    hopThoai.removeAttribute('aria-hidden');
+    hopThoai.setAttribute('aria-modal', 'true');
+    hopThoai.classList.add('show');
+}
+
+// Bam phim ESC de dong hop thoai dang mo tren cung
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        var dsDangMo = document.querySelectorAll('.modal.show');
+        if (dsDangMo.length > 0) {
+            dongHopThoai(dsDangMo[dsDangMo.length - 1]);
+        }
+    }
+});
+
+function xoaTheThongBaoNgay(theCu) {
+    if (!theCu) {
+        return;
+    }
+    if (theCu._henGioAn) {
+        clearTimeout(theCu._henGioAn);
+        theCu._henGioAn = null;
+    }
+    if (theCu.parentNode) {
+        theCu.parentNode.removeChild(theCu);
     }
 }
 
 function hienThiThongBao(noiDungThongBao, loaiThongBao) {
+    var TOI_DA_THONG_BAO = 2;
+    var THOI_GIAN_AN_MS = 2600;
+    var noiDungSach = String(noiDungThongBao || '').trim();
+    if (!noiDungSach) {
+        return;
+    }
+
     var vungChua = document.getElementById('vung-chua-thong-bao-edu');
     if (!vungChua) {
         vungChua = document.createElement('div');
@@ -849,11 +1303,34 @@ function hienThiThongBao(noiDungThongBao, loaiThongBao) {
     };
     var loaiHopLe = mangLopMau[loaiThongBao] ? loaiThongBao : 'info';
 
+    var danhSachHienTai = vungChua.querySelectorAll('.toast');
+    for (var i = 0; i < danhSachHienTai.length; i++) {
+        var theCu = danhSachHienTai[i];
+        if (theCu.getAttribute('data-toast-msg') === noiDungSach && theCu.getAttribute('data-toast-type') === loaiHopLe) {
+            xoaTheThongBaoNgay(theCu);
+        }
+    }
+    var buocAnToan = 0;
+    while (vungChua.children && vungChua.children.length >= TOI_DA_THONG_BAO && buocAnToan < 10) {
+        var soLuongTruoc = vungChua.children.length;
+        var phanTuDau = vungChua.firstElementChild || vungChua.children[0];
+        if (!phanTuDau) {
+            break;
+        }
+        xoaTheThongBaoNgay(phanTuDau);
+        if (vungChua.children.length >= soLuongTruoc) {
+            break;
+        }
+        buocAnToan += 1;
+    }
+
     var theThongBao = document.createElement('div');
     theThongBao.className = 'toast align-items-center border-0 shadow ' + mangLopMau[loaiHopLe];
     theThongBao.setAttribute('role', 'alert');
     theThongBao.setAttribute('aria-live', 'assertive');
     theThongBao.setAttribute('aria-atomic', 'true');
+    theThongBao.setAttribute('data-toast-msg', noiDungSach);
+    theThongBao.setAttribute('data-toast-type', loaiHopLe);
 
     var khayNoiDung = document.createElement('div');
     khayNoiDung.className = 'd-flex';
@@ -866,7 +1343,7 @@ function hienThiThongBao(noiDungThongBao, loaiThongBao) {
     thanThongBao.appendChild(bieuTuong);
 
     var doanChu = document.createElement('div');
-    doanChu.textContent = String(noiDungThongBao || '');
+    doanChu.textContent = noiDungSach;
     thanThongBao.appendChild(doanChu);
 
     var nutDong = document.createElement('button');
@@ -875,40 +1352,33 @@ function hienThiThongBao(noiDungThongBao, loaiThongBao) {
     nutDong.setAttribute('data-bs-dismiss', 'toast');
     nutDong.setAttribute('aria-label', 'Đóng');
 
+    nutDong.addEventListener('click', function() {
+        xoaTheThongBaoNgay(theThongBao);
+    });
+
     khayNoiDung.appendChild(thanThongBao);
     khayNoiDung.appendChild(nutDong);
     theThongBao.appendChild(khayNoiDung);
     vungChua.appendChild(theThongBao);
 
-    if (typeof bootstrap !== 'undefined' && bootstrap.Toast) {
-        var doiTuongToast = new bootstrap.Toast(theThongBao, { delay: 3500 });
-        doiTuongToast.show();
-        theThongBao.addEventListener('hidden.bs.toast', function() {
-            if (theThongBao.parentNode) {
-                theThongBao.parentNode.removeChild(theThongBao);
-            }
-        });
-    } else {
-        theThongBao.classList.add('show');
-        setTimeout(function() {
-            if (theThongBao.parentNode) {
-                theThongBao.parentNode.removeChild(theThongBao);
-            }
-        }, 3500);
-    }
+    // Hien thi thong bao bang JS thuan va tu an sau THOI_GIAN_AN_MS
+    theThongBao.classList.add('show');
+    theThongBao._henGioAn = setTimeout(function() {
+        xoaTheThongBaoNgay(theThongBao);
+    }, THOI_GIAN_AN_MS);
 }
 
 function luuThongBaoChoChuyenTrang(noiDungThongBao, loaiThongBao) {
-    luuDuLieuJSON('EDU_PENDING_TOAST', {
+    luuDuLieuJSON('thongBaoCho', {
         noiDung: String(noiDungThongBao || ''),
         loai: loaiThongBao || 'info'
     });
 }
 
 function kiemTraVaHienThiThongBaoCho() {
-    var thongBaoCho = docDuLieuJSON('EDU_PENDING_TOAST', null);
+    var thongBaoCho = docDuLieuJSON('thongBaoCho', null);
     if (thongBaoCho && thongBaoCho.noiDung) {
-        xoaDuLieuKho('EDU_PENDING_TOAST');
+        xoaDuLieuKho('thongBaoCho');
         hienThiThongBao(thongBaoCho.noiDung, thongBaoCho.loai || 'info');
     }
 }
@@ -975,17 +1445,45 @@ function ganSuKienDongBoNhieuTab() {
         if (!e || !e.key) {
             return;
         }
-        if (e.key === 'EDU_CART_ITEMS' || e.key === 'EDU_PURCHASES') {
+        if (e.key.indexOf('gioHang') === 0 || e.key === 'donHang') {
             capNhatHuyHieuGioHang();
         }
-        if (e.key === 'EDU_FAVORITES') {
+        if (e.key.indexOf('yeuThich') === 0) {
             capNhatChiSoHeader();
             var hopYeuThich = document.getElementById('hop-thoai-yeu-thich-chung');
             if (hopYeuThich && hopYeuThich.classList.contains('show')) {
                 hienThiNoiDungHopThoaiYeuThich();
             }
         }
-        if (e.key === 'EDU_CURRENT_USER' || e.key === 'EDU_CURRENT_ADMIN' || e.key === 'EDU_ACTIVE_SESSIONS' || e.key === 'EDU_USERS' || e.key === 'EDU_COURSES' || e.key === 'EDU_PURCHASES' || e.key === 'EDU_ANALYTICS_LOGS' || e.key === 'EDU_REVIEWS' || e.key === 'EDU_CONTACTS' || e.key === 'EDU_CATEGORIES' || e.key === 'EDU_COUPONS' || e.key === 'EDU_FAVORITES' || e.key === 'EDU_RECENT_VIEWED' || e.key === 'EDU_FEATURED_CONFIG' || e.key === 'EDU_VIEW_LOGS' || e.key === 'EDU_CART_LOGS') {
+        var duongDanTab = String(window.location.pathname || '').toLowerCase();
+        var laTrangAdminTab = (duongDanTab.indexOf('admin.html') > -1 || duongDanTab.indexOf('admin-login.html') > -1);
+
+        // Tách biệt hoàn toàn phiên Học viên và phiên Admin giữa các tab:
+        // - Tab Admin chỉ quan tâm admin, không bị đăng xuất khi tab Học viên đăng xuất
+        // - Tab Học viên chỉ quan tâm user / phienDangNhap, không bị đăng xuất khi tab Admin đăng xuất
+        if (e.key === 'user' || e.key === 'phienDangNhap') {
+            if (!laTrangAdminTab) {
+                kiemTraQuyenTruyCapQuanTriNgay();
+                capNhatThanhMenu();
+                capNhatChiSoHeader();
+                if (typeof capNhatGiaoDienKhiDongBoTab === 'function') {
+                    capNhatGiaoDienKhiDongBoTab(e.key);
+                }
+            }
+            return;
+        }
+        if (e.key === 'admin') {
+            if (laTrangAdminTab) {
+                kiemTraQuyenTruyCapQuanTriNgay();
+            } else {
+                var userTab = layNguoiDungHienTai();
+                if (!userTab || !userTab.email) {
+                    capNhatThanhMenu();
+                }
+            }
+            return;
+        }
+        if (e.key === 'taiKhoan' || e.key === 'khoaHoc' || e.key === 'donHang' || e.key === 'nhatKyPhanTich' || e.key === 'danhGia' || e.key === 'lienHe' || e.key === 'danhMuc' || e.key === 'maGiamGia' || e.key.indexOf('yeuThich') === 0 || e.key.indexOf('tienDo') === 0 || e.key === 'daXem' || e.key === 'cauHinhNoiBat' || e.key === 'nhatKyLuotXem' || e.key === 'nhatKyThemGio') {
             kiemTraQuyenTruyCapQuanTriNgay();
             if (typeof capNhatGiaoDienKhiDongBoTab === 'function') {
                 capNhatGiaoDienKhiDongBoTab(e.key);
@@ -1039,6 +1537,11 @@ function ganSuKienDangNhapGoogleChung() {
     nutGoogle.setAttribute('data-da-gan-google', '1');
 
     nutGoogle.addEventListener('click', function() {
+        var dangChayFile = Boolean(window.location && window.location.protocol === 'file:');
+        if (dangChayFile) {
+            moHopThoaiChonTaiKhoanGoogle();
+            return;
+        }
         var clientId = layGoogleClientIdHieuLuc();
         if (clientId !== '' && khoiChayPopupGoogleThat(clientId)) {
             return;
@@ -1086,7 +1589,7 @@ function moHopThoaiChonTaiKhoanGoogle() {
 
         var dangChayFile = Boolean(window.location && window.location.protocol === 'file:');
         var canhBaoFile = dangChayFile
-            ? '<div class="alert alert-warning small py-2 mb-3"><i class="bi bi-exclamation-triangle-fill me-1"></i>Bạn đang mở bằng <strong>file://</strong> nên Google chặn cửa sổ đăng nhập thật. Hãy mở bằng <strong>VS Code Live Server</strong> (http://127.0.0.1:5500).</div>'
+            ? '<div class="alert alert-warning small py-2 mb-3 text-dark"><i class="bi bi-info-circle-fill me-1"></i><strong>Đang mở qua giao thức file:///</strong> nên trình duyệt chặn cửa sổ Google OAuth thật.<br>• Để dùng Google OAuth thật: mở bằng <strong>VS Code Live Server</strong> (<code>http://127.0.0.1:5500</code>).<br>• Hoặc chọn tài khoản cục bộ ngay bên dưới để kiểm thử nhanh.</div>'
             : '';
 
         var ma = '';
@@ -1154,9 +1657,7 @@ function moHopThoaiChonTaiKhoanGoogle() {
     hienThiDanhSachGoogle();
     var formCu = document.getElementById('bieu-mau-tai-khoan-google-moi');
     if (formCu) formCu.classList.add('d-none');
-    if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
-        bootstrap.Modal.getOrCreateInstance(hopThoai).show();
-    }
+    moHopThoai(hopThoai);
 }
 
 function hienThiDanhSachGoogle() {
@@ -1199,7 +1700,7 @@ function thucHienDangNhapGoogle(hoTen, email, anhDaiDien) {
         return;
     }
 
-    var ketQuaDoc = docDuLieuJSONCoTrangThai('EDU_USERS', true);
+    var ketQuaDoc = docDuLieuJSONCoTrangThai('taiKhoan', true);
     var danhSach = ketQuaDoc.duLieu.slice();
     var taiKhoan = null;
     var viTriTaiKhoan = -1;
@@ -1241,7 +1742,7 @@ function thucHienDangNhapGoogle(hoTen, email, anhDaiDien) {
             createdAt: new Date().toLocaleDateString('vi-VN')
         };
         danhSach.push(taiKhoan);
-        luuDuLieuJSON('EDU_USERS', danhSach);
+        luuDuLieuJSON('taiKhoan', danhSach);
     } else {
         var canCapNhatTaiKhoan = false;
         if (!taiKhoan.googleLinked) {
@@ -1258,7 +1759,7 @@ function thucHienDangNhapGoogle(hoTen, email, anhDaiDien) {
         }
         if (canCapNhatTaiKhoan && viTriTaiKhoan >= 0) {
             danhSach[viTriTaiKhoan] = taiKhoan;
-            luuDuLieuJSON('EDU_USERS', danhSach);
+            luuDuLieuJSON('taiKhoan', danhSach);
         }
     }
 
@@ -1275,11 +1776,10 @@ function thucHienDangNhapGoogle(hoTen, email, anhDaiDien) {
         rememberSession: true
     };
     themHoacCapNhatPhienNguoiDung(phien);
-    var soLoc = locBoKhoaHocDaSoHuuKhoiGio();
-    var ghiChu = soLoc > 0 ? (' (Đã lọc ' + soLoc + ' khóa học đã sở hữu).') : '';
+    locBoKhoaHocDaSoHuuKhoiGio();
     var thongDiep = laTaiKhoanMoi
-        ? ('Đã tạo tài khoản và đăng nhập Google thành công! Chào mừng ' + phien.fullName + '.')
-        : ('Đăng nhập Google thành công! Chào mừng ' + phien.fullName + ' quay lại.' + ghiChu);
+        ? ('Đã tạo tài khoản và đăng nhập thành công! Chào mừng học viên ' + phien.fullName + '.')
+        : ('Đăng nhập thành công! Chào mừng học viên ' + phien.fullName + ' quay trở lại.');
     luuThongBaoChoChuyenTrang(thongDiep, 'success');
     var duongDanQuayLai = layVaXoaDuongDanQuayLai();
     window.location.href = duongDanQuayLai ? duongDanQuayLai : layDuongDanTrang('index.html');

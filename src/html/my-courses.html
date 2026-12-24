@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- TỆP: src/html/my-courses.html | Trang Khóa học của tôi: Quản lý khóa đã kích hoạt, theo dõi tiến độ, xem/in chứng chỉ A4 ngang và lịch sử giao dịch -->
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -6,7 +7,7 @@
     <title>Khóa Học Của Tôi - EduCourses</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
@@ -14,6 +15,7 @@
 </head>
 <body class="bg-light">
 
+    <!-- PHẦN ĐẦU TRANG & THANH ĐIỀU HƯỚNG -->
     <header class="sticky-top">
         <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm thanh-dieu-huong">
             <div class="container thanh-menu-dau-trang">
@@ -50,19 +52,20 @@
         </nav>
     </header>
 
+    <!-- PHẦN NỘI DUNG CHÍNH -->
     <main class="py-5">
         <div class="container">
-            <section class="tieu-de-khu-vuc-flex mb-4">
+            <section class="tieu-de-khu-vuc-flex khung-tieu-de-khoa-hoc-cua-toi mb-4">
                 <div>
                     <h1 class="h2 fw-bold mb-1"><i class="bi bi-journal-check text-primary me-2"></i>Khóa Học Của Tôi & Lịch Sử Đơn Hàng</h1>
                     <p class="text-muted mb-0">Hiển thị các khóa học bạn đã đăng ký thực tế, xem bài giảng video và tra cứu hóa đơn</p>
                 </div>
-                <div class="nhom-nut-banner-chinh">
+                <div class="nhom-nut-banner-chinh nhom-nut-khoa-hoc-cua-toi">
                     <a href="profile.html" class="btn btn-outline-primary fw-semibold">
-                        <i class="bi bi-person-vcard me-1"></i>Hồ sơ cá nhân
+                        <i class="bi bi-person-vcard me-2"></i>Hồ sơ cá nhân
                     </a>
                     <a href="courses.html" class="btn btn-primary fw-semibold">
-                        <i class="bi bi-plus-circle me-1"></i>Đăng ký thêm khóa học
+                        <i class="bi bi-plus-circle me-2"></i>Đăng ký thêm khóa học
                     </a>
                 </div>
             </section>
@@ -76,15 +79,15 @@
                 <div class="card-body p-4">
                     <h4 class="fw-bold mb-3">2. Lịch sử giao dịch thực tế</h4>
                     <div class="table-responsive">
-                        <table class="table table-hover align-middle mb-0">
+                        <table class="table table-hover align-middle mb-0 bang-lich-su-giao-dich">
                             <thead class="table-light">
                                 <tr>
-                                    <th class="py-3">Mã đơn hàng</th>
-                                    <th class="py-3">Thời gian đặt</th>
-                                    <th class="py-3">Khóa học đã mua</th>
-                                    <th class="py-3">Phương thức</th>
-                                    <th class="py-3">Tổng tiền</th>
-                                    <th class="py-3">Trạng thái</th>
+                                    <th class="py-3 col-ma-don">Mã đơn hàng</th>
+                                    <th class="py-3 col-thoi-gian">Thời gian đặt</th>
+                                    <th class="py-3 col-khoa-hoc">Khóa học đã mua</th>
+                                    <th class="py-3 col-phuong-thuc">Phương thức</th>
+                                    <th class="py-3 col-tong-tien">Tổng tiền</th>
+                                    <th class="py-3 col-trang-thai">Trạng thái</th>
                                 </tr>
                             </thead>
                             <tbody id="bang-lich-su-don-hang"></tbody>
@@ -123,13 +126,13 @@
 
     <!-- Modal Chứng nhận hoàn thành khóa học -->
     <div class="modal fade" id="hop-thoai-chung-nhan" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-dialog modal-dialog-centered hop-thoai-chung-nhan-dialog">
                 <div class="modal-content border-0 shadow">
-                    <div class="modal-header bg-warning text-dark">
-                        <h5 class="modal-title fw-bold"><i class="bi bi-award-fill me-2"></i>Chứng nhận hoàn thành khóa học</h5>
+                    <div class="modal-header bg-warning text-dark py-2 px-3">
+                        <h5 class="modal-title fw-bold fs-6"><i class="bi bi-award-fill me-2"></i>Chứng nhận hoàn thành khóa học</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
                     </div>
-                    <div class="modal-body p-3 p-md-4 bg-light">
+                    <div class="modal-body p-2 p-md-3 bg-light hop-thoai-chung-nhan-than">
                         <div class="khung-chung-chi-in chung-nhan-coursera">
                             <div class="chung-nhan-vien-trong">
                                 <div class="chung-nhan-goc goc-tl" aria-hidden="true"></div>
@@ -141,22 +144,22 @@
 
                                 <div class="chung-nhan-trai">
                                     <div>
-                                        <div class="d-flex align-items-center gap-2 mb-3">
-                                            <img src="../assets/images/logo-chinh.svg" alt="EduCourses" style="height:34px;width:auto;">
-                                            <strong class="fs-5 text-primary" style="font-family:var(--font-family-base);">EduCourses</strong>
+                                        <div class="d-flex align-items-center gap-2 mb-2">
+                                            <img src="../assets/images/logo-chinh.svg" alt="EduCourses" class="chung-nhan-logo">
+                                            <strong class="chung-nhan-thuong-hieu text-primary">EduCourses</strong>
                                         </div>
-                                        <div class="chung-nhan-meta mb-3">
+                                        <div class="chung-nhan-meta mb-2">
                                             <div>Thời gian bắt đầu học: <strong id="chung-nhan-ngay-bat-dau"></strong></div>
                                             <div>Ngày hoàn thành: <strong id="chung-nhan-ngay-cap"></strong></div>
                                             <div>Thời lượng: <strong id="chung-nhan-thoi-luong">0 giờ học</strong></div>
                                             <div>Giảng viên: <strong id="chung-nhan-giang-vien"></strong></div>
                                         </div>
                                         <h4 id="chung-nhan-ten-hoc-vien" class="chung-nhan-ten-hv">HỌC VIÊN</h4>
-                                        <p class="small text-secondary mb-1">đã hoàn thành xuất sắc khóa học</p>
+                                        <p class="chung-nhan-dan-nhap text-secondary mb-1">đã hoàn thành xuất sắc khóa học</p>
                                         <h5 id="chung-nhan-ten-khoa-hoc" class="chung-nhan-ten-khoa">Tên khóa học</h5>
-                                        <p class="small text-secondary mb-0">khóa học trực tuyến cung cấp bởi EduCourses • Đã hoàn thành toàn bộ bài giảng và đánh giá cuối khóa</p>
+                                        <p class="chung-nhan-mo-ta text-secondary mb-0">khóa học trực tuyến cung cấp bởi EduCourses • Đã hoàn thành toàn bộ bài giảng và đánh giá cuối khóa</p>
                                     </div>
-                                    <div>
+                                    <div class="chung-nhan-khoi-ky">
                                         <div class="chung-nhan-chu-ky-tay">Hồ Thế Lộc</div>
                                         <div class="chung-nhan-duong-ky">
                                             <strong>Đại diện EduCourses</strong><br>
@@ -167,11 +170,11 @@
 
                                 <div class="chung-nhan-phai">
                                     <div class="chung-nhan-ruy-bang">
-                                        <div class="fw-bold text-uppercase small" style="letter-spacing:0.08em;color:#334155;">CHỨNG CHỈ<br>KHÓA HỌC</div>
+                                        <div class="fw-bold text-uppercase chung-nhan-tieu-de-ruy-bang">CHỨNG CHỈ<br>KHÓA HỌC</div>
                                         <div class="chung-nhan-con-dau" aria-label="Dấu chứng nhận EduCourses">
-                                            <div class="text-uppercase fw-bold" style="font-size:0.46rem;letter-spacing:0.06em;color:#475569;">EDUCATION FOR EVERYONE</div>
-                                            <div class="fw-bold text-primary my-1" style="font-size:0.82rem;">educourses</div>
-                                            <div class="text-uppercase" style="font-size:0.46rem;color:#64748b;">COURSE CERTIFICATE</div>
+                                            <div class="text-uppercase fw-bold chung-nhan-dau-phu">EDUCATION FOR EVERYONE</div>
+                                            <div class="fw-bold text-primary chung-nhan-dau-chinh">educourses</div>
+                                            <div class="text-uppercase chung-nhan-dau-phu">COURSE CERTIFICATE</div>
                                         </div>
                                     </div>
                                     <div class="chung-nhan-xac-minh">
@@ -183,9 +186,9 @@
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
-                        <button type="button" id="nut-in-chung-nhan" class="btn btn-primary fw-semibold">
+                    <div class="modal-footer py-2 px-3">
+                        <button type="button" class="btn btn-outline-secondary btn-sm px-3" data-bs-dismiss="modal">Đóng</button>
+                        <button type="button" id="nut-in-chung-nhan" class="btn btn-primary btn-sm px-3 fw-semibold">
                             <i class="bi bi-printer me-1"></i>In / Lưu PDF
                         </button>
                     </div>
@@ -193,6 +196,7 @@
             </div>
         </div>
 
+<!-- PHẦN CHÂN TRANG (FOOTER) -->
 <footer class="chan-trang bg-dark text-light pt-5 pb-4 mt-auto border-top">
         <div class="container">
             <div class="bo-cuc-chan-trang">
@@ -204,13 +208,10 @@
                         Nền tảng học lập trình và công nghệ thông tin trực tuyến thực chiến. Cung cấp lộ trình bài bản, video bài giảng chất lượng cao và kích hoạt khóa học tự động 24/7.
                     </p>
                     <div class="nhom-mang-xa-hoi-chan-trang">
-                        <a href="https://facebook.com" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm" title="Facebook">
-                            <i class="bi bi-facebook me-1"></i>Facebook
-                        </a>
-                        <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm" title="GitHub">
+                        <a href="https://github.com/holoc2021tv/csn-da24ttc-hotheloc-webbankhoahoc-frontend" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm" title="GitHub">
                             <i class="bi bi-github me-1"></i>GitHub
                         </a>
-                        <a href="https://zalo.me" target="_blank" rel="noopener" class="btn btn-outline-info btn-sm" title="Zalo: 0372765126">
+                        <a href="https://zalo.me/0372765126" target="_blank" rel="noopener" class="btn btn-outline-info btn-sm" title="Zalo: 0372765126">
                             <i class="bi bi-chat-dots-fill me-1"></i>Zalo: 0372765126
                         </a>
                     </div>
@@ -225,7 +226,7 @@
                         <li class="mb-2"><a href="contact.html" class="text-secondary text-decoration-none"><i class="bi bi-chevron-right me-1"></i>Liên hệ &amp; hỗ trợ</a></li>
                     </ul>
                     <div class="small text-secondary mb-1">
-                        <i class="bi bi-telephone-fill text-success me-2"></i>SĐT/Zalo: <a href="https://zalo.me" target="_blank" rel="noopener" class="text-light fw-semibold text-decoration-none">0372765126</a>
+                        <i class="bi bi-telephone-fill text-success me-2"></i>SĐT/Zalo: <a href="https://zalo.me/0372765126" target="_blank" rel="noopener" class="text-light fw-semibold text-decoration-none">0372765126</a>
                     </div>
                     <div class="small text-secondary">
                         <i class="bi bi-envelope-fill text-danger me-2"></i>Email: <a href="mailto:holoc2021.tv@gmail.com" class="text-light fw-semibold text-decoration-none">holoc2021.tv@gmail.com</a>
@@ -246,6 +247,7 @@
         </div>
     </footer>
 
+    <!-- NẠP THƯ VIỆN & KỊCH BẢN JAVASCRIPT -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/storage.js"></script>
     <script src="../js/data.js"></script>

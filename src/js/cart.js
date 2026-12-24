@@ -1,7 +1,10 @@
-/**
- * TỆP: src/js/cart.js
- * NHIỆM VỤ: Quản lý giỏ hàng trong LocalStorage (EDU_CART_ITEMS), đồng bộ giá mới nhất và chuyển sang trang thanh toán.
- */
+/*
+  TỆP: src/js/cart.js
+  VAI TRÒ: Điều khiển Trang Giỏ hàng (cart.html).
+  CHỨC NĂNG CHÍNH:
+    - Tự động lọc bỏ khóa học học viên đã sở hữu khỏi giỏ hàng trước khi hiển thị.
+    - Đồng bộ giá bán mới nhất, cập nhật tổng tiền tạm tính và đồng bộ đa tab thời gian thực.
+*/
 
 document.addEventListener('DOMContentLoaded', function() {
     capNhatHuyHieuGioHang();
@@ -51,6 +54,13 @@ function hienThiBangGioHang() {
 
     if (!thanBang) {
         return;
+    }
+
+    if (typeof locBoKhoaHocDaSoHuuKhoiGio === 'function') {
+        var soDaLoc = locBoKhoaHocDaSoHuuKhoiGio();
+        if (soDaLoc > 0 && typeof hienThiThongBao === 'function') {
+            hienThiThongBao('Đã tự động bỏ ' + soDaLoc + ' khóa học bạn đã sở hữu khỏi giỏ hàng.', 'info');
+        }
     }
 
     var danhSachGioHang = layGioHang();
@@ -126,4 +136,10 @@ function xuLyXoaKhoiGioHang(maKhoaHoc) {
         hienThiBangGioHang();
         hienThiThongBao('Đã xóa khóa học khỏi giỏ hàng!', 'info');
     });
+}
+
+function capNhatGiaoDienKhiDongBoTab(khoaThayDoi) {
+    if (String(khoaThayDoi || '').indexOf('gioHang') === 0 || khoaThayDoi === 'donHang' || khoaThayDoi === 'khoaHoc') {
+        hienThiBangGioHang();
+    }
 }
