@@ -995,6 +995,24 @@ html.edu-auth-hydrating .nhom-nut-menu-phai > a[href*="login.html"] {
     min-width: 270px;
 }
 
+/* Hiển thị bảng tài khoản ở giữa màn hình khi mở trên điện thoại. */
+@media (max-width: 767.98px) {
+    .menu-tai-khoan-rong.show {
+        position: fixed !important;
+        top: 50% !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: 50% !important;
+        width: min(320px, calc(100vw - 32px));
+        min-width: 0;
+        max-width: calc(100vw - 32px);
+        max-height: calc(100dvh - 32px);
+        margin: 0 !important;
+        overflow-y: auto;
+        transform: translate(-50%, -50%) !important;
+    }
+}
+
 .anh-khoa-hoc-nho {
     width: 68px;
     height: 48px;
@@ -5235,16 +5253,5 @@ html {
 @media (hover: hover) {
     .the-khoa-hoc:hover {
         transform: translateY(-4px) !important;
-    }
-}
-
-/* Giữ menu tài khoản gọn trong khung nhìn điện thoại. */
-@media (max-width: 575.98px) {
-    .nhom-nut-menu-phai .menu-tai-khoan-rong {
-        min-width: 0;
-        width: min(270px, calc(100vw - 24px));
-        max-width: calc(100vw - 24px);
-        right: 0;
-        left: auto;
     }
 }
