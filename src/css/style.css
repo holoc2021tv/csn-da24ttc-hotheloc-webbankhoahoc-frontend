@@ -2972,10 +2972,16 @@ main .sticky-top,
 }
 
 @media (max-width: 767.98px) {
+    #trinh-chieu-banner-chinh {
+        display: flex;
+        flex-direction: column;
+    }
+
     .hero-banner-moi .carousel-inner {
+        order: 1;
         height: auto;
-        aspect-ratio: 1.85 / 1;
-        min-height: 210px;
+        aspect-ratio: 3480 / 1088;
+        min-height: 0;
     }
 
     .hero-banner-moi .carousel-item,
@@ -2986,8 +2992,8 @@ main .sticky-top,
     }
 
     .anh-banner-full {
-        object-fit: cover;
-        object-position: left center;
+        object-fit: contain;
+        object-position: center;
     }
 
     .nut-chuyen-banner {
@@ -3003,13 +3009,26 @@ main .sticky-top,
     }
 
     #trinh-chieu-banner-chinh .carousel-indicators {
-        bottom: 6px;
-        gap: 0.35rem;
+        order: 2;
+        position: static;
+        margin: 0;
+        padding: 8px 0 6px;
+        gap: 0.45rem;
+        justify-content: center;
+        background-color: #ffffff;
     }
 
     #trinh-chieu-banner-chinh .carousel-indicators button {
         width: 8px;
         height: 8px;
+        border: 0;
+        background-color: #cbd5e1;
+        opacity: 1;
+    }
+
+    #trinh-chieu-banner-chinh .carousel-indicators button.active {
+        background-color: #329DD2;
+        transform: scale(1.2);
     }
 
     /* Thu gọn khối Danh mục chuyên ngành trên điện thoại cho cân đối với Banner */
