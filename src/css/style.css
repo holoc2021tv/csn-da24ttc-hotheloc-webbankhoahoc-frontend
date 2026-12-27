@@ -5237,3 +5237,14 @@ html {
         transform: translateY(-4px) !important;
     }
 }
+
+/* Giữ menu tài khoản gọn trong khung nhìn điện thoại. */
+@media (max-width: 575.98px) {
+    .nhom-nut-menu-phai .menu-tai-khoan-rong {
+        min-width: 0;
+        width: min(270px, calc(100vw - 24px));
+        max-width: calc(100vw - 24px);
+        right: 0;
+        left: auto;
+    }
+}
