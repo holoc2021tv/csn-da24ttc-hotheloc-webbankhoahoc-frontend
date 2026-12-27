@@ -13,7 +13,7 @@
   </p>
 
   <p>
-    <a href="https://holoc2021tv.github.io/csn-da24ttc-hotheloc-webbankhoahoc-frontend/"><strong>Xem Website Trực Tuyến (Live Demo)</strong></a>
+    <a href="https://holoc2021tv.github.io/csn-da24ttc-hotheloc-webbankhoahoc-frontend/"><strong>Xem Website Trực Tuyến</strong></a>
     &nbsp;·&nbsp;
     <a href="thesis/pdf/baocao_CSN.pdf">Báo cáo Đồ án (PDF)</a>
     &nbsp;·&nbsp;
@@ -31,7 +31,6 @@
 
 ### Thông tin đồ án
 
-| Hạng mục | Thông tin chi tiết |
 | :--- | :--- |
 | **Tên đề tài** | Thiết kế front-end cho Website bán khóa học |
 | **Tên sản phẩm** | **EduCourses** — Website bán khóa học trực tuyến thuần Front-end |
@@ -42,11 +41,11 @@
 
 ### Mục lục nhanh
 
-[1. Giới thiệu đề tài (Đề cương chi tiết)](#1-giới-thiệu-đề-tài-theo-đề-cương-chi-tiết) · [2. Công nghệ sử dụng](#2-công-nghệ-sử-dụng) · [3. Kết quả đạt được](#3-kết-quả-đạt-được) · [4. Cấu trúc thư mục](#4-cấu-trúc-thư-mục-dự-án) · [5. Hướng dẫn Clone & Chạy cục bộ](#5-hướng-dẫn-clone-cài-đặt--chạy-cục-bộ)
+[1. Giới thiệu đề tài (Đề cương chi tiết)] · [2. Công nghệ sử dụng](#2-công-nghệ-sử-dụng) · [3. Kết quả đạt được](#3-kết-quả-đạt-được) · [4. Cấu trúc thư mục](#4-cấu-trúc-thư-mục-dự-án) · [5. Hướng dẫn Clone & Chạy cục bộ](#5-hướng-dẫn-clone-cài-đặt--chạy-cục-bộ)
 
 ---
 
-## 1. Giới thiệu đề tài *(theo Đề cương chi tiết)*
+## 1. Giới thiệu đề tài
 
 ### 1.1. Tính cấp thiết của đề tài
 
@@ -110,7 +109,7 @@ Trong website bán khóa học, giao diện là điểm tiếp xúc trực tiế
 
 ## 3. Kết quả đạt được
 
-### 3.1. Tổng quan quy mô sản phẩm *(kiểm chứng trực tiếp từ mã nguồn)*
+### 3.1. Tổng quan quy mô sản phẩm
 
 | Thành phần | Số liệu thực tế | Chi tiết kiểm chứng |
 | :--- | :---: | :--- |
@@ -124,14 +123,14 @@ Trong website bán khóa học, giao diện là điểm tiếp xúc trực tiế
 
 ### 3.2. Các chức năng đã hoàn thiện theo 2 phân hệ chính
 
-#### A. Phân hệ Trang Học viên (`11` trang HTML5)
+#### A. Phân hệ Trang Học viên
 - **Trang chủ & Khám phá (`index.html`, `courses.html`):** Thanh thông báo chạy ngang, 3 slide Hero Banner có liên kết trực tiếp, 6 chuyên ngành (`55` khóa học), 4 nhóm khóa học; thanh tìm kiếm mở rộng 2 cột hỗ trợ tiếng Việt không dấu, tìm bằng giọng nói, phím `Esc`; lọc đa tiêu chí (chuyên ngành, cấp độ, mức giá, sắp xếp, phân trang) và nút *"Đặt lại bộ lọc"* tự xóa tham số URL.
 - **Chi tiết khóa học, Học thử & Đánh giá (`course-detail.html`):** Lộ trình học 4 giai đoạn, trình phát video YouTube nhúng (tự đổi nhãn *"Xem video học thử"* / *"Xem video bài giảng"* theo quyền sở hữu), xử lý an toàn mã khóa học không tồn tại (`?id=KH999`), lưu yêu thích cập nhật huy hiệu tức thì và đánh giá 1–5 sao chỉ mở cho học viên đã có đơn thanh toán hợp lệ.
 - **Tài khoản & Phân quyền (`login.html`, `register.html`, `profile.html`):** Đăng ký/đăng nhập có Captcha, đăng nhập Google một chạm, quên mật khẩu OTP 6 chữ số qua EmailJS; tự động gộp giỏ tạm (`gioHang_khach`) vào `gioHang_<email>` khi đăng nhập; cập nhật hồ sơ, đổi mật khẩu, quản lý khóa yêu thích và tự động ngắt phiên khi tài khoản bị khóa.
 - **Giỏ hàng & Thanh toán VietQR (`cart.html`, `checkout.html`):** Chống thêm trùng khóa học, quản lý thẻ người nhận dạng phong bì (Mặc định / Người nhận khác), kiểm tra chặt chẽ thông tin người nhận được chọn cho cả tài khoản thường lẫn Google (chặn địa chỉ giả, bảo toàn SĐT/địa chỉ khi đăng nhập Google lại); áp mã giảm giá (`TVU2026` `-10%`, `EDU50K` `-50.000đ`, chặn tổng tiền âm); cổng **VietQR mô phỏng đếm ngược 15 phút** tự sinh mã chuyển khoản `EDUxxxxxx` mới mỗi khi đổi voucher/tổng tiền và bảo toàn phiên khi tải lại trang (`F5`); khóa miễn phí `0đ` kích hoạt ngay lập tức.
 - **Học tập, Chứng nhận & Hỗ trợ (`my-courses.html`, `about.html`, `contact.html`):** Theo dõi tiến độ học tập, cấp mã chứng nhận duy nhất `CERT-EDU-...` khi đạt `100%` hỗ trợ in/lưu PDF khổ A4 ngang; xem lịch sử giao dịch; khung Chat hỗ trợ nổi lưu lịch sử trên `LocalStorage`; trang Giới thiệu thống kê thực tế và biểu mẫu Liên hệ (`≥ 20` ký tự, tự điền thông tin khi đã đăng nhập).
 
-#### B. Phân hệ Trang Quản trị (`admin-login.html`, `admin.html` — `9` phân hệ)
+#### B. Phân hệ Trang Quản trị
 - **Tách biệt phiên song song:** Cổng đăng nhập riêng lưu khóa `admin` độc lập với khóa `user`, cho phép mở đồng thời Trang Quản trị và Trang Học viên trên cùng trình duyệt mà không ghi đè nhau.
 - **9 phân hệ quản trị tập trung:**
   1. **Tổng quan:** Lưới KPI doanh thu/đơn hàng/khóa học/người dùng, 4 biểu đồ SVG thuần và trình chỉnh sửa thanh thông báo chạy ngang trang chủ.
@@ -144,7 +143,7 @@ Trong website bán khóa học, giao diện là điểm tiếp xúc trực tiế
   8. **Liên hệ & Chuông thông báo:** Chuông thông báo thời gian thực trên thanh tiêu đề, trả lời và cập nhật trạng thái xử lý (`Mới` → `Đã xử lý`).
   9. **Thống kê & Báo cáo:** Đối soát doanh thu (`Tạm tính gộp − Chiết khấu = Doanh thu thuần`), phễu chuyển đổi, Top 10 khóa học theo 4 mốc thời gian (`7 ngày`, `30 ngày`, `Quý này`, `Tất cả`) và **xuất báo cáo CSV** chuẩn UTF-8 mở trực tiếp trên Excel.
 
-### 3.3. Hồ sơ tài liệu bàn giao Đồ án
+### 3.3. Tài liệu của dự án
 
 | Tài liệu | Tệp trong kho lưu trữ |
 | :--- | :--- |
@@ -232,7 +231,7 @@ csn-da24ttc-hotheloc-webbankhoahoc-frontend/
 Dự án là **website Front-end tĩnh 100%**, **không cần cài đặt cơ sở dữ liệu hay máy chủ Back-end** và không cần chạy `npm install`.
 
 ### 5.1. Yêu cầu môi trường
-- **Trình duyệt hiện đại:** Google Chrome, Microsoft Edge hoặc Firefox phiên bản mới (có kết nối Internet để tải Bootstrap CDN, ảnh mã VietQR và video YouTube nhúng).
+- **Trình duyệt:** Google Chrome, Microsoft Edge hoặc Firefox phiên bản mới (có kết nối Internet để tải Bootstrap CDN, ảnh mã VietQR và video YouTube nhúng).
 - **Git:** Để tải mã nguồn từ GitHub.
 - **Visual Studio Code + tiện ích Live Server** *(khuyến nghị)* — hoặc Python 3 / Node.js để mở máy chủ HTTP cục bộ.
 
