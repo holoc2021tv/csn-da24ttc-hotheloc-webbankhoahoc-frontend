@@ -78,7 +78,7 @@ function ganSuKienBieuMauDangNhap() {
         }
 
         damBaoTaiKhoanQuanTri();
-        var ketQuaDoc = docDuLieuJSONCoTrangThai('taiKhoan', true);
+        var ketQuaDoc = docDuLieuJSONCoTrangThai(KHOA_LUU_TAI_KHOAN, true);
         if (ketQuaDoc.tonTai && !ketQuaDoc.hopLe) {
             hienThiThongBao('Dữ liệu tài khoản trong LocalStorage đang bị lỗi định dạng JSON.', 'danger');
             return;
@@ -432,7 +432,7 @@ function ganSuKienQuenMatKhau() {
             }
 
             damBaoTaiKhoanQuanTri();
-            var ketQuaDoc = docDuLieuJSONCoTrangThai('taiKhoan', true);
+            var ketQuaDoc = docDuLieuJSONCoTrangThai(KHOA_LUU_TAI_KHOAN, true);
             if (ketQuaDoc.tonTai && !ketQuaDoc.hopLe) {
                 hienThiThongBao('Dữ liệu tài khoản trong LocalStorage đang bị lỗi định dạng JSON.', 'danger');
                 return;
@@ -539,7 +539,7 @@ function ganSuKienQuenMatKhau() {
             }
 
             damBaoTaiKhoanQuanTri();
-            var ketQuaDoc = docDuLieuJSONCoTrangThai('taiKhoan', true);
+            var ketQuaDoc = docDuLieuJSONCoTrangThai(KHOA_LUU_TAI_KHOAN, true);
             if (ketQuaDoc.tonTai && !ketQuaDoc.hopLe) {
                 hienThiThongBao('Dữ liệu tài khoản trong LocalStorage đang bị lỗi định dạng JSON.', 'danger');
                 return;
@@ -561,7 +561,7 @@ function ganSuKienQuenMatKhau() {
                 return;
             }
 
-            if (!luuDuLieuJSON('taiKhoan', danhSach)) {
+            if (!luuDuLieuJSON(KHOA_LUU_TAI_KHOAN, danhSach)) {
                 hienThiThongBao('Không thể lưu mật khẩu mới vào LocalStorage.', 'danger');
                 return;
             }

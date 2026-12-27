@@ -180,6 +180,9 @@ function ganSuKienBoLocKhoaHoc() {
             nhomLocDangChon = 'ALL';
             capNhatTrangThaiNutNhomLoc();
             trangHienTai = 1;
+            if (window.history && typeof window.history.replaceState === 'function' && window.location.search) {
+                window.history.replaceState({}, '', window.location.pathname);
+            }
             apDungBoLocKhoaHoc();
             hienThiThongBao('Đã đặt lại bộ lọc khóa học!', 'info');
         });
@@ -360,35 +363,58 @@ function dongBoDanhMucBoLoc() {
     if (!boLocDanhMuc) {
         return;
     }
+    var giaTriCu = boLocDanhMuc.value || 'ALL';
+    var dsDanhMucMo = typeof layDanhMucDangMo === 'function' ? layDanhMucDangMo() : [];
     var tatCaKhoaHoc = layTatCaKhoaHoc();
     var danhMucDaCo = {};
+    var danhSachTen = [];
     var i;
-    for (i = 0; i < boLocDanhMuc.options.length; i++) {
-        danhMucDaCo[boLocDanhMuc.options[i].value] = true;
-    }
-    for (i = 0; i < tatCaKhoaHoc.length; i++) {
-        var dm = tatCaKhoaHoc[i].category;
-        if (dm && !danhMucDaCo[dm]) {
-            danhMucDaCo[dm] = true;
-            var tuyChon = document.createElement('option');
-            tuyChon.value = dm;
-            tuyChon.textContent = dm;
-            boLocDanhMuc.appendChild(tuyChon);
+
+    for (i = 0; i < dsDanhMucMo.length; i++) {
+        var tenDM = dsDanhMucMo[i] && dsDanhMucMo[i].name ? String(dsDanhMucMo[i].name).trim() : '';
+        if (tenDM && !danhMucDaCo[tenDM]) {
+            danhMucDaCo[tenDM] = true;
+            danhSachTen.push(tenDM);
         }
     }
+    for (i = 0; i < tatCaKhoaHoc.length; i++) {
+        if (!kiemTraKhoaHocDangMo(tatCaKhoaHoc[i])) continue;
+        var dm = tatCaKhoaHoc[i].category ? String(tatCaKhoaHoc[i].category).trim() : '';
+        if (dm && !danhMucDaCo[dm]) {
+            danhMucDaCo[dm] = true;
+            danhSachTen.push(dm);
+        }
+    }
+
+    boLocDanhMuc.innerHTML = '';
+    var optAll = document.createElement('option');
+    optAll.value = 'ALL';
+    optAll.textContent = 'Tất cả danh mục';
+    boLocDanhMuc.appendChild(optAll);
+
+    for (i = 0; i < danhSachTen.length; i++) {
+        var tuyChon = document.createElement('option');
+        tuyChon.value = danhSachTen[i];
+        tuyChon.textContent = danhSachTen[i];
+        boLocDanhMuc.appendChild(tuyChon);
+    }
+
+    boLocDanhMuc.value = danhMucDaCo[giaTriCu] ? giaTriCu : 'ALL';
 }
 
 function capNhatTrangThaiNutNhomLoc() {
     var cacNut = document.querySelectorAll('.nut-loc-nhom-khoa-hoc');
     for (var i = 0; i < cacNut.length; i++) {
         var nhom = cacNut[i].getAttribute('data-nhom-loc');
-        cacNut[i].classList.remove('btn-primary', 'btn-danger', 'btn-success', 'btn-outline-primary', 'btn-outline-danger', 'btn-outline-success');
+        cacNut[i].classList.remove('btn-primary', 'btn-warning', 'btn-danger', 'btn-success', 'text-dark', 'btn-outline-primary', 'btn-outline-warning', 'btn-outline-danger', 'btn-outline-success');
         if (nhom === nhomLocDangChon) {
-            if (nhom === 'promo') cacNut[i].classList.add('btn-danger');
+            if (nhom === 'trending') cacNut[i].classList.add('btn-warning', 'text-dark');
+            else if (nhom === 'promo') cacNut[i].classList.add('btn-danger');
             else if (nhom === 'new') cacNut[i].classList.add('btn-success');
             else cacNut[i].classList.add('btn-primary');
         } else {
-            if (nhom === 'promo') cacNut[i].classList.add('btn-outline-danger');
+            if (nhom === 'trending') cacNut[i].classList.add('btn-outline-warning');
+            else if (nhom === 'promo') cacNut[i].classList.add('btn-outline-danger');
             else if (nhom === 'new') cacNut[i].classList.add('btn-outline-success');
             else cacNut[i].classList.add('btn-outline-primary');
         }

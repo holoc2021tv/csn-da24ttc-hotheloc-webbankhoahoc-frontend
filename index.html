@@ -12,6 +12,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="src/css/style.css">
     <link rel="icon" type="image/svg+xml" href="src/assets/images/logo-chinh.svg">
+    <script>try{if(localStorage.getItem('user'))document.documentElement.classList.add('edu-auth-hydrating');}catch(e){}</script>
 </head>
 <body>
 
@@ -54,7 +55,7 @@
 
     <!-- PHẦN NỘI DUNG CHÍNH -->
     <main>
-        <!-- Khu vực Hero Slideshow ngang toàn khung (giữ nguyên 100% nội dung ảnh gốc) -->
+        <!-- Khu vực Hero Slideshow ngang toàn khung -->
         <section class="hero-banner-moi">
             <h1 class="visually-hidden">EduCourses - Nền tảng học kỹ năng trực tuyến đa chuyên ngành</h1>
             <div id="trinh-chieu-banner-chinh" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000" data-bs-pause="hover">
@@ -65,13 +66,19 @@
                 </div>
                 <div class="carousel-inner">
                     <div class="carousel-item active">
-                        <img src="src/assets/images/banner-1.png" alt="EduCourses - Học kỹ năng mới mỗi ngày, đa chuyên ngành, minh bạch 100%" class="d-block w-100 anh-banner-full">
+                        <a href="src/html/courses.html" aria-label="EduCourses - Học kỹ năng mới mỗi ngày, đa chuyên ngành, minh bạch 100%">
+                            <img src="src/assets/images/banner-1.png" alt="EduCourses - Học kỹ năng mới mỗi ngày, đa chuyên ngành, minh bạch 100%" class="d-block w-100 anh-banner-full">
+                        </a>
                     </div>
                     <div class="carousel-item">
-                        <img src="src/assets/images/banner-2.png" alt="EduCourses - Tiết kiệm học phí, đăng ký nhanh qua VietQR tự động, mã TVU2026 và EDU50K" class="d-block w-100 anh-banner-full">
+                        <a href="src/html/courses.html?group=promo" aria-label="EduCourses - Tiết kiệm học phí, đăng ký nhanh qua VietQR tự động, mã TVU2026 và EDU50K">
+                            <img src="src/assets/images/banner-2.png" alt="EduCourses - Tiết kiệm học phí, đăng ký nhanh qua VietQR tự động, mã TVU2026 và EDU50K" class="d-block w-100 anh-banner-full">
+                        </a>
                     </div>
                     <div class="carousel-item">
-                        <img src="src/assets/images/banner-3.png" alt="EduCourses - Lộ trình học tập bài bản từ cơ bản đến nâng cao, chứng nhận 100%" class="d-block w-100 anh-banner-full">
+                        <a href="src/html/courses.html" aria-label="EduCourses - Lộ trình học tập bài bản từ cơ bản đến nâng cao, chứng nhận 100%">
+                            <img src="src/assets/images/banner-3.png" alt="EduCourses - Lộ trình học tập bài bản từ cơ bản đến nâng cao, chứng nhận 100%" class="d-block w-100 anh-banner-full">
+                        </a>
                     </div>
                 </div>
                 <button class="carousel-control-prev nut-chuyen-banner" type="button" data-bs-target="#trinh-chieu-banner-chinh" data-bs-slide="prev" aria-label="Slide trước">
@@ -197,7 +204,7 @@
                         <p class="mb-0 mo-ta-cta-chuyen-doi">Đăng ký tài khoản miễn phí, xem trước video bài giảng HD và kích hoạt khóa học trọn đời chỉ trong vài giây.</p>
                     </div>
                     <div class="nhom-nut-cta-chuyen-doi">
-                        <a href="src/html/register.html?mode=add" class="btn btn-danger btn-lg fw-semibold px-4">Tạo tài khoản miễn phí</a>
+                        <a href="src/html/register.html?mode=add" id="nut-cta-tai-khoan-trang-chu" class="btn btn-danger btn-lg fw-semibold px-4">Tạo tài khoản miễn phí</a>
                         <a href="src/html/courses.html" class="btn btn-outline-light btn-lg fw-semibold px-4">Xem 55 khóa học</a>
                     </div>
                 </div>

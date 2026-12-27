@@ -1,19 +1,19 @@
 <div align="center">
-  <img src="src/assets/images/logo-chinh.svg" alt="EduCourses Logo" width="76" />
-  <h1>EduCourses — Website Bán Khóa Học Trực Tuyến (Front-end)</h1>
-  <p><strong>Đồ án Cơ sở ngành • Khoa Công nghệ Thông tin, Trường Kỹ thuật &amp; Công nghệ, Đại học Trà Vinh</strong></p>
+  <img src="src/assets/images/logo-chinh.svg" alt="EduCourses Logo" width="78" />
+  <h1>EduCourses — Thiết Kế Front-end Cho Website Bán Khóa Học</h1>
+  <p><strong>Đồ án Cơ sở ngành · Khoa Công nghệ Thông tin · Trường Kỹ thuật và Công nghệ · Đại học Trà Vinh</strong></p>
 
   <p>
     <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
     <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
     <img src="https://img.shields.io/badge/Bootstrap-5.3.8-7952B3?style=flat-square&logo=bootstrap&logoColor=white" alt="Bootstrap 5.3.8" />
-    <img src="https://img.shields.io/badge/JavaScript-ES5-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript ES5" />
-    <img src="https://img.shields.io/badge/Storage-LocalStorage-0EA5E9?style=flat-square" alt="LocalStorage" />
+    <img src="https://img.shields.io/badge/JavaScript-Vanilla%20ES5-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="Vanilla JavaScript ES5" />
+    <img src="https://img.shields.io/badge/Storage-100%25%20LocalStorage-0EA5E9?style=flat-square" alt="100% LocalStorage" />
     <img src="https://img.shields.io/badge/Deploy-GitHub%20Pages-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub Pages" />
   </p>
 
   <p>
-    <a href="https://holoc2021tv.github.io/csn-da24ttc-hotheloc-webbankhoahoc-frontend/"><strong>Xem Website Trực Tuyến (Demo)</strong></a>
+    <a href="https://holoc2021tv.github.io/csn-da24ttc-hotheloc-webbankhoahoc-frontend/"><strong>Xem Website Trực Tuyến (Live Demo)</strong></a>
     &nbsp;·&nbsp;
     <a href="thesis/pdf/baocao_CSN.pdf">Báo cáo Đồ án (PDF)</a>
     &nbsp;·&nbsp;
@@ -34,15 +34,15 @@
 | Hạng mục | Thông tin chi tiết |
 | :--- | :--- |
 | **Tên đề tài** | Thiết kế front-end cho Website bán khóa học |
-| **Sản phẩm** | **EduCourses** (Website bán khóa học trực tuyến thuần Front-end) |
+| **Tên sản phẩm** | **EduCourses** — Website bán khóa học trực tuyến thuần Front-end |
 | **Sinh viên thực hiện** | Hồ Thế Lộc — MSSV: `110124109` — Lớp: `DA24TTC` |
-| **Liên hệ** | Điện thoại/Zalo: `0372765126` · Email: `holoc2021.tv@gmail.com` |
+| **Thông tin liên hệ** | Điện thoại/Zalo: `0372765126` · Email: `holoc2021.tv@gmail.com` |
 | **Giảng viên hướng dẫn** | ThS. Phạm Minh Đương |
 | **Đơn vị** | Khoa Công nghệ Thông tin, Trường Kỹ thuật và Công nghệ, Đại học Trà Vinh |
 
 ### Mục lục nhanh
 
-[1. Giới thiệu đề tài](#1-giới-thiệu-đề-tài-theo-đề-cương-chi-tiết) · [2. Quy mô sản phẩm](#2-quy-mô-sản-phẩm-đã-kiểm-chứng) · [3. Chức năng hoàn thiện](#3-các-chức-năng-đã-hoàn-thiện-trên-educourses) · [4. Công nghệ sử dụng](#4-công-nghệ-sử-dụng) · [5. Cấu trúc thư mục](#5-cấu-trúc-thư-mục-dự-án) · [6. Hướng dẫn chạy & kiểm thử](#6-hướng-dẫn-chạy-cục-bộ--kiểm-thử-nhanh)
+[1. Giới thiệu đề tài (Đề cương chi tiết)](#1-giới-thiệu-đề-tài-theo-đề-cương-chi-tiết) · [2. Công nghệ sử dụng](#2-công-nghệ-sử-dụng) · [3. Kết quả đạt được](#3-kết-quả-đạt-được) · [4. Cấu trúc thư mục](#4-cấu-trúc-thư-mục-dự-án) · [5. Hướng dẫn Clone & Chạy cục bộ](#5-hướng-dẫn-clone-cài-đặt--chạy-cục-bộ)
 
 ---
 
@@ -50,7 +50,7 @@
 
 ### 1.1. Tính cấp thiết của đề tài
 
-Trong website bán khóa học, giao diện là điểm tiếp xúc trực tiếp giữa người dùng với thông tin và chức năng của website. Khi thông tin khó tìm, bố cục thiếu hợp lý hoặc thao tác phức tạp, việc tìm kiếm và lựa chọn khóa học trở nên kém thuận tiện. Xuất phát từ vấn đề đó, đề tài **"Thiết kế front-end cho Website bán khóa học"** (sản phẩm **EduCourses**) được thực hiện nhằm xây dựng giao diện trực quan, mạch lạc và dễ sử dụng. Đề tài góp phần nâng cao khả năng tiếp cận thông tin, sự thuận tiện trong thao tác và trải nghiệm của người dùng.
+Trong website bán khóa học, giao diện là điểm tiếp xúc trực tiếp giữa người dùng với thông tin và chức năng của website. Khi thông tin khó tìm, bố cục thiếu hợp lý hoặc thao tác phức tạp, việc tìm kiếm và lựa chọn khóa học trở nên kém thuận tiện. Xuất phát từ vấn đề đó, đề tài **"Thiết kế front-end cho Website bán khóa học"** được thực hiện nhằm xây dựng giao diện trực quan, mạch lạc và dễ sử dụng. Đề tài góp phần nâng cao khả năng tiếp cận thông tin, sự thuận tiện trong thao tác và trải nghiệm của người dùng.
 
 ### 1.2. Mục tiêu của đề tài
 
@@ -71,60 +71,97 @@ Trong website bán khóa học, giao diện là điểm tiếp xúc trực tiế
   - Giao diện front-end và các chức năng tương tác của website bán khóa học trực tuyến.
   - Các công nghệ HTML, CSS, JavaScript, `localStorage` và GitHub.
 - **Phạm vi nghiên cứu:**
-  - *Về nội dung:* Giới hạn trong việc nghiên cứu, thiết kế giao diện và xây dựng các chức năng tương tác phía client của website bán khóa học trực tuyến với đầy đủ các trang chính (Trang chủ, Danh sách khóa học, Chi tiết khóa học, Giỏ hàng, Thanh toán, Đăng nhập, Đăng ký, Giới thiệu, Liên hệ và các trang hỗ trợ học viên – quản trị), không xây dựng hệ thống cơ sở dữ liệu backend phức tạp hay cổng thanh toán thực tế.
-  - *Về công nghệ:* Sử dụng HTML5, CSS3, JavaScript thuần (ES5), thư viện Bootstrap 5.3.8, Bootstrap Icons 1.11.3, cơ chế lưu trữ trình duyệt `localStorage`, Visual Studio Code, Git và GitHub.
-  - *Về thời gian và không gian:* Thực hiện trong học kỳ Thực tập Đồ án Cơ sở ngành năm học 2026–2027 tại Khoa Công nghệ Thông tin, Trường Kỹ thuật và Công nghệ, Đại học Trà Vinh.
+  - *Về nội dung:* Giới hạn trong việc nghiên cứu, thiết kế giao diện và xây dựng các chức năng tương tác phía client của website bán khóa học trực tuyến với đầy đủ các trang chính gồm trang chủ, danh sách khóa học, chi tiết khóa học, giỏ hàng, thanh toán, đăng nhập, đăng ký, giới thiệu và liên hệ, không bao gồm việc xây dựng hệ thống cơ sở dữ liệu backend phức tạp.
+  - *Về công nghệ:* Giới hạn sử dụng HTML, CSS, JavaScript, công cụ Visual Studio Code, Git và GitHub.
+  - *Về thời gian và không gian:* Giới hạn thời gian thực hiện trong học kỳ thực tập đồ án cơ sở ngành và không gian tại Khoa Công nghệ Thông tin, Trường Đại học Trà Vinh.
 
 ### 1.5. Phương pháp nghiên cứu
 
-- **Phương pháp nghiên cứu lý thuyết:** Tìm hiểu kiến thức về thiết kế giao diện web, chuẩn UI/UX, HTML5, CSS3, JavaScript và lưu trữ dữ liệu phía trình duyệt.
-- **Phương pháp khảo sát:** Khảo sát các nền tảng bán khóa học trực tuyến (Udemy, Coursera, Edumall, Unica) để tham khảo bố cục, bộ lọc, luồng mua hàng và trải nghiệm học tập.
-- **Phương pháp thực nghiệm:** Thiết kế giao diện, lập trình HTML/CSS/JavaScript, tích hợp `localStorage`, kiểm thử cú pháp và hiển thị đáp ứng trên nhiều kích thước màn hình.
+- **Phương pháp nghiên cứu lý thuyết:** Tập trung tìm hiểu các kiến thức về thiết kế giao diện web, chuẩn trải nghiệm người dùng UI/UX hiện đại, cấu trúc ngôn ngữ HTML, định dạng CSS, lập trình tương tác JavaScript và cơ chế lưu trữ dữ liệu bằng `localStorage`.
+- **Phương pháp khảo sát:** Khảo sát những trang web bán khóa học trực tuyến hiện có cùng lĩnh vực đang nghiên cứu để ứng dụng bố cục, tính năng và luồng tương tác vào đề tài.
+- **Phương pháp thực nghiệm:** Thiết kế front-end cho website bán khóa học trực tuyến, viết mã nguồn HTML, CSS, JavaScript, tích hợp `localStorage`, kiểm thử giao diện trên các trình duyệt khác nhau nhằm minh họa cho đề tài nghiên cứu.
+
+### 1.6. Kế hoạch thực hiện *(theo Đề cương chi tiết)*
+
+| Giai đoạn | Thời gian | Nội dung công việc | Kết quả dự kiến |
+| :---: | :---: | :--- | :--- |
+| **Giai đoạn 1** | `12/10/2026 – 18/10/2026` | Phân tích yêu cầu, thiết kế bố cục và sơ đồ giao diện | Xác định yêu cầu, sơ đồ bố cục và công cụ sử dụng |
+| **Giai đoạn 2** | `02/11/2026 – 08/11/2026` | Xây dựng HTML, CSS cho trang chủ và danh sách khóa học | Hoàn thiện giao diện trang chủ và danh sách khóa học |
+| **Giai đoạn 3** | `23/11/2026 – 29/11/2026` | Xây dựng trang chi tiết, giỏ hàng, thanh toán và `LocalStorage` | Hoàn thiện chức năng giỏ hàng và lưu trữ dữ liệu |
+| **Giai đoạn 4** | `14/12/2026 – 20/12/2026` | Hoàn thiện các trang còn lại, kiểm thử, chỉnh sửa và hoàn thiện báo cáo | Hoàn chỉnh Website, mã nguồn và báo cáo |
+| **Kết thúc** | `28/12/2026` | Nộp quyển báo cáo về văn phòng khoa | Báo cáo được nộp |
 
 ---
 
-## 2. Quy mô sản phẩm *(đã kiểm chứng từ mã nguồn)*
+## 2. Công nghệ sử dụng
 
-| Thành phần | Số liệu thực tế | Chi tiết |
+| Nhóm công nghệ | Công nghệ / Công cụ áp dụng | Vai trò trong EduCourses |
+| :--- | :--- | :--- |
+| **Cấu trúc & Giao diện** | **HTML5**, **CSS3** (`:root`, Flexbox, CSS Grid, Media Queries, `@media print`) | Tổ chức 13 trang ngữ nghĩa chuẩn W3C, hiển thị đáp ứng trên Desktop/Tablet/Mobile và tối ưu in chứng nhận A4 ngang |
+| **Thư viện giao diện (CDN)** | **Bootstrap `5.3.8`**, **Bootstrap Icons `1.11.3`**, Google Fonts (`Be Vietnam Pro`, `Newsreader`) | Dựng hệ thống lưới 12 cột, thanh điều hướng, biểu mẫu, bảng dữ liệu và hệ biểu tượng thống nhất |
+| **Xử lý nghiệp vụ** | **JavaScript thuần (Vanilla JS ES5)** — `16` mô-đun tại `src/js/` | Điều khiển toàn bộ tương tác, Modal/Toast tự lập trình (`moHopThoai`, `dongHopThoai`, `hienThiThongBao`), vẽ 4 biểu đồ SVG thuần, phòng ngừa XSS (`maHoaHTML`) |
+| **Lưu trữ phía trình duyệt** | **Web Storage API — `100% LocalStorage`** *(không dùng `sessionStorage`)* | Quản lý tập trung qua `src/js/storage.js` với các hằng số `KHOA_*` và **10 thực thể dữ liệu chuẩn Bảng 3.1**: `user`, `admin`, `khoaHoc`, `danhMuc`, `taiKhoan`, `donHang`, `maGiamGia`, `gioHang_<email>` / `gioHang_khach`, `yeuThich_<email>`, `tienDo_<email>`, `chungNhan`, `danhGia`, `lienHe` |
+| **Tích hợp phía client *(tùy chọn)*** | **Google Identity Services (OAuth 2.0)**, **EmailJS REST API**, **VietQR Image API** | Đăng nhập Google một chạm, gửi mã OTP 6 chữ số khôi phục mật khẩu (120 giây) và sinh ảnh mã QR chuyển khoản động |
+| **Công cụ & Triển khai** | **Visual Studio Code**, **Live Server**, **Chrome DevTools**, **Git**, **GitHub**, **GitHub Pages** | Phát triển, gỡ lỗi, kiểm thử tương thích đa thiết bị, quản lý phiên bản và xuất bản web tĩnh |
+
+> **Lưu ý phạm vi kỹ thuật:** Website vận hành hoàn toàn ở tầng Front-end trên trình duyệt, không sử dụng máy chủ Back-end hay đối soát ngân hàng tự động. Các tên công nghệ như ReactJS, Vue.js, TypeScript, Node.js, MySQL, MongoDB xuất hiện trong `src/js/data.js` là tên các khóa học mẫu trong danh mục, không phải công nghệ xây dựng website.
+
+---
+
+## 3. Kết quả đạt được
+
+### 3.1. Tổng quan quy mô sản phẩm *(kiểm chứng trực tiếp từ mã nguồn)*
+
+| Thành phần | Số liệu thực tế | Chi tiết kiểm chứng |
 | :--- | :---: | :--- |
-| **Trang giao diện HTML5** | **13** | `index.html` ở gốc + `12` trang chức năng trong `src/html/` |
-| **Tệp định dạng CSS3** | **1** | `src/css/style.css` (biến `:root`, Flexbox, Grid, RWD, `@media print`) |
-| **Mô-đun JavaScript (ES5)** | **16** | `16/16` đạt kiểm tra cú pháp `node --check` (`0` lỗi) |
-| **Hình ảnh nội bộ** | **59** | `1` logo SVG · `3` banner PNG · `55` ảnh bìa khóa học JPG |
-| **Kho khóa học mẫu** | **55** | `6` chuyên ngành · `3` cấp độ · `2` khóa miễn phí (`KH46`, `KH49`) |
-| **Khu vực quản trị** | **9 phân hệ** | Tích hợp tập trung trong `src/html/admin.html` |
-| **Tài liệu tham khảo** | **14 PDF** | Lưu trữ đồng bộ trong `thesis/refs/` |
+| **Trang giao diện HTML5** | **13 trang** | `index.html` ở gốc + `12` trang chức năng trong `src/html/` (11 trang Học viên + 2 trang Quản trị) |
+| **Tệp định dạng CSS3** | **1 tệp** | `src/css/style.css` (`861/861` cặp ngoặc cân bằng, `0` URL hỏng, không tràn ngang Mobile `390×844`) |
+| **Mô-đun JavaScript (ES5)** | **16 tệp** | `16/16` tệp đạt kiểm tra cú pháp `node --check`, `0` lỗi Runtime, `0` `sessionStorage` |
+| **Hình ảnh nội bộ** | **59 tệp** | `1` logo SVG · `3` banner PNG · `55` ảnh bìa khóa học JPG (`55/55` hiển thị hợp lệ) |
+| **Kho khóa học mẫu** | **55 khóa học** | `KH01`–`KH55` thuộc `6` chuyên ngành và `3` cấp độ, trong đó có `2` khóa miễn phí (`KH46`, `KH49`) |
+| **Khu vực quản trị** | **9 phân hệ** | Tích hợp tập trung trong `src/html/admin.html` kèm `4` biểu đồ SVG và xuất báo cáo CSV |
+| **Tài liệu đồ án & tham khảo** | **19 tệp** | Báo cáo DOCX/PDF, Đề cương DOCX/PDF, Slide PPTX, Poster PDF, Báo cáo tiến độ DOCX và `14` PDF tham khảo |
+
+### 3.2. Các chức năng đã hoàn thiện theo 2 phân hệ chính
+
+#### A. Phân hệ Trang Học viên (`11` trang HTML5)
+- **Trang chủ & Khám phá (`index.html`, `courses.html`):** Thanh thông báo chạy ngang, 3 slide Hero Banner có liên kết trực tiếp, 6 chuyên ngành (`55` khóa học), 4 nhóm khóa học; thanh tìm kiếm mở rộng 2 cột hỗ trợ tiếng Việt không dấu, tìm bằng giọng nói, phím `Esc`; lọc đa tiêu chí (chuyên ngành, cấp độ, mức giá, sắp xếp, phân trang) và nút *"Đặt lại bộ lọc"* tự xóa tham số URL.
+- **Chi tiết khóa học, Học thử & Đánh giá (`course-detail.html`):** Lộ trình học 4 giai đoạn, trình phát video YouTube nhúng (tự đổi nhãn *"Xem video học thử"* / *"Xem video bài giảng"* theo quyền sở hữu), xử lý an toàn mã khóa học không tồn tại (`?id=KH999`), lưu yêu thích cập nhật huy hiệu tức thì và đánh giá 1–5 sao chỉ mở cho học viên đã có đơn thanh toán hợp lệ.
+- **Tài khoản & Phân quyền (`login.html`, `register.html`, `profile.html`):** Đăng ký/đăng nhập có Captcha, đăng nhập Google một chạm, quên mật khẩu OTP 6 chữ số qua EmailJS; tự động gộp giỏ tạm (`gioHang_khach`) vào `gioHang_<email>` khi đăng nhập; cập nhật hồ sơ, đổi mật khẩu, quản lý khóa yêu thích và tự động ngắt phiên khi tài khoản bị khóa.
+- **Giỏ hàng & Thanh toán VietQR (`cart.html`, `checkout.html`):** Chống thêm trùng khóa học, quản lý thẻ người nhận dạng phong bì (Mặc định / Người nhận khác), kiểm tra chặt chẽ thông tin người nhận được chọn cho cả tài khoản thường lẫn Google (chặn địa chỉ giả, bảo toàn SĐT/địa chỉ khi đăng nhập Google lại); áp mã giảm giá (`TVU2026` `-10%`, `EDU50K` `-50.000đ`, chặn tổng tiền âm); cổng **VietQR mô phỏng đếm ngược 15 phút** tự sinh mã chuyển khoản `EDUxxxxxx` mới mỗi khi đổi voucher/tổng tiền và bảo toàn phiên khi tải lại trang (`F5`); khóa miễn phí `0đ` kích hoạt ngay lập tức.
+- **Học tập, Chứng nhận & Hỗ trợ (`my-courses.html`, `about.html`, `contact.html`):** Theo dõi tiến độ học tập, cấp mã chứng nhận duy nhất `CERT-EDU-...` khi đạt `100%` hỗ trợ in/lưu PDF khổ A4 ngang; xem lịch sử giao dịch; khung Chat hỗ trợ nổi lưu lịch sử trên `LocalStorage`; trang Giới thiệu thống kê thực tế và biểu mẫu Liên hệ (`≥ 20` ký tự, tự điền thông tin khi đã đăng nhập).
+
+#### B. Phân hệ Trang Quản trị (`admin-login.html`, `admin.html` — `9` phân hệ)
+- **Tách biệt phiên song song:** Cổng đăng nhập riêng lưu khóa `admin` độc lập với khóa `user`, cho phép mở đồng thời Trang Quản trị và Trang Học viên trên cùng trình duyệt mà không ghi đè nhau.
+- **9 phân hệ quản trị tập trung:**
+  1. **Tổng quan:** Lưới KPI doanh thu/đơn hàng/khóa học/người dùng, 4 biểu đồ SVG thuần và trình chỉnh sửa thanh thông báo chạy ngang trang chủ.
+  2. **Khóa học:** Tìm kiếm, lọc, phân trang, thêm/sửa, tạm ẩn/mở bán đồng bộ tức thì sang trang học viên (giữ nguyên quyền học cho người đã mua).
+  3. **Đơn hàng:** Xem chi tiết, đối soát & xác nhận đơn chờ VietQR (`pending → paid`), tự đóng đơn chờ trùng lặp, hủy/kích hoạt lại đơn.
+  4. **Tài khoản:** Quản lý học viên, khóa/mở khóa tài khoản theo thời gian thực và bảo vệ chống tự khóa tài khoản Quản trị gốc.
+  5. **Danh mục:** Quản lý 6 chuyên ngành gốc và thêm mới đồng bộ tự động vào bộ lọc trang khóa học.
+  6. **Mã giảm giá:** Tạo, sửa, bật/tắt mã giảm giá theo phần trăm/số tiền cố định, đơn tối thiểu, giới hạn lượt dùng và hạn sử dụng.
+  7. **Đánh giá:** Theo dõi và gửi phản hồi Quản trị viên hiển thị trực tiếp dưới đánh giá học viên.
+  8. **Liên hệ & Chuông thông báo:** Chuông thông báo thời gian thực trên thanh tiêu đề, trả lời và cập nhật trạng thái xử lý (`Mới` → `Đã xử lý`).
+  9. **Thống kê & Báo cáo:** Đối soát doanh thu (`Tạm tính gộp − Chiết khấu = Doanh thu thuần`), phễu chuyển đổi, Top 10 khóa học theo 4 mốc thời gian (`7 ngày`, `30 ngày`, `Quý này`, `Tất cả`) và **xuất báo cáo CSV** chuẩn UTF-8 mở trực tiếp trên Excel.
+
+### 3.3. Hồ sơ tài liệu bàn giao Đồ án
+
+| Tài liệu | Tệp trong kho lưu trữ |
+| :--- | :--- |
+| **Quyển báo cáo Đồ án Cơ sở ngành** | [`thesis/doc/baocao_CSN.docx`](thesis/doc/baocao_CSN.docx) · [`thesis/pdf/baocao_CSN.pdf`](thesis/pdf/baocao_CSN.pdf) |
+| **Đề cương chi tiết** | [`thesis/doc/decuongchitiet.docx`](thesis/doc/decuongchitiet.docx) · [`thesis/pdf/decuongchitiet_hotheloc.pdf`](thesis/pdf/decuongchitiet_hotheloc.pdf) |
+| **Báo cáo tiến độ** | [`progress-report/baocaotiendo.docx`](progress-report/baocaotiendo.docx) |
+| **Slide thuyết trình bảo vệ** | [`thesis/abs/csn-slide.pptx`](thesis/abs/csn-slide.pptx) |
+| **Poster trưng bày (60×90 cm)** | [`thesis/pdf/poster.pdf`](thesis/pdf/poster.pdf) |
+| **Tài liệu tham khảo (`14` PDF)** | [`thesis/refs/`](thesis/refs/) |
 
 ---
 
-## 3. Các chức năng đã hoàn thiện trên EduCourses
-
-- **Kho 55 khóa học đa chuyên ngành (`KH01`–`KH55`):** Phân loại theo 6 chuyên ngành (*Frontend, JavaScript, Database, Công cụ, Phân tích hệ thống, Kỹ năng mềm*) và 3 cấp độ (*Cơ bản, Trung cấp, Nâng cao*), trong đó có 2 khóa học miễn phí (`KH46`, `KH49`).
-- **Tìm kiếm mở rộng & bộ lọc đa tiêu chí:** Thanh tìm kiếm kèm khung gợi ý 2 cột (tiếng Việt không dấu, tô sáng từ khóa, tìm kiếm giọng nói, phím `ESC`, chống gọi liên tục debounce `150ms`), lọc theo chuyên ngành, cấp độ, mức giá, sắp xếp và phân trang.
-- **Chi tiết khóa học & học thử minh bạch:** Lộ trình bài giảng, trình phát video học thử YouTube nhúng, lưu khóa học yêu thích và đánh giá 1–5 sao chỉ mở cho học viên đã mua kèm phản hồi của quản trị viên.
-- **Tài khoản & phân quyền 2 phân hệ (100% `localStorage`):** Tổ chức rõ ràng thành **Trang học viên** (11 trang HTML5) và **Trang quản trị** (2 trang HTML5); hỗ trợ đăng ký, đăng nhập có Captcha, đăng nhập Google một chạm (*Google Identity Services*), khôi phục mật khẩu bằng mã OTP 6 chữ số (hiệu lực 120 giây) gửi qua EmailJS; tách biệt hoàn toàn phiên Học viên (`user`) và phiên Quản trị (`admin`) trong `localStorage` để mở song song không ghi đè nhau, tự động gộp giỏ hàng tạm (`gioHang_khach`) vào `gioHang_<email>` khi đăng nhập và tự động ngắt phiên khi quản trị viên khóa tài khoản.
-- **Giỏ hàng, thanh toán mô phỏng & chứng nhận:** Quản lý giỏ hàng theo từng tài khoản, chọn/thêm người nhận dạng thẻ phong bì, áp dụng mã giảm giá (`TVU2026` giảm 10%, `EDU50K` giảm 50.000đ, chặn tổng tiền âm), 3 phương thức thanh toán mô phỏng (*VietQR đếm ngược 15 phút, Ví điện tử, Chuyển khoản ngân hàng*), theo dõi tiến độ học, cấp chứng nhận mã duy nhất `CERT-EDU-...` tối ưu in `@media print` khổ ngang A4 gọn 1 trang và lịch sử đơn hàng 6 cột.
-- **Trang Quản trị 9 phân hệ (`src/html/admin.html`):** Cổng đăng nhập riêng biệt (`src/html/admin-login.html`), gồm **Tổng quan** (lưới KPI 2×2, công thức `Tạm tính gộp - Giảm giá = Thực thu`, biểu đồ doanh thu SVG thuần 4 kỳ, cài đặt thanh thông báo trang chủ) và 8 mục quản lý (**Khóa học, Đơn hàng, Tài khoản, Danh mục, Mã giảm giá, Đánh giá, Liên hệ, Báo cáo – Thống kê** có phễu chuyển đổi, Top 10 khóa học doanh thu cao nhất và xuất CSV tiếng Việt).
-
----
-
-## 4. Công nghệ sử dụng
-
-- **Ngôn ngữ & giao diện:** HTML5 ngữ nghĩa, CSS3 (`:root`, Flexbox, CSS Grid, Media Queries, `@media print`), JavaScript thuần chuẩn **ES5**.
-- **Thư viện & phông chữ (CDN):** Bootstrap `5.3.8` (lưới 12 cột & bố cục CSS), Bootstrap Icons `1.11.3`, Google Fonts **`Be Vietnam Pro`** và **`Newsreader`**. Toàn bộ hộp thoại (Modal) và thông báo nổi (Toast) được tự lập trình bằng JavaScript thuần (`moHopThoai`, `dongHopThoai`, `hienThiThongBao`).
-- **Lưu trữ phía trình duyệt:** 100% `localStorage` với 12 khóa ngắn gọn (`user`, `admin`, `khoaHoc`, `danhMuc`, `taiKhoan`, `donHang`, `maGiamGia`, `chungNhan`, `danhGia`, `lienHe`, `gioHang_<email>` / `gioHang_khach`, `yeuThich_<email>`, `tienDo_<email>`) quản lý tập trung qua bộ hàm ngắn gọn (`docKho`, `luuKho`, `layUser`, `layAdmin`...) tại `src/js/storage.js`, dữ liệu mẫu tiếng Việt ngắn gọn (`maKH`, `tenKH`, `giaBan`, `duongDanVideo`...) tại `src/js/data.js`, có thoát ký tự HTML (`maHoaHTML`) phòng ngừa XSS và bọc `try...catch`.
-- **Dịch vụ phía client (tùy chọn):** Google Identity Services (đăng nhập Google phía khách) và EmailJS REST API (gửi mã OTP khôi phục mật khẩu học viên trong `src/js/login.js`).
-- **Công cụ phát triển & triển khai:** Visual Studio Code, Live Server, Chrome DevTools, Git, GitHub và GitHub Pages.
-
-> **Lưu ý phạm vi kỹ thuật:** Website vận hành hoàn toàn ở tầng Front-end phía trình duyệt, không có máy chủ Back-end hay đối soát ngân hàng tự động. Các tên công nghệ như ReactJS, Vue.js, TypeScript, Node.js, MySQL, MongoDB trong `src/js/data.js` là tên khóa học mẫu, không phải công nghệ xây dựng website.
-
----
-
-## 5. Cấu trúc thư mục dự án
+## 4. Cấu trúc thư mục dự án
 
 ```text
 csn-da24ttc-hotheloc-webbankhoahoc-frontend/
-├── README.md                                  # Tài liệu mô tả dự án và hướng dẫn chạy
+├── README.md                                  # Tài liệu mô tả đồ án và hướng dẫn triển khai
 ├── index.html                                 # Trang chủ website EduCourses
 ├── docker/
 │   └── .gitkeep
@@ -137,44 +174,39 @@ csn-da24ttc-hotheloc-webbankhoahoc-frontend/
 │   └── .gitkeep
 ├── src/
 │   ├── assets/
-│   │   └── images/                            # 59 tệp hình ảnh nội bộ
-│   │       ├── banner-1.png                   # 3 ảnh banner slideshow trang chủ
-│   │       ├── banner-2.png
-│   │       ├── banner-3.png
-│   │       ├── KH01.jpg … KH55.jpg            # 55 ảnh bìa khóa học mẫu
-│   │       └── logo-chinh.svg                 # Logo thương hiệu & hình chìm chứng nhận
+│   │   └── images/                            # 59 hình ảnh nội bộ (logo SVG, 3 banner PNG, KH01..KH55 JPG)
 │   ├── css/
-│   │   └── style.css                          # Toàn bộ định dạng giao diện, RWD & @media print
+│   │   └── style.css                          # Toàn bộ định dạng giao diện, Responsive & @media print
 │   ├── html/                                  # 12 trang giao diện chức năng
-│   │   ├── about.html                         # Trang Giới thiệu nền tảng
+│   │   ├── about.html                         # Giới thiệu nền tảng
 │   │   ├── admin-login.html                   # Cổng đăng nhập Quản trị viên
 │   │   ├── admin.html                         # Trang Quản trị hệ thống (9 phân hệ)
-│   │   ├── cart.html                          # Trang Giỏ hàng
-│   │   ├── checkout.html                      # Trang Thanh toán & cổng VietQR mô phỏng
-│   │   ├── contact.html                       # Trang Liên hệ & Hỗ trợ
-│   │   ├── course-detail.html                 # Trang Chi tiết khóa học, học thử & đánh giá
-│   │   ├── courses.html                       # Trang Danh sách 55 khóa học & bộ lọc
-│   │   ├── login.html                         # Trang Đăng nhập học viên & quên mật khẩu OTP
-│   │   ├── my-courses.html                    # Trang Khóa học của tôi, chứng nhận & đơn hàng
-│   │   ├── profile.html                       # Trang Hồ sơ cá nhân, đổi mật khẩu & yêu thích
-│   │   └── register.html                      # Trang Đăng ký tài khoản học viên
-│   └── js/                                    # 16 tệp JavaScript
-│       ├── about.js                           # Đồng bộ số liệu thống kê trang Giới thiệu
-│       ├── admin-login.js                     # Xử lý đăng nhập riêng cho Quản trị viên
-│       ├── admin.js                           # Điều khiển 9 phân hệ Quản trị, biểu đồ SVG & CSV
-│       ├── auth.js                            # Navbar dùng chung, tìm kiếm 2 cột, Google OAuth
-│       ├── cart.js                            # Xử lý giỏ hàng theo từng tài khoản
-│       ├── checkout.js                        # Tính tổng tiền, mã giảm giá & VietQR 15 phút
-│       ├── contact.js                         # Kiểm tra biểu mẫu Liên hệ (≥ 20 ký tự) & lưu trữ
-│       ├── course-detail.js                   # Chi tiết khóa học, video học thử & đánh giá sao
-│       ├── courses.js                         # Tìm kiếm, lọc đa tiêu chí, sắp xếp & phân trang
-│       ├── data.js                            # Khởi tạo 55 khóa học mẫu tiếng Việt (khoaHoc)
-│       ├── home.js                            # Slideshow banner, danh mục & 4 khu vực khóa học
-│       ├── login.js                           # Đăng nhập học viên & quên mật khẩu OTP (EmailJS)
-│       ├── my-courses.js                      # Tiến độ học tập, chứng nhận A4 & lịch sử đơn
-│       ├── profile.js                         # Hồ sơ cá nhân, đổi mật khẩu & khóa học yêu thích
-│       ├── register.js                        # Đăng ký tài khoản học viên mới
-│       └── storage.js                         # Tầng lưu trữ 100% LocalStorage (12 khóa ngắn), Clean Code API & chống XSS
+│   │   ├── cart.html                          # Giỏ hàng
+│   │   ├── checkout.html                      # Thanh toán & cổng VietQR mô phỏng
+│   │   ├── contact.html                       # Liên hệ & Hỗ trợ
+│   │   ├── course-detail.html                 # Chi tiết khóa học, học thử & đánh giá sao
+│   │   ├── courses.html                       # Danh sách 55 khóa học & bộ lọc đa tiêu chí
+│   │   ├── login.html                         # Đăng nhập học viên & quên mật khẩu OTP
+│   │   ├── my-courses.html                    # Khóa học của tôi, tiến độ, chứng nhận & lịch sử đơn
+│   │   ├── profile.html                       # Hồ sơ cá nhân, đổi mật khẩu & khóa yêu thích
+│   │   └── register.html                      # Đăng ký tài khoản học viên
+│   └── js/                                    # 16 mô-đun JavaScript thuần (ES5)
+│       ├── about.js                           # Số liệu thực tế trang Giới thiệu
+│       ├── admin-login.js                     # Xác thực cổng Quản trị viên
+│       ├── admin.js                           # Điều khiển 9 phân hệ Quản trị, 4 biểu đồ SVG & xuất CSV
+│       ├── auth.js                            # Navbar dùng chung, tìm kiếm 2 cột, Google OAuth & đồng bộ đa tab
+│       ├── cart.js                            # Quản lý giỏ hàng theo tài khoản
+│       ├── checkout.js                        # Quy tắc người nhận, mã giảm giá & cổng VietQR 15 phút
+│       ├── contact.js                         # Xử lý biểu mẫu Liên hệ (≥ 20 ký tự)
+│       ├── course-detail.js                   # Chi tiết khóa học, video bài giảng/học thử & đánh giá
+│       ├── courses.js                         # Tìm kiếm không dấu, lọc, sắp xếp, phân trang & đồng bộ URL
+│       ├── data.js                            # Bộ dữ liệu mẫu 55 khóa học tiếng Việt (khoaHoc)
+│       ├── home.js                            # Banner slideshow, 6 chuyên ngành & 4 nhóm khóa học
+│       ├── login.js                           # Đăng nhập học viên & khôi phục mật khẩu OTP (EmailJS)
+│       ├── my-courses.js                      # Tiến độ học tập, cấp chứng nhận A4 & lịch sử đơn hàng
+│       ├── profile.js                         # Hồ sơ cá nhân, đổi mật khẩu & danh sách yêu thích
+│       ├── register.js                        # Đăng ký tài khoản mới
+│       └── storage.js                         # Tầng lưu trữ 100% LocalStorage, hằng số KHOA_* & chống XSS
 └── thesis/
     ├── abs/
     │   ├── .gitkeep
@@ -187,51 +219,69 @@ csn-da24ttc-hotheloc-webbankhoahoc-frontend/
     │   └── .gitkeep
     ├── pdf/
     │   ├── .gitkeep
-    │   ├── baocao_CSN.pdf                     # Quyển báo cáo Đồ án Cơ sở ngành
-    │   ├── decuongchitiet_hotheloc.pdf        # Đề cương chi tiết đồ án
+    │   ├── baocao_CSN.pdf                     # Báo cáo Đồ án (PDF)
+    │   ├── decuongchitiet_hotheloc.pdf        # Đề cương chi tiết (PDF)
     │   └── poster.pdf                         # Poster EduCourses chuẩn in 60×90 cm
-    └── refs/                                  # 14 tài liệu tham khảo
-        ├── .gitkeep
-        ├── Bootstrap 5 Tutorial.pdf
-        ├── CSS Flexbox (Flexible Box Layout).pdf
-        ├── CSS Grid Layout.pdf
-        ├── CSS Media Queries.pdf
-        ├── CSS Responsive Web Design.pdf
-        ├── Git.pdf
-        ├── HTML Semantic Elements.pdf
-        ├── IEEE-2019-Li-Zhang-Responsive-Web-HTML5-CSS3.pdf
-        ├── IJRBS-2022-Miya-Govender-UX-UI-Online-Learning.pdf
-        ├── IRJET-V8I6597.pdf
-        ├── JavaScript HTML DOM.pdf
-        ├── JavaScript JSON.pdf
-        ├── Responsive Web Design – A List Apart.pdf
-        └── Web Storage API.pdf
+    └── refs/                                  # 14 tài liệu tham khảo PDF
 ```
 
 ---
 
-## 6. Hướng dẫn chạy cục bộ & kiểm thử nhanh
+## 5. Hướng dẫn Clone, Cài đặt & Chạy cục bộ
 
-### 6.1. Khởi chạy website
+Dự án là **website Front-end tĩnh 100%**, **không cần cài đặt cơ sở dữ liệu hay máy chủ Back-end** và không cần chạy `npm install`.
 
-1. Sao chép kho mã nguồn về máy:
+### 5.1. Yêu cầu môi trường
+- **Trình duyệt hiện đại:** Google Chrome, Microsoft Edge hoặc Firefox phiên bản mới (có kết nối Internet để tải Bootstrap CDN, ảnh mã VietQR và video YouTube nhúng).
+- **Git:** Để tải mã nguồn từ GitHub.
+- **Visual Studio Code + tiện ích Live Server** *(khuyến nghị)* — hoặc Python 3 / Node.js để mở máy chủ HTTP cục bộ.
 
-   ```bash
-   git clone https://github.com/holoc2021tv/csn-da24ttc-hotheloc-webbankhoahoc-frontend.git
-   ```
+### 5.2. Các bước Clone và khởi chạy
 
-2. Mở thư mục dự án bằng **Visual Studio Code**.
-3. Cài tiện ích **Live Server**, nhấp chuột phải vào `index.html` ở thư mục gốc và chọn **Open with Live Server** (mặc định mở tại `http://127.0.0.1:5500`) để trình phát video YouTube nhúng và các đường dẫn tương đối hoạt động đầy đủ.
+**Bước 1 — Sao chép kho mã nguồn về máy:**
 
-### 6.2. Bảng kiểm thử nhanh cho giảng viên
+```bash
+git clone https://github.com/holoc2021tv/csn-da24ttc-hotheloc-webbankhoahoc-frontend.git
+```
 
-| Luồng kiểm thử | Đường dẫn / Thao tác | Ghi chú |
+**Bước 2 — Di chuyển vào thư mục dự án:**
+
+```bash
+cd csn-da24ttc-hotheloc-webbankhoahoc-frontend
+```
+
+**Bước 3 — Khởi chạy trên máy chủ HTTP cục bộ** *(chọn 1 trong 3 cách sau)*:
+
+- **Cách 1 — Visual Studio Code + Live Server *(Khuyến nghị)*:**
+  1. Mở thư mục dự án bằng **Visual Studio Code** (`code .`).
+  2. Cài tiện ích **Live Server** (*Ritwick Dey*).
+  3. Nhấp chuột phải vào tệp `index.html` ở thư mục gốc → chọn **Open with Live Server**.
+  4. Trình duyệt tự động mở tại **`http://127.0.0.1:5500/index.html`**.
+
+- **Cách 2 — Chạy nhanh bằng Python 3:**
+  ```bash
+  python -m http.server 5500
+  ```
+  Sau đó mở trình duyệt tại **`http://127.0.0.1:5500/index.html`**.
+
+- **Cách 3 — Chạy nhanh bằng Node.js:**
+  ```bash
+  npx serve -l 5500 .
+  ```
+  Sau đó mở trình duyệt tại **`http://127.0.0.1:5500/index.html`**.
+
+> **Khuyến nghị quan trọng:** Nên chạy qua giao thức `http://127.0.0.1:5500` thay vì nhấp đúp mở trực tiếp tệp `file:///...` để trình phát YouTube nhúng, đăng nhập Google OAuth và đồng bộ sự kiện giữa các tab hoạt động đầy đủ nhất.
+
+### 5.3. Hướng dẫn kiểm thử nhanh cho Giảng viên / Hội đồng
+
+| Kịch bản kiểm thử | Đường dẫn / Thao tác | Kết quả mong đợi |
 | :--- | :--- | :--- |
-| **Trải nghiệm Học viên** | Mở `index.html` → `src/html/register.html` hoặc `login.html` | Có thể đăng ký mới ngay trên trình duyệt hoặc dùng nút *Tiếp tục với Google* |
-| **Áp dụng mã giảm giá** | Tại `src/html/checkout.html` nhập `TVU2026` hoặc `EDU50K` | `TVU2026` giảm **10%**, `EDU50K` giảm **50.000đ** (chặn tổng tiền âm) |
-| **Cổng Quản trị viên** | Mở `src/html/admin-login.html` | Kênh quản trị lưu khóa riêng `admin` trong `localStorage`, mở song song không đè phiên học viên |
-| **Khôi phục dữ liệu mẫu** | DevTools (`F12`) → *Application → Local Storage* | Xóa các khóa dữ liệu (`khoaHoc`, `taiKhoan`, `donHang`...) hoặc *Clear All* rồi tải lại trang để về mặc định `55` khóa học |
+| **Trải nghiệm Học viên** | `index.html` → `src/html/register.html` hoặc `login.html` | Đăng ký mới ngay trên trình duyệt hoặc dùng nút *Tiếp tục với Google*; giỏ tạm khách tự gộp vào tài khoản |
+| **Áp mã giảm giá & VietQR** | Tại `src/html/checkout.html` nhập `TVU2026` (`-10%`) hoặc `EDU50K` (`-50.000đ`) | Tự sinh mã nội dung chuyển khoản `EDUxxxxxx` mới theo mức giá mới, cập nhật ảnh QR và giữ nguyên khi bấm `F5` |
+| **Khóa học miễn phí (`0đ`)** | Lọc mức giá *Miễn phí* (`KH46` hoặc `KH49`) → Thanh toán | Ẩn khung VietQR, kích hoạt ngay sang `my-courses.html`, học `100%` cấp mã chứng nhận `CERT-EDU-...` |
+| **Cổng Quản trị viên (9 phân hệ)** | Mở `src/html/admin-login.html` → `src/html/admin.html` | Mở song song không ghi đè phiên học viên; duyệt đơn VietQR, xem 4 biểu đồ SVG và xuất báo cáo CSV |
+| **Khôi phục dữ liệu mặc định** | Mở DevTools (`F12`) → *Application → Local Storage* → *Clear All* → tải lại trang | Hệ thống tự khởi tạo lại nguyên vẹn `55` khóa học, `6` danh mục và `2` mã giảm giá gốc |
 
-### 6.3. Cấu hình gửi mã OTP qua EmailJS *(tùy chọn)*
+### 5.4. Cấu hình gửi mã OTP qua EmailJS *(tùy chọn)*
 
-Chức năng gửi mã OTP 6 chữ số khôi phục mật khẩu học viên trên `src/html/login.html` đã được cấu hình sẵn trong `src/js/login.js` (`CAU_HINH_EMAILJS_OTP`) để chạy thử trực tiếp. Khi triển khai bằng tài khoản **EmailJS** riêng, thay 3 thông số (`serviceId`, `templateId`, `publicKey`) và bật **Allowed Domains** trên bảng điều khiển EmailJS để bảo vệ hạn mức 200 thư/tháng của gói miễn phí.
+Chức năng gửi mã OTP 6 chữ số khôi phục mật khẩu học viên tại `src/html/login.html` đã được thiết lập sẵn trong `src/js/login.js` (`CAU_HINH_EMAILJS_OTP`) để dùng thử trực tiếp. Khi triển khai bằng tài khoản **EmailJS** riêng, cập nhật 3 khóa cấu hình (`serviceId`, `templateId`, `publicKey`) và bật **Allowed Domains** trên trang quản trị EmailJS.

@@ -7,8 +7,22 @@
 
 document.addEventListener('DOMContentLoaded', function() {
     capNhatHuyHieuGioHang();
+    capNhatNutCTAGioiThieu();
     hienThiThongKeGioiThieu();
 });
+
+function capNhatNutCTAGioiThieu() {
+    var nutCTA = document.getElementById('nut-cta-tai-khoan-gioi-thieu');
+    if (!nutCTA) return;
+    var nguoiDung = typeof layNguoiDungHienTai === 'function' ? layNguoiDungHienTai() : null;
+    if (nguoiDung && nguoiDung.email) {
+        nutCTA.href = layDuongDanTrang('my-courses.html');
+        nutCTA.textContent = 'Vào khóa học của tôi';
+    } else {
+        nutCTA.href = layDuongDanTrang('register.html?mode=add');
+        nutCTA.textContent = 'Tạo tài khoản miễn phí';
+    }
+}
 
 function hienThiThongKeGioiThieu() {
     var danhSachKhoaHoc = layTatCaKhoaHoc();
@@ -21,8 +35,21 @@ function hienThiThongKeGioiThieu() {
         tongLuotClick = tongLuotClick + Number(danhSachKhoaHoc[i].clicks || 0);
     }
 
-    document.getElementById('thong-ke-gioi-thieu-khoa-hoc').textContent = String(danhSachKhoaHoc.length);
-    document.getElementById('thong-ke-gioi-thieu-luot-xem').textContent = String(tongLuotXem);
-    document.getElementById('thong-ke-gioi-thieu-luot-click').textContent = String(tongLuotClick);
-    document.getElementById('thong-ke-gioi-thieu-danh-gia').textContent = String(danhSachDanhGia.length);
+    var oKH = document.getElementById('thong-ke-gioi-thieu-khoa-hoc');
+    var oXem = document.getElementById('thong-ke-gioi-thieu-luot-xem');
+    var oClick = document.getElementById('thong-ke-gioi-thieu-luot-click');
+    var oDG = document.getElementById('thong-ke-gioi-thieu-danh-gia');
+    if (oKH) oKH.textContent = String(danhSachKhoaHoc.length);
+    if (oXem) oXem.textContent = String(tongLuotXem);
+    if (oClick) oClick.textContent = String(tongLuotClick);
+    if (oDG) oDG.textContent = String(danhSachDanhGia.length);
+}
+
+function capNhatGiaoDienKhiDongBoTab(khoaThayDoi) {
+    if (khoaThayDoi === 'user' || khoaThayDoi === 'phienDangNhap') {
+        capNhatNutCTAGioiThieu();
+    }
+    if (khoaThayDoi === 'khoaHoc' || khoaThayDoi === 'danhGia') {
+        hienThiThongKeGioiThieu();
+    }
 }

@@ -12,6 +12,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="icon" type="image/svg+xml" href="../assets/images/logo-chinh.svg">
+    <script>try{if(localStorage.getItem('user'))document.documentElement.classList.add('edu-auth-hydrating');}catch(e){}</script>
 </head>
 <body>
 
@@ -103,8 +104,8 @@
                                         <input type="email" class="form-control form-control-sm" id="sua-email-nguoi-nhan" placeholder="Nhập địa chỉ email">
                                     </div>
                                     <div class="col-md-6">
-                                        <label for="sua-dia-chi-nguoi-nhan" class="form-label small fw-semibold">Địa chỉ chi tiết *</label>
-                                        <input type="text" class="form-control form-control-sm" id="sua-dia-chi-nguoi-nhan" placeholder="Số nhà, đường, phường/xã, tỉnh/thành phố">
+                                        <label for="sua-dia-chi-nguoi-nhan" class="form-label small fw-semibold">Địa chỉ liên hệ (không bắt buộc)</label>
+                                        <input type="text" class="form-control form-control-sm" id="sua-dia-chi-nguoi-nhan" placeholder="Không bắt buộc với khóa học trực tuyến">
                                     </div>
                                 </div>
                                 <div class="d-flex justify-content-end gap-2">
@@ -114,15 +115,16 @@
                             </div>
 
                             <div class="d-none">
-                                <input type="text" id="ho-ten-thanh-toan" required>
-                                <input type="email" id="email-thanh-toan" required>
-                                <input type="tel" id="so-dien-thoai-thanh-toan" minlength="10" maxlength="10" pattern="[0-9]{10}" required>
-                                <input type="text" id="dia-chi-thanh-toan" readonly>
+                                <input type="text" id="ho-ten-thanh-toan">
+                                <input type="email" id="email-thanh-toan">
+                                <input type="tel" id="so-dien-thoai-thanh-toan" minlength="10" maxlength="10" pattern="[0-9]{10}">
+                                <input type="text" id="dia-chi-thanh-toan" placeholder="Chưa có địa chỉ mặc định" readonly>
                                 <input type="radio" name="recipientMode" id="che-do-nguoi-nhan-mac-dinh" value="self" checked>
                                 <input type="radio" name="recipientMode" id="che-do-nguoi-nhan-khac" value="other">
                                 <div id="hop-nhap-dia-chi-khac">
                                     <input type="text" id="ho-ten-nguoi-nhan-khac">
                                     <input type="tel" id="so-dien-thoai-nguoi-nhan-khac">
+                                    <input type="email" id="email-nguoi-nhan-khac">
                                     <input type="text" id="o-nhap-dia-chi-khac">
                                 </div>
                             </div>
@@ -204,10 +206,6 @@
                                         </div>
                                     </div>
                             </div>
-
-                            <button type="submit" class="btn btn-danger btn-lg w-100 fw-bold">
-                                <i class="bi bi-shield-check me-2"></i>Xác Nhận & Thanh Toán Ngay
-                            </button>
                         </form>
                     </div>
                 </section>
@@ -226,6 +224,10 @@
                             <div id="thong-bao-ma-giam-gia" class="small text-success mt-1 d-none"></div>
                         </div>
                         <hr>
+                        <div class="thong-tin-phu-khoa-hoc mb-2">
+                            <div class="text-secondary small">Tạm tính:</div>
+                            <div id="tam-tinh-thanh-toan" class="fw-semibold text-dark">0đ</div>
+                        </div>
                         <div class="thong-tin-phu-khoa-hoc mb-2 d-none" id="dong-giam-gia-thanh-toan">
                             <div class="text-secondary small">Giảm giá (Voucher):</div>
                             <div id="so-tien-giam-thanh-toan" class="text-success fw-semibold">-0đ</div>
@@ -234,6 +236,9 @@
                             <div class="text-dark fw-bold fs-5">Tổng thanh toán:</div>
                             <div id="tong-tien-thanh-toan" class="text-danger fw-bold fs-4">0đ</div>
                         </div>
+                        <button type="submit" id="nut-xac-nhan-thanh-toan" form="bieu-mau-thanh-toan" class="btn btn-danger btn-lg w-100 fw-bold mt-4">
+                            <i class="bi bi-shield-check me-2"></i>Xác nhận thanh toán
+                        </button>
                     </div>
                 </aside>
             </div>

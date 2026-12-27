@@ -109,7 +109,7 @@ function ganSuKienBieuMauDangKy() {
             return;
         }
 
-        var ketQuaDoc = docDuLieuJSONCoTrangThai('taiKhoan', true);
+        var ketQuaDoc = docDuLieuJSONCoTrangThai(KHOA_LUU_TAI_KHOAN, true);
         if (ketQuaDoc.tonTai && !ketQuaDoc.hopLe) {
             hienThiThongBao('Dữ liệu tài khoản trong LocalStorage đang bị lỗi JSON, chưa thể đăng ký mới.', 'danger');
             return;
@@ -150,7 +150,7 @@ function ganSuKienBieuMauDangKy() {
         };
 
         danhSachNguoiDung.push(taiKhoanMoi);
-        if (!luuDuLieuJSON('taiKhoan', danhSachNguoiDung)) {
+        if (!luuDuLieuJSON(KHOA_LUU_TAI_KHOAN, danhSachNguoiDung)) {
             hienThiThongBao('Không thể lưu tài khoản mới vào LocalStorage (bộ nhớ đầy hoặc bị chặn).', 'danger');
             return;
         }

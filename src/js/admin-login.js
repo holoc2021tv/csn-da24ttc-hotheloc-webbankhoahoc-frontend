@@ -62,7 +62,7 @@ function ganSuKienDangNhapQuanTri() {
         }
 
         damBaoTaiKhoanQuanTri();
-        var ketQuaDoc = docDuLieuJSONCoTrangThai('taiKhoan', true);
+        var ketQuaDoc = docDuLieuJSONCoTrangThai(KHOA_LUU_TAI_KHOAN, true);
         if (ketQuaDoc.tonTai && !ketQuaDoc.hopLe) {
             hienThiThongBao('Dữ liệu tài khoản đang bị lỗi định dạng JSON.', 'danger');
             return;

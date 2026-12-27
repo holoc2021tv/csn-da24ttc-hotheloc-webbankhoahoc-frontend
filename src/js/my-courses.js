@@ -83,6 +83,15 @@ function ganSuKienMoVideoBaiGiang() {
             document.body.classList.remove('edu-print-certificate');
         });
     }
+
+    var hopVideo = document.getElementById('hop-thoai-video-bai-giang');
+    if (hopVideo && hopVideo.getAttribute('data-da-gan-dung-video') !== '1') {
+        hopVideo.setAttribute('data-da-gan-dung-video', '1');
+        hopVideo.addEventListener('hidden.bs.modal', function() {
+            var khungVideo = document.getElementById('khung-chua-video-bai-giang');
+            if (khungVideo) khungVideo.innerHTML = '';
+        });
+    }
 }
 
 /* === 2. HIEN THI KHOA HOC DA MUA & LICH SU DON HANG === */
@@ -194,14 +203,25 @@ function taoHangLichSuDonHang(don) {
     var trangThaiHienThi = typeof chuanHoaTrangThaiDonHang === 'function'
         ? chuanHoaTrangThaiDonHang(don.status)
         : String(don.status || 'Không xác định');
+    var trangThaiRutGon = trangThaiHienThi;
+    var maTrangThai = don.orderStatus ? String(don.orderStatus).toLowerCase() : '';
+    if (kiemTraTrangThaiDonHopLe(don) || trangThaiHienThi.indexOf('Đã kích hoạt') > -1) {
+        trangThaiRutGon = 'Đã kích hoạt';
+    } else if (maTrangThai === 'pending' || trangThaiHienThi.indexOf('Chờ xác nhận') > -1) {
+        trangThaiRutGon = 'Chờ xác nhận';
+        lopBadge = 'bg-warning text-dark';
+    } else if (maTrangThai === 'cancelled' || trangThaiHienThi.indexOf('hủy') > -1 || trangThaiHienThi.indexOf('đóng') > -1 || trangThaiHienThi.indexOf('thay thế') > -1) {
+        trangThaiRutGon = 'Đã hủy';
+        lopBadge = 'bg-secondary';
+    }
 
     return '<tr>' +
         '  <td class="fw-bold text-primary">' + maHoaHTML(don.orderId) + phuMaTT + '</td>' +
         '  <td class="text-secondary small">' + maHoaHTML(don.createdAt) + '</td>' +
         '  <td><div class="fw-semibold">' + danhSachHTML + '</div></td>' +
-        '  <td><div class="badge bg-info-subtle text-dark border">' + maHoaHTML(phuongThucHienThi) + '</div></td>' +
+        '  <td><div class="badge bg-info-subtle text-dark border text-wrap">' + maHoaHTML(phuongThucHienThi) + '</div></td>' +
         '  <td class="fw-bold text-danger">' + maHoaHTML(dinhDangTienVND(don.totalAmount)) + '</td>' +
-        '  <td><div class="badge ' + lopBadge + '">' + maHoaHTML(trangThaiHienThi) + '</div></td>' +
+        '  <td><div class="badge text-wrap ' + lopBadge + '" title="' + maHoaHTML(trangThaiHienThi) + '">' + maHoaHTML(trangThaiRutGon) + '</div></td>' +
         '</tr>';
 }
 
@@ -366,7 +386,7 @@ function moHopThoaiChungNhan(maKhoaHoc) {
 
 // Lắng nghe đồng bộ đa tab (khi đăng xuất, hoàn thành bài hoặc có đơn mới duyệt ở tab khác)
 function capNhatGiaoDienKhiDongBoTab(khoaThayDoi) {
-    if (!khoaThayDoi || khoaThayDoi === 'donHang' || khoaThayDoi === 'chungNhan' || khoaThayDoi === 'taiKhoan' || String(khoaThayDoi).indexOf('tienDo') === 0) {
+    if (!khoaThayDoi || khoaThayDoi === 'donHang' || khoaThayDoi === 'chungNhan' || khoaThayDoi === KHOA_LUU_TAI_KHOAN || khoaThayDoi === 'khoaHoc' || khoaThayDoi === 'user' || khoaThayDoi === 'phienDangNhap' || String(khoaThayDoi).indexOf('tienDo') === 0) {
         hienThiKhoaHocVaDonHangCuaToi();
     }
 }

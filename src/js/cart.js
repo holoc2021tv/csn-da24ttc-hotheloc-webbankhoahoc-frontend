@@ -15,6 +15,24 @@ document.addEventListener('DOMContentLoaded', function() {
 function ganSuKienBangGioHang() {
     var thanBang = document.getElementById('bang-san-pham-gio-hang');
     var nutXoaTatCa = document.getElementById('nut-xoa-tat-ca-gio-hang');
+    var nutThanhToan = document.getElementById('nut-tien-hanh-thanh-toan');
+
+    if (nutThanhToan) {
+        nutThanhToan.addEventListener('click', function(e) {
+            var nguoiDung = typeof layNguoiDungHienTai === 'function' ? layNguoiDungHienTai() : null;
+            if (!nguoiDung || !nguoiDung.email) {
+                e.preventDefault();
+                if (typeof luuThongBaoChoChuyenTrang === 'function') {
+                    luuThongBaoChoChuyenTrang('Vui lòng đăng nhập tài khoản trước khi tiến hành thanh toán.', 'warning');
+                }
+                if (typeof luuDuongDanQuayLai === 'function') {
+                    luuDuongDanQuayLai(layDuongDanTrang('checkout.html'));
+                }
+                window.location.href = layDuongDanTrang('login.html');
+            }
+        });
+    }
+
     if (nutXoaTatCa) {
         nutXoaTatCa.addEventListener('click', function() {
             if (layGioHang().length === 0) {
@@ -113,7 +131,7 @@ function hienThiBangGioHang() {
         maHTML += '  </td>';
         maHTML += '  <td class="align-middle fw-bold text-dark">' + maHoaHTML(dinhDangTienVND(thanhTien)) + '</td>';
         maHTML += '  <td class="align-middle text-end">';
-        maHTML += '    <button type="button" class="btn btn-outline-danger btn-sm nut-xoa-san-pham-gio-hang" data-ma-khoa-hoc="' + maHoaHTML(sanPham.id) + '">';
+        maHTML += '    <button type="button" class="btn btn-outline-danger btn-sm nut-xoa-san-pham-gio-hang" data-ma-khoa-hoc="' + maHoaHTML(sanPham.id) + '" aria-label="Xóa khóa học khỏi giỏ" title="Xóa khóa học">';
         maHTML += '      <i class="bi bi-trash"></i>';
         maHTML += '    </button>';
         maHTML += '  </td>';

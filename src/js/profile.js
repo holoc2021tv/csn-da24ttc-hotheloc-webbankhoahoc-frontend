@@ -28,7 +28,7 @@ function taiHoSoNguoiDung() {
         return;
     }
 
-    var danhSachNguoiDung = docDuLieuJSON('taiKhoan', []);
+    var danhSachNguoiDung = docDuLieuJSON(KHOA_LUU_TAI_KHOAN, []);
     var thongTinKhop = nguoiDungHienTai;
 
     for (var i = 0; i < danhSachNguoiDung.length; i++) {
@@ -156,7 +156,7 @@ function ganSuKienCapNhatHoSo() {
     function timTaiKhoanHienTaiTrongKho() {
         var phien = layNguoiDungHienTai();
         if (!phien || !phien.email) return null;
-        var kq = docDuLieuJSONCoTrangThai('taiKhoan', true);
+        var kq = docDuLieuJSONCoTrangThai(KHOA_LUU_TAI_KHOAN, true);
         var ds = kq.duLieu.slice();
         for (var i = 0; i < ds.length; i++) {
             if (ds[i] && typeof ds[i].email === 'string' && ds[i].email.toLowerCase() === phien.email.toLowerCase()) {
@@ -236,7 +236,7 @@ function ganSuKienCapNhatHoSo() {
         duLieu.user.address = diaChi;
         duLieu.ds[duLieu.index] = duLieu.user;
 
-        if (!luuDuLieuJSON('taiKhoan', duLieu.ds)) {
+        if (!luuDuLieuJSON(KHOA_LUU_TAI_KHOAN, duLieu.ds)) {
             hienThiThongBao('Không thể lưu thay đổi vào LocalStorage!', 'danger');
             return;
         }
@@ -248,15 +248,25 @@ function ganSuKienCapNhatHoSo() {
 
         dongHopThoai(hopThoai);
         taiHoSoNguoiDung();
-        if (typeof capNhatGiaoDienNguoiDung === 'function') {
-            capNhatGiaoDienNguoiDung();
+        if (typeof capNhatThanhMenu === 'function') {
+            capNhatThanhMenu();
         }
         hienThiThongBao(mkMoi !== '' ? 'Đã cập nhật hồ sơ và thiết lập mật khẩu thành công!' : 'Đã cập nhật hồ sơ cá nhân thành công!', 'success');
     });
 }
 
 function capNhatGiaoDienKhiDongBoTab(khoaThayDoi) {
-    if (String(khoaThayDoi).indexOf('yeuThich') === 0 || khoaThayDoi === 'donHang' || khoaThayDoi === 'khoaHoc' || khoaThayDoi === 'taiKhoan') {
+    if (khoaThayDoi === 'user' || khoaThayDoi === 'phienDangNhap') {
+        var phien = layNguoiDungHienTai();
+        if (!phien || !phien.email) {
+            window.location.replace(layDuongDanTrang('login.html'));
+            return;
+        }
+        taiHoSoNguoiDung();
+        hienThiKhoaHocYeuThichHoSo();
+        return;
+    }
+    if (String(khoaThayDoi).indexOf('yeuThich') === 0 || khoaThayDoi === 'donHang' || khoaThayDoi === 'khoaHoc' || khoaThayDoi === KHOA_LUU_TAI_KHOAN) {
         taiHoSoNguoiDung();
         hienThiKhoaHocYeuThichHoSo();
     }

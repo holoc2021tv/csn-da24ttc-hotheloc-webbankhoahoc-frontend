@@ -433,12 +433,28 @@ img, svg, video, iframe {
 
 .khung-thong-bao-noi {
     position: fixed;
-    top: 82px;
+    top: auto;
+    bottom: 20px;
     right: 20px;
     z-index: 1090;
     width: 350px;
     max-width: 92vw;
     pointer-events: none;
+}
+
+/* Chống nhấp nháy nút Đăng nhập trên thanh header trước khi JS đồng bộ phiên */
+html.edu-auth-hydrating .nhom-nut-menu-phai > a[href*="login.html"] {
+    visibility: hidden;
+}
+
+/* Chống nhấp nháy dữ liệu tĩnh (FOUC) trên trang chi tiết khóa học */
+#khung-chi-tiet-khoa-hoc .luoi-chi-tiet-khoa-hoc {
+    transition: opacity 0.18s ease;
+}
+
+#khung-chi-tiet-khoa-hoc.dang-tai-chi-tiet .luoi-chi-tiet-khoa-hoc {
+    opacity: 0;
+    visibility: hidden;
 }
 
 .khung-thong-bao-noi .toast {
@@ -633,7 +649,7 @@ img, svg, video, iframe {
         display: block !important;
         width: 100% !important;
         height: 100% !important;
-        max-height: 194mm !important;
+        max-height: 210mm !important;
         overflow: hidden !important;
         border: 0 !important;
         border-radius: 0 !important;
@@ -646,7 +662,7 @@ img, svg, video, iframe {
         display: block !important;
         width: 100% !important;
         height: 100% !important;
-        max-height: 194mm !important;
+        max-height: 210mm !important;
         margin: 0 !important;
         padding: 0 !important;
         overflow: hidden !important;
@@ -2845,12 +2861,6 @@ main h4, main .h4 {
     }
 }
 
-.khung-thong-bao-noi {
-    top: 76px;
-    right: 16px;
-    z-index: 1090;
-}
-
 header.sticky-top {
     z-index: 1040;
 }
@@ -2964,21 +2974,32 @@ main .sticky-top,
 @media (max-width: 767.98px) {
     .hero-banner-moi .carousel-inner {
         height: auto;
-        aspect-ratio: 3480 / 1088;
+        aspect-ratio: 1.85 / 1;
+        min-height: 210px;
+    }
+
+    .hero-banner-moi .carousel-item,
+    .hero-banner-moi .carousel-item > a {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .anh-banner-full {
+        object-fit: cover;
+        object-position: left center;
     }
 
     .nut-chuyen-banner {
-        width: 32px;
-        height: 32px;
-        font-size: 0.95rem;
+        display: none;
     }
 
     .carousel-control-prev.nut-chuyen-banner {
-        left: 8px;
+        left: 4px;
     }
 
     .carousel-control-next.nut-chuyen-banner {
-        right: 8px;
+        right: 4px;
     }
 
     #trinh-chieu-banner-chinh .carousel-indicators {
@@ -2989,6 +3010,73 @@ main .sticky-top,
     #trinh-chieu-banner-chinh .carousel-indicators button {
         width: 8px;
         height: 8px;
+    }
+
+    /* Thu gọn khối Danh mục chuyên ngành trên điện thoại cho cân đối với Banner */
+    .khu-chuyen-nganh {
+        padding-top: 0.85rem !important;
+        padding-bottom: 1.15rem !important;
+    }
+
+    .khu-chuyen-nganh h2 {
+        font-size: 1.2rem !important;
+        margin-bottom: 0.25rem !important;
+    }
+
+    .khu-chuyen-nganh p.text-muted {
+        font-size: 12.5px !important;
+        margin-bottom: 0.75rem !important;
+    }
+
+    #khung-danh-muc-trang-chu {
+        --bs-gutter-x: 0.6rem;
+        --bs-gutter-y: 0.6rem;
+    }
+
+    #khung-danh-muc-trang-chu .the-nganh {
+        padding: 0.65rem 0.5rem;
+        border-radius: 12px;
+    }
+
+    #khung-danh-muc-trang-chu .the-nganh__khung-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        font-size: 1.05rem;
+        margin-bottom: 0.4rem;
+    }
+
+    #khung-danh-muc-trang-chu .the-nganh__ten {
+        font-size: 13.5px !important;
+        margin-bottom: 0.15rem;
+    }
+
+    #khung-danh-muc-trang-chu .the-nganh__so-luong {
+        font-size: 11.5px;
+    }
+
+    #khung-danh-muc-trang-chu > .col-6:last-child {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    #khung-danh-muc-trang-chu .the-nganh--tat-ca {
+        flex-direction: row;
+        justify-content: center;
+        gap: 0.6rem;
+        padding: 0.6rem 1rem;
+        text-align: left;
+    }
+
+    #khung-danh-muc-trang-chu .the-nganh--tat-ca .the-nganh__khung-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 0.95rem;
+        margin-bottom: 0;
+    }
+
+    #khung-danh-muc-trang-chu .the-nganh--tat-ca .the-nganh__ten {
+        margin-bottom: 0;
     }
 }
 
@@ -3953,50 +4041,79 @@ html {
     }
 }
 
-/* Bang lich su giao dich tren my-courses.html - chong ep cot khoa hoc */
+/* Bang lich su giao dich tren my-courses.html - gon dep khong tran ngang tren Desktop */
 .bang-lich-su-giao-dich {
-    min-width: 820px;
+    width: 100%;
+    table-layout: auto;
 }
 .bang-lich-su-giao-dich .col-ma-don {
-    width: 16%;
-    min-width: 135px;
+    width: 15%;
     white-space: nowrap;
 }
 .bang-lich-su-giao-dich .col-thoi-gian {
-    width: 13%;
-    min-width: 110px;
+    width: 14%;
 }
 .bang-lich-su-giao-dich .col-khoa-hoc {
-    width: 37%;
-    min-width: 270px;
+    width: 34%;
 }
 .bang-lich-su-giao-dich .col-phuong-thuc {
-    width: 12%;
-    min-width: 110px;
-    white-space: nowrap;
+    width: 14%;
 }
 .bang-lich-su-giao-dich .col-tong-tien {
-    width: 10%;
-    min-width: 95px;
+    width: 11%;
     white-space: nowrap;
 }
 .bang-lich-su-giao-dich .col-trang-thai {
     width: 12%;
-    min-width: 115px;
-    white-space: nowrap;
 }
 .bang-lich-su-giao-dich td ul {
-    min-width: 240px;
     line-height: 1.45;
 }
 
 /* Che do in chung nhan ngang 1 trang A4 - ghi de media query hep */
 @media print {
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+
+    body.edu-print-certificate {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        overflow: hidden !important;
+        background: #ffffff !important;
+    }
+
+    body.edu-print-certificate #hop-thoai-chung-nhan {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+    }
+
+    body.edu-print-certificate #hop-thoai-chung-nhan .modal-dialog {
+        width: 287mm !important;
+        max-width: 287mm !important;
+        height: 200mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
     body.edu-print-certificate .chung-nhan-coursera {
-        width: 281mm !important;
-        max-width: 281mm !important;
-        height: 194mm !important;
-        max-height: 194mm !important;
+        width: 287mm !important;
+        max-width: 287mm !important;
+        height: 200mm !important;
+        max-height: 200mm !important;
+        margin: 0 !important;
         aspect-ratio: auto !important;
         padding: 3mm !important;
         border: 2px solid #94a3b8 !important;

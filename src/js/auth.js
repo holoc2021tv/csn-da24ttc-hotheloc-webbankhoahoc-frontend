@@ -48,33 +48,28 @@ function khoiTaoThanhThongBaoChayNgang() {
         }
     ];
     var dsTin = dsTinMacDinh;
-    try {
-        var tho = localStorage.getItem('thongBaoTrangChu');
-        if (tho) {
-            var daParse = JSON.parse(tho);
-            if (Array.isArray(daParse) && daParse.length > 0) {
-                dsTin = [];
-                for (var k = 0; k < daParse.length; k++) {
-                    var item = daParse[k];
-                    if (item && item.tuKhoa && item.moTa) {
-                        var tkStr = String(item.tuKhoa);
-                        var mtStr = String(item.moTa).replace(/\b55\s+khóa học\b/i, soKhoaHocThuc + ' khóa học');
-                        if (tkStr.indexOf('HỘI VIÊN VIP') > -1 || mtStr.indexOf('3.000.000') > -1) {
-                            dsTin.push(dsTinMacDinh[1]);
-                        } else {
-                            dsTin.push({
-                                tuKhoa: tkStr,
-                                moTa: mtStr,
-                                nhanNut: String(item.nhanNut || 'Xem ngay →'),
-                                duongDan: layDuongDanTrang(item.duongDan || 'courses.html')
-                            });
-                        }
-                    }
+    var daParse = docDuLieuJSON(KHOA_THONG_BAO_TRANG_CHU, []);
+    if (Array.isArray(daParse) && daParse.length > 0) {
+        dsTin = [];
+        for (var k = 0; k < daParse.length; k++) {
+            var item = daParse[k];
+            if (item && item.tuKhoa && item.moTa) {
+                var tkStr = String(item.tuKhoa);
+                var mtStr = String(item.moTa).replace(/\b55\s+khóa học\b/i, soKhoaHocThuc + ' khóa học');
+                if (tkStr.indexOf('HỘI VIÊN VIP') > -1 || mtStr.indexOf('3.000.000') > -1) {
+                    dsTin.push(dsTinMacDinh[1]);
+                } else {
+                    dsTin.push({
+                        tuKhoa: tkStr,
+                        moTa: mtStr,
+                        nhanNut: String(item.nhanNut || 'Xem ngay →'),
+                        duongDan: layDuongDanTrang(item.duongDan || 'courses.html')
+                    });
                 }
-                if (dsTin.length === 0) dsTin = dsTinMacDinh;
             }
         }
-    } catch (err) {}
+        if (dsTin.length === 0) dsTin = dsTinMacDinh;
+    }
 
     var motVongHTML = '';
     for (var i = 0; i < dsTin.length; i++) {
@@ -169,7 +164,7 @@ function timTaiKhoanTrongHeThong(email) {
     if (!email) {
         return null;
     }
-    var ketQua = docDuLieuJSONCoTrangThai('taiKhoan', true);
+    var ketQua = docDuLieuJSONCoTrangThai(KHOA_LUU_TAI_KHOAN, true);
     if (!ketQua.tonTai || !ketQua.hopLe) {
         return null;
     }
@@ -182,9 +177,7 @@ function timTaiKhoanTrongHeThong(email) {
     return null;
 }
 
-function kiemTraTaiKhoanBiKhoa(taiKhoan) {
-    return Boolean(taiKhoan && taiKhoan.status === 'locked');
-}
+// Su dung ham dung chung kiemTraTaiKhoanBiKhoa(taiKhoanHoacEmail) tu storage.js (ho tro ca doi tuong lan email)
 
 function kiemTraQuyenTruyCapQuanTriNgay() {
     var duongDanHienTai = String(window.location.pathname || '').toLowerCase();
@@ -226,7 +219,7 @@ function kiemTraQuyenTruyCapQuanTriNgay() {
 }
 
 function damBaoTaiKhoanQuanTri() {
-    var ketQuaDoc = docDuLieuJSONCoTrangThai('taiKhoan', true);
+    var ketQuaDoc = docDuLieuJSONCoTrangThai(KHOA_LUU_TAI_KHOAN, true);
     if (ketQuaDoc.tonTai && !ketQuaDoc.hopLe) {
         return;
     }
@@ -263,7 +256,7 @@ function damBaoTaiKhoanQuanTri() {
     }
 
     if (coThayDoi || !ketQuaDoc.tonTai) {
-        luuDuLieuJSON('taiKhoan', danhSachNguoiDung);
+        luuDuLieuJSON(KHOA_LUU_TAI_KHOAN, danhSachNguoiDung);
     }
 }
 
@@ -633,7 +626,7 @@ function ganGoiYTimKiemTuDong(oNhap, vungNeo) {
             }
             cotPhaiHTML += '  </div>';
             var linkTatCa = layDuongDanTrang(tuKhoaTho !== '' ? ('courses.html?q=' + encodeURIComponent(tuKhoaTho)) : 'courses.html');
-            var nhanTatCa = tuKhoaTho !== '' ? ('Xem tất cả ' + tongKhop + ' kết quả') : 'Xem tất cả 55 khóa học';
+            var nhanTatCa = tuKhoaTho !== '' ? ('Xem tất cả ' + tongKhop + ' kết quả') : ('Xem tất cả ' + dsMo.length + ' khóa học');
             cotPhaiHTML += '  <a href="' + linkTatCa + '" class="nut-xem-tat-ca-goi-y">' + nhanTatCa + ' <i class="bi bi-arrow-right ms-1"></i></a>';
         }
         cotPhaiHTML += '</div>';
@@ -886,7 +879,7 @@ function hienThiNoiDungHopThoaiYeuThich() {
 /* === CAP NHAT THANH DIEU HUONG KHI DANG NHAP === */
 
 function khoiPhucNutDangNhapMenu() {
-    var cacDropdown = document.querySelectorAll('.nhom-nut-menu-phai .dropdown[data-edu-auth-dropdown="1"]');
+    var cacDropdown = document.querySelectorAll('.dropdown[data-menu-tai-khoan="1"]');
     for (var i = 0; i < cacDropdown.length; i++) {
         var dd = cacDropdown[i];
         var cha = dd.parentElement;
@@ -900,7 +893,7 @@ function khoiPhucNutDangNhapMenu() {
 }
 
 function thayNutDangNhapBangDropdown(lopBtn, nhanHTML, tenAnToan, emailAnToan, cacMucHTML) {
-    var khungDaCo = document.querySelector('.nhom-nut-menu-phai .dropdown[data-edu-auth-dropdown="1"]');
+    var khungDaCo = document.querySelector('.dropdown[data-menu-tai-khoan="1"]');
     var mucHTML =
         '<button class="btn ' + lopBtn + ' dropdown-toggle d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">' +
         nhanHTML + ' ' + tenAnToan +
@@ -924,7 +917,7 @@ function thayNutDangNhapBangDropdown(lopBtn, nhanHTML, tenAnToan, emailAnToan, c
         }
         var khung = document.createElement('div');
         khung.className = 'dropdown';
-        khung.setAttribute('data-edu-auth-dropdown', '1');
+        khung.setAttribute('data-menu-tai-khoan', '1');
         khung.innerHTML = mucHTML;
         cha.replaceChild(khung, lienKet);
         return khung;
@@ -932,12 +925,28 @@ function thayNutDangNhapBangDropdown(lopBtn, nhanHTML, tenAnToan, emailAnToan, c
     return null;
 }
 
+function hoanTatDongBoHeaderAuth() {
+    if (document.documentElement) {
+        document.documentElement.classList.remove('edu-auth-hydrating');
+    }
+}
+
+window.addEventListener('pageshow', function(e) {
+    if (e && e.persisted) {
+        capNhatThanhMenu();
+        if (typeof capNhatHuyHieuGioHang === 'function') {
+            capNhatHuyHieuGioHang();
+        }
+    }
+});
+
 function capNhatThanhMenu() {
     var nguoiDung = layNguoiDungHienTai();
     var phienAdmin = kiemTraLaQuanTriVien() ? layQuanTriVienHienTai() : null;
 
     if ((!nguoiDung || !nguoiDung.email) && !phienAdmin) {
         khoiPhucNutDangNhapMenu();
+        hoanTatDongBoHeaderAuth();
         return;
     }
 
@@ -957,6 +966,7 @@ function capNhatThanhMenu() {
                 window.location.href = layDuongDanTrang('index.html');
             });
         }
+        hoanTatDongBoHeaderAuth();
         return;
     }
 
@@ -982,6 +992,7 @@ function capNhatThanhMenu() {
             }
         });
     }
+    hoanTatDongBoHeaderAuth();
 }
 
 function khoiTaoKhungChatHoTroDemo() {
@@ -1230,6 +1241,7 @@ function moHopThoai(mucTieu) {
             var nutDong = e.target && e.target.closest ? e.target.closest('[data-bs-dismiss="modal"]') : null;
             if (nutDong) {
                 e.preventDefault();
+                e.stopPropagation();
                 dongHopThoai(hopThoai);
             }
         });
@@ -1274,8 +1286,8 @@ function xoaTheThongBaoNgay(theCu) {
 }
 
 function hienThiThongBao(noiDungThongBao, loaiThongBao) {
-    var TOI_DA_THONG_BAO = 2;
-    var THOI_GIAN_AN_MS = 2600;
+    var TOI_DA_THONG_BAO = 1;
+    var THOI_GIAN_AN_MS = 2400;
     var noiDungSach = String(noiDungThongBao || '').trim();
     if (!noiDungSach) {
         return;
@@ -1285,7 +1297,7 @@ function hienThiThongBao(noiDungThongBao, loaiThongBao) {
     if (!vungChua) {
         vungChua = document.createElement('div');
         vungChua.id = 'vung-chua-thong-bao-edu';
-        vungChua.className = 'toast-container position-fixed end-0 p-3 khung-thong-bao-noi';
+        vungChua.className = 'toast-container position-fixed bottom-0 end-0 p-3 khung-thong-bao-noi';
         document.body.appendChild(vungChua);
     }
 
@@ -1306,7 +1318,7 @@ function hienThiThongBao(noiDungThongBao, loaiThongBao) {
     var danhSachHienTai = vungChua.querySelectorAll('.toast');
     for (var i = 0; i < danhSachHienTai.length; i++) {
         var theCu = danhSachHienTai[i];
-        if (theCu.getAttribute('data-toast-msg') === noiDungSach && theCu.getAttribute('data-toast-type') === loaiHopLe) {
+        if (theCu.getAttribute('data-noi-dung-tb') === noiDungSach && theCu.getAttribute('data-loai-tb') === loaiHopLe) {
             xoaTheThongBaoNgay(theCu);
         }
     }
@@ -1329,8 +1341,8 @@ function hienThiThongBao(noiDungThongBao, loaiThongBao) {
     theThongBao.setAttribute('role', 'alert');
     theThongBao.setAttribute('aria-live', 'assertive');
     theThongBao.setAttribute('aria-atomic', 'true');
-    theThongBao.setAttribute('data-toast-msg', noiDungSach);
-    theThongBao.setAttribute('data-toast-type', loaiHopLe);
+    theThongBao.setAttribute('data-noi-dung-tb', noiDungSach);
+    theThongBao.setAttribute('data-loai-tb', loaiHopLe);
 
     var khayNoiDung = document.createElement('div');
     khayNoiDung.className = 'd-flex';
@@ -1369,16 +1381,16 @@ function hienThiThongBao(noiDungThongBao, loaiThongBao) {
 }
 
 function luuThongBaoChoChuyenTrang(noiDungThongBao, loaiThongBao) {
-    luuDuLieuJSON('thongBaoCho', {
+    luuDuLieuJSON(KHOA_THONG_BAO_CHO, {
         noiDung: String(noiDungThongBao || ''),
         loai: loaiThongBao || 'info'
     });
 }
 
 function kiemTraVaHienThiThongBaoCho() {
-    var thongBaoCho = docDuLieuJSON('thongBaoCho', null);
+    var thongBaoCho = docDuLieuJSON(KHOA_THONG_BAO_CHO, null);
     if (thongBaoCho && thongBaoCho.noiDung) {
-        xoaDuLieuKho('thongBaoCho');
+        xoaDuLieuKho(KHOA_THONG_BAO_CHO);
         hienThiThongBao(thongBaoCho.noiDung, thongBaoCho.loai || 'info');
     }
 }
@@ -1435,7 +1447,7 @@ function ganDuPhongAnhLoiToanTrang() {
 }
 
 function ganSuKienDongBoNhieuTab() {
-    window.addEventListener('edu-data-updated', function(ev) {
+    window.addEventListener('suKienDongBoDuLieu', function(ev) {
         var k = (ev && ev.detail && ev.detail.key) ? ev.detail.key : '';
         if (k && typeof capNhatGiaoDienKhiDongBoTab === 'function') {
             capNhatGiaoDienKhiDongBoTab(k);
@@ -1483,7 +1495,7 @@ function ganSuKienDongBoNhieuTab() {
             }
             return;
         }
-        if (e.key === 'taiKhoan' || e.key === 'khoaHoc' || e.key === 'donHang' || e.key === 'nhatKyPhanTich' || e.key === 'danhGia' || e.key === 'lienHe' || e.key === 'danhMuc' || e.key === 'maGiamGia' || e.key.indexOf('yeuThich') === 0 || e.key.indexOf('tienDo') === 0 || e.key === 'daXem' || e.key === 'cauHinhNoiBat' || e.key === 'nhatKyLuotXem' || e.key === 'nhatKyThemGio') {
+        if (e.key === KHOA_LUU_TAI_KHOAN || e.key === 'khoaHoc' || e.key === 'donHang' || e.key === KHOA_NHAT_KY_PHAN_TICH || e.key === 'danhGia' || e.key === 'lienHe' || e.key === 'danhMuc' || e.key === 'maGiamGia' || e.key.indexOf('yeuThich') === 0 || e.key.indexOf('tienDo') === 0 || e.key === 'daXem' || e.key === 'cauHinhNoiBat' || e.key === KHOA_NHAT_KY_LUOT_XEM || e.key === KHOA_NHAT_KY_THEM_GIO) {
             kiemTraQuyenTruyCapQuanTriNgay();
             if (typeof capNhatGiaoDienKhiDongBoTab === 'function') {
                 capNhatGiaoDienKhiDongBoTab(e.key);
@@ -1700,7 +1712,7 @@ function thucHienDangNhapGoogle(hoTen, email, anhDaiDien) {
         return;
     }
 
-    var ketQuaDoc = docDuLieuJSONCoTrangThai('taiKhoan', true);
+    var ketQuaDoc = docDuLieuJSONCoTrangThai(KHOA_LUU_TAI_KHOAN, true);
     var danhSach = ketQuaDoc.duLieu.slice();
     var taiKhoan = null;
     var viTriTaiKhoan = -1;
@@ -1742,7 +1754,7 @@ function thucHienDangNhapGoogle(hoTen, email, anhDaiDien) {
             createdAt: new Date().toLocaleDateString('vi-VN')
         };
         danhSach.push(taiKhoan);
-        luuDuLieuJSON('taiKhoan', danhSach);
+        luuDuLieuJSON(KHOA_LUU_TAI_KHOAN, danhSach);
     } else {
         var canCapNhatTaiKhoan = false;
         if (!taiKhoan.googleLinked) {
@@ -1759,21 +1771,25 @@ function thucHienDangNhapGoogle(hoTen, email, anhDaiDien) {
         }
         if (canCapNhatTaiKhoan && viTriTaiKhoan >= 0) {
             danhSach[viTriTaiKhoan] = taiKhoan;
-            luuDuLieuJSON('taiKhoan', danhSach);
+            luuDuLieuJSON(KHOA_LUU_TAI_KHOAN, danhSach);
         }
     }
 
     luuTaiKhoanGoogle({ fullName: taiKhoan.fullName, email: taiKhoan.email });
+    var sdtDaLuu = String(taiKhoan.phone || '').trim();
+    var diaChiDaLuu = String(taiKhoan.address || '').trim();
+    if (diaChiDaLuu.toLowerCase() === 'chưa có địa chỉ mặc định' || diaChiDaLuu.toLowerCase() === 'địa chỉ mặc định của tài khoản đăng ký') {
+        diaChiDaLuu = '';
+    }
     var phien = {
         id: taiKhoan.id,
         fullName: taiKhoan.fullName,
         email: taiKhoan.email,
-        phone: taiKhoan.phone || '',
-        address: taiKhoan.address || '',
+        phone: sdtDaLuu,
+        address: diaChiDaLuu,
         avatar: taiKhoan.avatar || anhDaiDien || '',
         role: 'user',
-        createdAt: taiKhoan.createdAt || '',
-        rememberSession: true
+        createdAt: taiKhoan.createdAt || ''
     };
     themHoacCapNhatPhienNguoiDung(phien);
     locBoKhoaHocDaSoHuuKhoiGio();

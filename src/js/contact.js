@@ -7,8 +7,22 @@
 
 document.addEventListener('DOMContentLoaded', function() {
     capNhatHuyHieuGioHang();
+    dienSanThongTinLienHe();
     ganSuKienBieuMauLienHe();
 });
+
+function dienSanThongTinLienHe() {
+    var nguoiDung = (typeof layNguoiDungHienTai === 'function') ? layNguoiDungHienTai() : null;
+    if (!nguoiDung) return;
+    var oHoTen = document.getElementById('ho-ten-lien-he');
+    var oEmail = document.getElementById('email-lien-he');
+    if (oHoTen && !oHoTen.value.trim() && (nguoiDung.fullName || nguoiDung.hoTen)) {
+        oHoTen.value = nguoiDung.fullName || nguoiDung.hoTen;
+    }
+    if (oEmail && !oEmail.value.trim() && nguoiDung.email) {
+        oEmail.value = nguoiDung.email;
+    }
+}
 
 function ganSuKienBieuMauLienHe() {
     var bieuMauLienHe = document.getElementById('bieu-mau-lien-he');

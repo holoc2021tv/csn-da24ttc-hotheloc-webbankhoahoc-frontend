@@ -8,11 +8,25 @@
 
 document.addEventListener('DOMContentLoaded', function() {
     capNhatHuyHieuGioHang();
+    capNhatNutCTATrangChu();
     hienThiDanhMucTrangChu();
     hienThiBonMucKhoaHocTrangChu();
     hienThiKhuVucCaNhanHoa();
     ganSuKienTrangChu();
 });
+
+function capNhatNutCTATrangChu() {
+    var nutCTA = document.getElementById('nut-cta-tai-khoan-trang-chu');
+    if (!nutCTA) return;
+    var nguoiDung = typeof layNguoiDungHienTai === 'function' ? layNguoiDungHienTai() : null;
+    if (nguoiDung && nguoiDung.email) {
+        nutCTA.href = layDuongDanTrang('my-courses.html');
+        nutCTA.textContent = 'Vào khóa học của tôi';
+    } else {
+        nutCTA.href = layDuongDanTrang('register.html?mode=add');
+        nutCTA.textContent = 'Tạo tài khoản miễn phí';
+    }
+}
 
 function taoHTMLTheChuyenNganh(dm) {
     var link = layDuongDanTrang('courses.html?category=' + encodeURIComponent(dm.name));
@@ -158,9 +172,12 @@ function hienThiKhuVucCaNhanHoa() {
     }
 }
 function capNhatGiaoDienKhiDongBoTab(khoaThayDoi) {
+    if (khoaThayDoi === 'user' || khoaThayDoi === 'phienDangNhap') {
+        capNhatNutCTATrangChu();
+    }
     if (khoaThayDoi === 'khoaHoc' || String(khoaThayDoi).indexOf('yeuThich') === 0 || khoaThayDoi === 'daXem' ||
-        khoaThayDoi === 'danhMuc' || khoaThayDoi === 'cauHinhNoiBat' || khoaThayDoi === 'nhatKyLuotXem' ||
-        khoaThayDoi === 'nhatKyThemGio' || khoaThayDoi === 'donHang' || khoaThayDoi === 'danhGia') {
+        khoaThayDoi === 'danhMuc' || khoaThayDoi === 'cauHinhNoiBat' || khoaThayDoi === KHOA_NHAT_KY_LUOT_XEM ||
+        khoaThayDoi === KHOA_NHAT_KY_THEM_GIO || khoaThayDoi === 'donHang' || khoaThayDoi === 'danhGia') {
         hienThiDanhMucTrangChu();
         hienThiBonMucKhoaHocTrangChu();
         hienThiKhuVucCaNhanHoa();
