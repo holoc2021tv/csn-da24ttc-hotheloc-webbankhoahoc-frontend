@@ -31,17 +31,18 @@
 
 ### Thông tin đồ án
 
-| :--- | :--- |
-| **Tên đề tài** | Thiết kế front-end cho Website bán khóa học |
-| **Tên sản phẩm** | **EduCourses** — Website bán khóa học trực tuyến thuần Front-end |
-| **Sinh viên thực hiện** | Hồ Thế Lộc — MSSV: `110124109` — Lớp: `DA24TTC` |
-| **Thông tin liên hệ** | Điện thoại/Zalo: `0372765126` · Email: `holoc2021.tv@gmail.com` |
-| **Giảng viên hướng dẫn** | ThS. Phạm Minh Đương |
-| **Đơn vị** | Khoa Công nghệ Thông tin, Trường Kỹ thuật và Công nghệ, Đại học Trà Vinh |
+<table>
+  <tr><td><strong>Tên đề tài</strong></td><td>Thiết kế front-end cho Website bán khóa học</td></tr>
+  <tr><td><strong>Tên sản phẩm</strong></td><td><strong>EduCourses</strong> — Website bán khóa học trực tuyến thuần Front-end</td></tr>
+  <tr><td><strong>Sinh viên thực hiện</strong></td><td>Hồ Thế Lộc — MSSV: <code>110124109</code> — Lớp: <code>DA24TTC</code></td></tr>
+  <tr><td><strong>Thông tin liên hệ</strong></td><td>Điện thoại/Zalo: <code>0372765126</code> · Email: <code>holoc2021.tv@gmail.com</code></td></tr>
+  <tr><td><strong>Giảng viên hướng dẫn</strong></td><td>ThS. Phạm Minh Đương</td></tr>
+  <tr><td><strong>Đơn vị</strong></td><td>Khoa Công nghệ Thông tin, Trường Kỹ thuật và Công nghệ, Đại học Trà Vinh</td></tr>
+</table>
 
 ### Mục lục nhanh
 
-[1. Giới thiệu đề tài (Đề cương chi tiết)] · [2. Công nghệ sử dụng](#2-công-nghệ-sử-dụng) · [3. Kết quả đạt được](#3-kết-quả-đạt-được) · [4. Cấu trúc thư mục](#4-cấu-trúc-thư-mục-dự-án) · [5. Hướng dẫn Clone & Chạy cục bộ](#5-hướng-dẫn-clone-cài-đặt--chạy-cục-bộ)
+[1. Giới thiệu đề tài (Đề cương chi tiết)](#1-giới-thiệu-đề-tài) · [2. Công nghệ sử dụng](#2-công-nghệ-sử-dụng) · [3. Kết quả đạt được](#3-kết-quả-đạt-được) · [4. Cấu trúc thư mục](#4-cấu-trúc-thư-mục-dự-án) · [5. Hướng dẫn Clone & Chạy cục bộ](#5-hướng-dẫn-clone-cài-đặt--chạy-cục-bộ)
 
 ---
 
