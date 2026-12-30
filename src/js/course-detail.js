@@ -177,7 +177,7 @@ function layThongTinLoTrinhDayDu(khoaHoc) {
     var tongBai = Math.max(4, Number(khoaHoc.lessonsCount || 20));
     var loTrinhCoSan = Array.isArray(khoaHoc.roadmap) ? khoaHoc.roadmap : [];
     var baiHocCoSan = Array.isArray(khoaHoc.lessons) ? khoaHoc.lessons : [];
-    if (baiHocCoSan.length > 0) {
+    if (baiHocCoSan.length > tongBai) {
         tongBai = baiHocCoSan.length;
     }
 

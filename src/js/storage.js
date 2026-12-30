@@ -1828,7 +1828,7 @@ function layChiTietTienDoHocTap(maKhoaHoc, tongSoBai) {
             if (Array.isArray(muc.completedLessons)) {
                 for (var k = 0; k < muc.completedLessons.length; k++) {
                     var idx = Number(muc.completedLessons[k]);
-                    if (isFinite(idx) && idx >= 0 && dsBai.indexOf(idx) === -1) {
+                    if (isFinite(idx) && idx >= 0 && (Number(tongSoBai || 0) <= 0 || idx < tong) && dsBai.indexOf(idx) === -1) {
                         dsBai.push(idx);
                     }
                 }
@@ -1869,6 +1869,8 @@ function luuBaiDangHocGanNhat(maKhoaHoc, chiSoBai) {
                 percent: Number(muc.percent || 0),
                 completedLessons: Array.isArray(muc.completedLessons) ? muc.completedLessons.slice() : undefined,
                 lastLessonIndex: chiSo,
+                completedAt: muc.completedAt || '',
+                completedAtISO: muc.completedAtISO || '',
                 updatedAt: new Date().toLocaleString('vi-VN')
             };
             daTimThay = true;
@@ -1979,7 +1981,7 @@ function capNhatTienDoHocTap(maKhoaHoc, phanTramMoi) {
                 courseId: maKhoaHoc,
                 userEmail: emailHienTai,
                 percent: ketQuaCuoi,
-                completedLessons: Array.isArray(muc.completedLessons) ? muc.completedLessons.slice() : undefined,
+                completedLessons: ketQuaCuoi >= 100 ? undefined : (Array.isArray(muc.completedLessons) ? muc.completedLessons.slice() : undefined),
                 lastLessonIndex: typeof muc.lastLessonIndex === 'number' ? muc.lastLessonIndex : -1,
                 completedAt: ketQuaCuoi >= 100 ? (muc.completedAt || chuoiThoiGian) : (muc.completedAt || ''),
                 completedAtISO: ketQuaCuoi >= 100 ? (muc.completedAtISO || chuoiISO) : (muc.completedAtISO || ''),
@@ -2413,7 +2415,7 @@ function tinhChiSoMotKhoaHoc(kh, thuTu, demMuaMap, danhGiaMap, tt30) {
     var muaNen = Number(kh.purchases || kh.students || 0);
     var luotMuaThat = muaDon > muaNen ? muaDon : muaNen;
     var dg = danhGiaMap[kh.id];
-    var soDanhGiaThat = (dg && dg.soLuot > 0) ? dg.soLuot : Number(kh.reviewCount || 0);
+    var soDanhGiaThat = (dg && dg.soLuot > 0) ? dg.soLuot : Number(kh.ratingCount || kh.reviewCount || 0);
     var diemSaoThat = (dg && dg.soLuot > 0) ? Number((dg.tongSao / dg.soLuot).toFixed(2)) : Number(kh.rating || 0);
     var xem30 = Number(tt30.xem[kh.id] || 0);
     var thich30 = Number(tt30.thich[kh.id] || 0);

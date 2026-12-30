@@ -410,14 +410,17 @@ function ganSuKienQuenMatKhau() {
             chuyenBuocQuenMatKhau(2);
             xoaTrangCacOOtp();
             batDauDemNguocOtp(120);
+            if (nutBam && nutBam.id !== 'nut-gui-lai-otp-qmk') {
+                nutBam.disabled = false;
+                nutBam.innerHTML = nhanCu;
+            }
             hienThiThongBao('Đã gửi mã OTP 6 chữ số tới email ' + email + '. Vui lòng kiểm tra Hộp thư đến hoặc mục Thư rác (Spam).', 'success');
         }).catch(function(err) {
-            hienThiThongBao('Không thể gửi mã OTP qua Email: ' + (err && err.message ? err.message : 'Lỗi kết nối EmailJS.'), 'danger');
-        }).finally(function() {
             if (nutBam) {
                 nutBam.disabled = false;
                 nutBam.innerHTML = nhanCu;
             }
+            hienThiThongBao('Không thể gửi mã OTP qua Email: ' + (err && err.message ? err.message : 'Lỗi kết nối EmailJS.'), 'danger');
         });
     }
 

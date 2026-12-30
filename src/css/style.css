@@ -907,12 +907,6 @@ html.edu-auth-hydrating .nhom-nut-menu-phai > a[href*="login.html"] {
     display: block;
 }
 
-@media (max-width: 1199.98px) {
-    .admin-kpi-grid-v2 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
 @media (max-width: 991.98px) {
     .admin-sidebar {
         position: fixed;
@@ -1214,7 +1208,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     }
 }
 
-.hop-thoai-google-toi {
+.modal-content.hop-thoai-google-toi {
     background-color: #131314;
     color: #e3e3e3;
 }
@@ -1244,17 +1238,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .kpi-sac-indigo {
-    background: linear-gradient(135deg, #247fad 0%, #329dd2 100%);
     color: #ffffff;
 }
 
 .kpi-sac-emerald {
-    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
     color: #ffffff;
 }
 
 .kpi-sac-rose {
-    background: linear-gradient(135deg, #1b6b93 0%, #329dd2 100%);
     color: #ffffff;
 }
 
@@ -1284,10 +1275,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     }
 }
 .admin-account-avatar {
-    width: 32px;
-    height: 32px;
     border-radius: 50%;
-    background: #1e3a8a;
     color: #ffffff;
     display: flex;
     align-items: center;
@@ -1361,7 +1349,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .kpi-sac-amber {
-    background: linear-gradient(135deg, #c2570a, #f59e0b);
     color: #ffffff;
     border: none;
 }
@@ -2877,10 +2864,6 @@ main h4, main .h4 {
     .tieu-de-cta-chuyen-doi {
         font-size: 1.4rem;
     }
-}
-
-header.sticky-top {
-    z-index: 1040;
 }
 
 main .sticky-top,

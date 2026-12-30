@@ -1783,6 +1783,16 @@ function moChiTietDonHang(maDonHang) {
     var tatCaTienDo = (typeof layBanDoTienDoToanHeThong === 'function') ? layBanDoTienDoToanHeThong() : {};
     var khoaEmail = String(don.customerEmail || '').trim().toLowerCase();
     var tienDoHocVien = (tatCaTienDo && khoaEmail && tatCaTienDo[khoaEmail]) ? tatCaTienDo[khoaEmail] : {};
+    var banDoChungNhan = {};
+    if (khoaEmail && typeof layTatCaChungNhan === 'function') {
+        var dsCN = layTatCaChungNhan();
+        for (var cIdx = 0; cIdx < dsCN.length; cIdx++) {
+            var cn = dsCN[cIdx];
+            if (cn && String(cn.userEmail || '').trim().toLowerCase() === khoaEmail && cn.courseId && cn.certCode) {
+                banDoChungNhan[String(cn.courseId)] = String(cn.certCode);
+            }
+        }
+    }
     var donHopLe = kiemTraTrangThaiDonHopLe(don);
     for (var m = 0; m < cacMon.length; m++) {
         var mon = cacMon[m] || {};
@@ -1791,8 +1801,9 @@ function moChiTietDonHang(maDonHang) {
         var lopTT = donHopLe ? 'bg-success-subtle text-success' : (don.orderStatus === 'pending' ? 'bg-warning-subtle text-warning' : 'bg-secondary-subtle text-secondary');
         var tdKhoa = tienDoHocVien[maKH];
         var phanTram = tdKhoa && typeof tdKhoa.percent === 'number' ? Math.max(0, Math.min(100, Math.round(tdKhoa.percent))) : 0;
+        var maChungNhan = (tdKhoa && tdKhoa.certificateCode) ? tdKhoa.certificateCode : (banDoChungNhan[maKH] || '');
         var oTienDo = donHopLe
-            ? '<span class="fw-semibold ' + (phanTram >= 100 ? 'text-success' : 'text-primary') + '">' + phanTram + '%</span>' + (tdKhoa && tdKhoa.certificateCode ? '<div class="text-muted" style="font-size:11px;">' + maHoaHTML(tdKhoa.certificateCode) + '</div>' : '')
+            ? '<span class="fw-semibold ' + (phanTram >= 100 ? 'text-success' : 'text-primary') + '">' + phanTram + '%</span>' + (maChungNhan ? '<div class="text-muted" style="font-size:11px;">' + maHoaHTML(maChungNhan) + '</div>' : '')
             : '<span class="text-muted">—</span>';
         monHtml += '<tr>' +
             '<td class="fw-semibold text-primary">' + maHoaHTML(maKH) + '</td>' +
@@ -1883,6 +1894,9 @@ function capNhatTrangThaiDonHangCuThe(maDonHang, trangThaiMoi) {
             lamMoiBangDieuKhienQuanTri();
             hienThiThongBao('Không thể xác nhận đơn ' + maDonHang + ': Học viên đã thanh toán và sở hữu khóa học này ở đơn khác!', 'warning');
             return false;
+        }
+        if (!donMucTieu.paidAtISO) {
+            donMucTieu.paidAtISO = new Date().toISOString();
         }
         if (!donMucTieu.purchaseLogged && Array.isArray(donMucTieu.items) && typeof ghiNhatKyTuongTac === 'function') {
             for (var pIdx = 0; pIdx < donMucTieu.items.length; pIdx++) {
@@ -2898,6 +2912,7 @@ function hienThiPhanHeThongKe() {
             var duLieu = duLieuXuatCsvThongKe;
             function bocOCsv(giaTri) {
                 var chuoi = String(giaTri === null || giaTri === undefined ? '' : giaTri).replace(/\r\n|\r|\n/g, ' ');
+                if (/^[=+\-@\t]/.test(chuoi)) chuoi = "'" + chuoi;
                 return '"' + chuoi.replace(/"/g, '""') + '"';
             }
             var dong = [bocOCsv('BÁO CÁO TÀI CHÍNH & THỐNG KÊ EDUCOURSES (' + String(duLieu.ky || '').toUpperCase() + ')')];
@@ -3016,6 +3031,17 @@ function xuLyXoaLienHe(maLienHe, boQuaXacNhan) {
 /* =========================================================================
    GAN SU KIEN 1 LAN DUY NHAT (EVENT DELEGATION)
    ========================================================================= */
+function dongMenuChuongThongBaoAdmin() {
+    var nutChuong = document.getElementById('nut-chuong-thong-bao-admin');
+    var dsChuong = document.getElementById('danh-sach-chuong-thong-bao-admin');
+    if (nutChuong && window.bootstrap && window.bootstrap.Dropdown) {
+        var dd = window.bootstrap.Dropdown.getInstance(nutChuong);
+        if (dd) dd.hide();
+    }
+    if (nutChuong) nutChuong.setAttribute('aria-expanded', 'false');
+    if (dsChuong) dsChuong.classList.remove('show');
+}
+
 function ganSuKienTrangQuanTri() {
     var menuSidebar = document.getElementById('menu-phan-he-quan-tri');
     if (menuSidebar) {
@@ -3049,8 +3075,9 @@ function ganSuKienTrangQuanTri() {
         var nutXemDonChuong = e.target.closest('.nut-xem-don-tu-chuong');
         if (nutXemDonChuong && nutXemDonChuong.getAttribute('data-ma-don-hang')) {
             var maDonXem = nutXemDonChuong.getAttribute('data-ma-don-hang');
+            dongMenuChuongThongBaoAdmin();
             chuyenPhanHeQuanTri('don-hang');
-            setTimeout(function() { moHopThoaiChiTietDonHang(maDonXem); }, 60);
+            setTimeout(function() { moChiTietDonHang(maDonXem); }, 60);
             return;
         }
 
@@ -3065,6 +3092,7 @@ function ganSuKienTrangQuanTri() {
         var nutHuyDonChuong = e.target.closest('.nut-huy-don-tu-chuong');
         if (nutHuyDonChuong && nutHuyDonChuong.getAttribute('data-ma-don-hang')) {
             var maDonHuy = nutHuyDonChuong.getAttribute('data-ma-don-hang');
+            dongMenuChuongThongBaoAdmin();
             if (typeof xacNhanHanhDongBootstrap === 'function') {
                 xacNhanHanhDongBootstrap('Hủy đơn hàng chờ duyệt', 'Bạn có chắc chắn muốn từ chối / hủy đơn hàng ' + maDonHuy + '?', function() {
                     capNhatTrangThaiDonHangCuThe(maDonHuy, 'cancelled');
@@ -3080,6 +3108,7 @@ function ganSuKienTrangQuanTri() {
         var nutMoLH = e.target.closest('.nut-mo-lien-he-tu-chuong');
         if (nutMoLH && nutMoLH.getAttribute('data-ma-lien-he')) {
             var maLH = nutMoLH.getAttribute('data-ma-lien-he');
+            dongMenuChuongThongBaoAdmin();
             chuyenPhanHeQuanTri('lien-he');
             setTimeout(function() { moHopThoaiTraLoiAdmin('contact', maLH); }, 60);
             return;
@@ -3855,11 +3884,6 @@ document.addEventListener('keydown', function(e) {
             lamMoiBangDieuKhienQuanTri();
         }, 120);
     }
-    window.addEventListener('storage', function(e) {
-        if (e && e.key && laKhoaCanDongBo(e.key)) {
-            kichHoatLamMoiThoiGianThuc();
-        }
-    });
     document.addEventListener('visibilitychange', function() {
         if (!document.hidden) {
             kichHoatLamMoiThoiGianThuc();

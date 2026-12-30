@@ -212,9 +212,7 @@ function apDungBoLocKhoaHoc() {
 
         var khopTuKhoa = (tuKhoa === '') || (maKhoaHocKhongDau.indexOf(tuKhoa) > -1) || (tieuDeKhongDau.indexOf(tuKhoa) > -1) || (giangVienKhongDau.indexOf(tuKhoa) > -1) || (danhMucKhongDau.indexOf(tuKhoa) > -1);
         var khopNhom = true;
-        if (nhomLocDangChon === 'featured') {
-            khopNhom = true;
-        } else if (nhomLocDangChon === 'promo') {
+        if (nhomLocDangChon === 'promo') {
             var gocKM = Number(khoaHoc.originalPrice || 0);
             var banKM = Number(khoaHoc.salePrice || 0);
             var ptKM = (banKM > 0 && gocKM > banKM) ? Math.round(((gocKM - banKM) / gocKM) * 100) : 0;
